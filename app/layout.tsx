@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { DiamondCursor, ScrollProgress, SmoothScroll, WhatsAppFab } from "@/components/layout/GlobalChrome";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ConsentBanner } from "@/components/layout/ConsentBanner";
 import { site } from "@/content/site";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CommandPalette />
           <SmoothScroll />
           <DiamondCursor />
+          <ConsentBanner />
         </TooltipProvider>
       </body>
     </html>

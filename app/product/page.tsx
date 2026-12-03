@@ -1,13 +1,119 @@
 import type { Metadata } from "next";
-import { PageHero, PlaceholderSection } from "@/components/sections/PageHero";
+import Link from "next/link";
+import { ArrowRight, Check, ShieldCheck, Mic, MessageCircle, Database } from "lucide-react";
+import { PageHero } from "@/components/sections/PageHero";
+import { Section, SectionHead, ProcessSteps, CardGrid, Tbc } from "@/components/sections/Blocks";
+import { ScrollStory } from "@/components/sections/ScrollStory";
+import { CallDemo } from "@/components/sections/CallDemo";
+import { DashboardPreview } from "@/components/sections/DashboardPreview";
+import { PricingCards } from "@/components/sections/PricingCards";
+import { Faq } from "@/components/sections/Faq";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { HeroDiamond } from "@/components/three/HeroDiamond";
+import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { faq } from "@/content/faq";
+import { consentPoints, integrations, productFeatures, setupDays, setupSteps } from "@/content/product";
+import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "AI Lead Automation", alternates: { canonical: "/product" } };
+export const metadata: Metadata = {
+  title: "AI Voice Agent for Meta Lead Ads — Call, Qualify & Follow Up on WhatsApp",
+  description:
+    "MGRS Global's AI lead automation calls every Facebook & Instagram lead in your own cloned voice, qualifies them, follows up on WhatsApp and tracks it all on a dashboard.",
+  alternates: { canonical: "/product" },
+};
 
-export default function Page() {
+const consentIcons = [ShieldCheck, Mic, MessageCircle, Database];
+
+export default function ProductPage() {
   return (
     <>
-      <PageHero eyebrow="AI Lead Automation" title="Every lead called, qualified and followed up." />
-      <PlaceholderSection title="Coming in Phase 3" />
+      <PageHero
+        eyebrow={`AI Lead Automation · ${site.product.name}`}
+        title={
+          <>
+            Every lead called, qualified and followed up<span className="text-signal">.</span>
+          </>
+        }
+        lead={site.supporting}
+        aside={
+          <div className="relative mx-auto hidden aspect-[4/5] w-full max-w-[380px] lg:block">
+            <HeroDiamond />
+          </div>
+        }
+      >
+        <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 bg-signal-soft px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-white">
+          <span className="size-1.5 animate-pulse rounded-full bg-signal" /> Early access · launching {site.product.launch} <Tbc />
+        </span>
+        <div className="flex w-full flex-wrap gap-3">
+          <Magnetic>
+            <Button asChild size="lg">
+              <Link href="/demo">
+                Join early access / Book a demo <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </Magnetic>
+          <Button asChild size="lg" variant="outline">
+            <a href="#how-it-works">See how it works</a>
+          </Button>
+        </div>
+        {site.product.nameTbc && <p className="w-full text-[13px] text-muted-dark-2">Product name “{site.product.name}” is a working name <Tbc /></p>}
+      </PageHero>
+
+      <Section labelledBy="features-title">
+        <SectionHead id="features-title" eyebrow="Features" title="Everything between the ad and the sale." />
+        <CardGrid items={productFeatures} cols={4} />
+      </Section>
+
+      <Section labelledBy="int-title">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <SectionHead id="int-title" eyebrow="Integrations" title="Plugs into what you already use." />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {integrations.map((i) => (
+              <li key={i.name} className="card flex items-start gap-4 p-5">
+                <span className="grid size-10 flex-none place-items-center rounded-lg bg-ink-3">
+                  <Check className="size-4 text-signal" aria-hidden />
+                </span>
+                <span>
+                  <span className="block font-bold text-white">
+                    {i.name} {!i.confirmed && <Tbc />}
+                  </span>
+                  <span className="block text-[14px] text-muted-dark-2">{i.note}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <ScrollStory />
+      <CallDemo />
+      <DashboardPreview />
+
+      <Section labelledBy="setup-title">
+        <SectionHead
+          id="setup-title"
+          eyebrow="Setup"
+          title={setupDays ? `Live in ${setupDays} days.` : <>Live fast, with us doing the setup.<Tbc>Live in X days</Tbc></>}
+          lead="We handle the setup with you, start to finish."
+        />
+        <ProcessSteps steps={setupSteps} />
+      </Section>
+
+      <Section labelledBy="consent-title">
+        <SectionHead
+          id="consent-title"
+          eyebrow="Security & consent"
+          title="Built on consent, not cold calling."
+          lead="The agent only talks to people who asked to hear from you."
+        />
+        <CardGrid items={consentPoints.map((c, i) => ({ ...c, icon: consentIcons[i] }))} cols={4} />
+        <p className="mt-4 font-mono text-[11px] uppercase tracking-wide text-muted-dark-2">[Confirm each statement before launch]</p>
+      </Section>
+
+      <PricingCards />
+      <Faq items={faq.slice(1, 7)} title="Product questions." />
+      <CtaBand />
     </>
   );
 }

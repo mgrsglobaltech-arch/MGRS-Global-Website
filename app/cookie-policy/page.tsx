@@ -1,13 +1,33 @@
 import type { Metadata } from "next";
-import { PageHero, PlaceholderSection } from "@/components/sections/PageHero";
+import { LegalPage } from "@/components/sections/LegalPage";
+import { CookieSettingsButton } from "@/components/layout/ConsentBanner";
 
-export const metadata: Metadata = { title: "Cookie policy", alternates: { canonical: "/cookie-policy" } };
+export const metadata: Metadata = {
+  title: "Cookie policy",
+  description: "How MGRS Global uses cookies and how to change your choices.",
+  alternates: { canonical: "/cookie-policy" },
+};
 
-export default function Page() {
+export default function CookiePage() {
   return (
-    <>
-      <PageHero eyebrow="Legal" title="Cookie policy" />
-      <PlaceholderSection title="Coming in Phase 3" />
-    </>
+    <LegalPage title="Cookie policy" updated="[TBC]">
+      <p>We use a small number of cookies and similar technologies. Non-essential cookies are only set after you agree.</p>
+
+      <h2>Essential</h2>
+      <p>Needed for the site to work — for example remembering your cookie choice and protecting forms from spam (Cloudflare Turnstile).</p>
+
+      <h2>Analytics (optional)</h2>
+      <p>Help us understand which pages are useful so we can improve them (Google Analytics 4 or Plausible). <strong>[TBC — which tool]</strong></p>
+
+      <h2>Advertising (optional)</h2>
+      <p>The Meta Pixel helps us measure our Facebook and Instagram ads and show relevant ads.</p>
+
+      <h2>Third-party embeds</h2>
+      <p>The office map (Google Maps) and booking calendar (Cal.com) load only when you open them, and may set their own cookies.</p>
+
+      <h2>Changing your choice</h2>
+      <p>You can change your choice at any time:</p>
+      <CookieSettingsButton />
+    </LegalPage>
   );
 }
