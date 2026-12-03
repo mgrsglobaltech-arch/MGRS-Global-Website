@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
 import Link from "next/link";
 import { Check, Minus, Info, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Pricing", path: "/pricing" }])} />
       <PageHero
         eyebrow="Pricing"
         title="Simple plans. No surprises."
@@ -111,7 +114,7 @@ export default function PricingPage() {
               <p className="lead mt-4">High lead volumes, multiple brands or locations, custom integrations or on-premise needs? Let&apos;s design a plan together.</p>
             </div>
             <Button asChild size="lg">
-              <Link href="/contact?interest=AI%20Lead%20Automation%20(Enterprise)">Talk to us</Link>
+              <Link prefetch={false} href="/contact?interest=AI%20Lead%20Automation%20(Enterprise)">Talk to us</Link>
             </Button>
           </div>
         </div>

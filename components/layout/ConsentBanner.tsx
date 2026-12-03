@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { EASE } from "@/lib/utils";
@@ -86,7 +87,7 @@ export function ConsentBanner() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             role="dialog"
             aria-label="Cookie preferences"
             initial={{ opacity: 0, y: 24 }}
@@ -131,7 +132,7 @@ export function ConsentBanner() {
                 </>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

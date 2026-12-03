@@ -1,18 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { EASE } from "@/lib/utils";
+import { useEffect } from "react";
 
-/** Quick fade/slide between routes. */
+// The first render (server HTML + hydration) must not start hidden, or it delays LCP.
+let hasMounted = false;
+
+/** Quick fade/slide between routes — client-side navigations only (CSS; reduced motion handled globally). */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const reduced = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
+  const animate = hasMounted;
+  useEffect(() => {
+    hasMounted = true;
+  }, []);
+  return <div className={animate ? "page-in" : undefined}>{children}</div>;
 }

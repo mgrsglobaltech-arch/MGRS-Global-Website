@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactLayout } from "@/components/sections/ContactLayout";
 import { site } from "@/content/site";
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
 export default function DemoPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Book a demo", path: "/demo" }])} />
       <PageHero
         eyebrow={`Book a demo · ${site.product.status}`}
         title="See it call your leads."

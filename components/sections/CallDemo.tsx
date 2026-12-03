@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Pause, Play, RotateCcw, PhoneCall, CheckCircle2 } from "lucide-react";
 import { Eyebrow, Diamond } from "@/components/brand/Diamond";
 import { Reveal } from "@/components/motion/Reveal";
@@ -281,7 +282,7 @@ export function CallDemo() {
                         "flex w-full gap-3 rounded-xl px-3 py-2 text-left text-[15px] leading-relaxed transition-all duration-300",
                         state === "active" && "bg-signal-soft text-white",
                         state === "past" && "text-muted-dark",
-                        state === "future" && "text-muted-dark-2/70",
+                        state === "future" && "text-muted-dark-2",
                       )}
                     >
                       <span className={cn("w-12 flex-none pt-0.5 font-mono text-[12px]", l.who === "agent" ? "text-signal" : "text-muted-dark-2")}>
@@ -295,7 +296,7 @@ export function CallDemo() {
             </ol>
             <AnimatePresence>
               {ended && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
@@ -315,7 +316,7 @@ export function CallDemo() {
                   <p className="mt-3 flex items-center gap-2 text-[14px] text-muted-dark">
                     <Diamond size={6} /> Next: {outcome.next}
                   </p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

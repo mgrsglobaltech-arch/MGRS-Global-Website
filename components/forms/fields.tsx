@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 
 const base =
@@ -122,15 +122,15 @@ function StartedAt() {
 /** Animated diamond check for success states. */
 export function SuccessCheck() {
   return (
-    <motion.div
+    <m.div
       initial={{ scale: 0, rotate: 0 }}
       animate={{ scale: 1, rotate: 45 }}
       transition={{ type: "spring", stiffness: 220, damping: 16 }}
       className="grid size-20 place-items-center rounded-xl bg-signal shadow-[0_0_80px_rgb(255_79_31/0.5)]"
     >
-      <motion.svg viewBox="0 0 24 24" className="size-9 -rotate-45" fill="none" stroke="#0A0A0B" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.45 }} />
-      </motion.svg>
-    </motion.div>
+      <m.svg viewBox="0 0 24 24" className="size-9 -rotate-45" fill="none" stroke="#0A0A0B" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <m.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.45 }} />
+      </m.svg>
+    </m.div>
   );
 }

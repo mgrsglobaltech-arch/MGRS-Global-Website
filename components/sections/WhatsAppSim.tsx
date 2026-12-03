@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { CheckCheck, FileText, CalendarCheck, Zap, RotateCcw, ChevronLeft, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/brand/Diamond";
 import { Reveal } from "@/components/motion/Reveal";
@@ -143,37 +144,37 @@ export function WhatsAppSim() {
               <div ref={scroller} data-lenis-prevent className="h-[380px] space-y-2 overflow-y-auto px-3 py-4" aria-live="polite" aria-label="Sample chat">
                 <p className="mx-auto w-fit rounded-md bg-[#1f2c34] px-2 py-1 text-[11px] text-white/60">Today · Illustrative</p>
                 <AnimatePresence initial={false}>
-                  {msgs.map((m) => (
-                    <motion.div
-                      key={m.id}
+                  {msgs.map((msg) => (
+                    <m.div
+                      key={msg.id}
                       layout
                       initial={{ opacity: 0, y: 10, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       transition={{ duration: 0.3, ease: EASE }}
-                      style={{ transformOrigin: m.from === "lead" ? "right" : "left" }}
+                      style={{ transformOrigin: msg.from === "lead" ? "right" : "left" }}
                       className={cn(
                         "w-fit max-w-[82%] rounded-xl px-3 py-2 text-[14px] leading-snug text-white",
-                        m.from === "lead" ? "ml-auto rounded-tr-sm bg-[#005c4b]" : "rounded-tl-sm bg-[#1f2c34]",
+                        msg.from === "lead" ? "ml-auto rounded-tr-sm bg-[#005c4b]" : "rounded-tl-sm bg-[#1f2c34]",
                       )}
                     >
-                      {(!m.kind || m.kind === "text") && m.text}
-                      {m.kind === "file" && (
+                      {(!msg.kind || msg.kind === "text") && msg.text}
+                      {msg.kind === "file" && (
                         <span className="flex items-center gap-2 rounded-lg bg-black/25 px-2.5 py-2">
-                          <FileText className="size-5 text-signal" aria-hidden /> {m.text}
+                          <FileText className="size-5 text-signal" aria-hidden /> {msg.text}
                         </span>
                       )}
-                      {m.kind === "link" && (
+                      {msg.kind === "link" && (
                         <span className="flex items-center gap-2 font-semibold text-[#53bdeb]">
-                          <CalendarCheck className="size-4" aria-hidden /> {m.text}
+                          <CalendarCheck className="size-4" aria-hidden /> {msg.text}
                         </span>
                       )}
                       <span className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-white/50">
-                        now {m.from === "lead" && <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden />}
+                        now {msg.from === "lead" && <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden />}
                       </span>
-                    </motion.div>
+                    </m.div>
                   ))}
                   {typing && (
-                    <motion.div
+                    <m.div
                       key="typing"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -184,7 +185,7 @@ export function WhatsAppSim() {
                       {[0, 1, 2].map((i) => (
                         <span key={i} className="size-1.5 rounded-full bg-white/70" style={{ animation: `typing 1.2s ${i * 0.15}s infinite` }} />
                       ))}
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>

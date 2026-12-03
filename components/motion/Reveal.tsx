@@ -1,36 +1,62 @@
 "use client";
 
-import { motion, useInView, animate, useReducedMotion as useMotionReduced } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { EASE } from "@/lib/utils";
 
-/** Fade + 16px rise when scrolled into view. Children stagger when `stagger` is set. */
+/*
+ * Scroll reveals without an animation library (keeps first-load JS small).
+ * Server HTML is always visible. On mount, elements that are still below the fold
+ * are hidden and then fade + rise 16px when they enter the viewport. Elements already
+ * on screen are left alone, so nothing above the fold ever flashes or delays LCP.
+ * Reduced motion: the global CSS override makes the transition instant.
+ */
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    el.dataset.reveal = "pending";
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.reveal = "in";
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+/** Fade + 16px rise when scrolled into view. */
 export function Reveal({
   children,
   delay = 0,
   className,
-  as = "div",
+  as: Comp = "div",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
   as?: "div" | "section" | "li" | "span";
 }) {
-  const reduced = useMotionReduced();
-  const Comp = motion[as];
+  const ref = useReveal<HTMLDivElement>();
   return (
     <Comp
+      ref={ref as React.Ref<never>}
       className={className}
-      initial={reduced ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.6, delay, ease: EASE }}
+      data-reveal-self=""
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
     </Comp>
   );
 }
 
+/** Children marked with <StaggerItem> reveal one after another. */
 export function Stagger({
   children,
   className,
@@ -40,33 +66,28 @@ export function Stagger({
   className?: string;
   gap?: number;
 }) {
-  const reduced = useMotionReduced();
+  const ref = useReveal<HTMLDivElement>();
+  useEffect(() => {
+    ref.current?.querySelectorAll<HTMLElement>("[data-stagger-item]").forEach((item, i) => {
+      item.style.setProperty("--reveal-delay", `${i * gap}s`);
+    });
+  }, [gap, ref]);
   return (
-    <motion.div
-      className={className}
-      initial={reduced ? false : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
-    >
+    <div ref={ref} className={className} data-reveal-group="">
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: 16 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-      }}
-    >
+    <div className={className} data-stagger-item="">
       {children}
-    </motion.div>
+    </div>
   );
 }
+
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /** Counts up to `value` once visible. Final value is rendered on the server for no-JS / reduced motion. */
 export function CountUp({
@@ -81,25 +102,51 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const reduced = useMotionReduced();
   const [display, setDisplay] = useState(format(value));
   const from = useRef(0);
+  const seen = useRef(false);
 
   useEffect(() => {
-    if (!inView || reduced) {
+    const el = ref.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const run = () => {
+      const start = performance.now();
+      const a = from.current;
+      from.current = value;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / (duration * 1000));
+        setDisplay(format(a + (value - a) * easeOut(t)));
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    if (reduced) {
+      from.current = value;
       setDisplay(format(value));
       return;
     }
-    const controls = animate(from.current, value, {
-      duration,
-      ease: EASE,
-      onUpdate: (v) => setDisplay(format(v)),
-    });
-    from.current = value;
-    return () => controls.stop();
+    if (seen.current) {
+      run();
+      return () => cancelAnimationFrame(raf);
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.current = true;
+        io.disconnect();
+        run();
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, value, reduced]);
+  }, [value]);
 
   return (
     <span ref={ref} className={className}>

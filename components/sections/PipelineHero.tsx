@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, CheckCheck, FileText, PhoneCall, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow, Diamond } from "@/components/brand/Diamond";
@@ -11,7 +10,7 @@ import { HeroDiamond } from "@/components/three/HeroDiamond";
 import { sampleLeads } from "@/content/demo-data";
 import { site } from "@/content/site";
 import { useReducedMotion } from "@/lib/hooks";
-import { cn, EASE } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type Lead = (typeof sampleLeads)[number] & { id: number };
 
@@ -26,36 +25,20 @@ export function PipelineHero() {
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-10">
         <div>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
+          <div className="rise">
             <Eyebrow>AI lead automation · Software · IT talent</Eyebrow>
-          </motion.div>
-          <motion.h1
-            id="hero-title"
-            className="h1 mt-6 !text-[clamp(42px,5.4vw,80px)]"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05, ease: EASE }}
-          >
+          </div>
+          <h1 id="hero-title" className="h1 mt-6 !text-[clamp(42px,5.4vw,80px)] rise" style={{ animationDelay: "40ms" }}>
             Every lead called, qualified and followed up
             <span className="text-signal"> — </span>automatically.
-          </motion.h1>
-          <motion.p
-            className="lead mt-7 max-w-xl"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
-          >
+          </h1>
+          <p className="lead rise mt-7 max-w-xl" style={{ animationDelay: "100ms" }}>
             {site.supporting}
-          </motion.p>
-          <motion.div
-            className="mt-10 flex flex-wrap items-center gap-3"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-          >
+          </p>
+          <div className="rise mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "160ms" }}>
             <Magnetic>
               <Button asChild size="lg">
-                <Link href="/demo">
+                <Link prefetch={false} href="/demo">
                   Book a demo <ArrowRight aria-hidden />
                 </Link>
               </Button>
@@ -63,18 +46,13 @@ export function PipelineHero() {
             <Button asChild size="lg" variant="outline">
               <a href="#how-it-works">See how it works</a>
             </Button>
-          </motion.div>
-          <motion.p
-            className="mt-8 text-[15px] text-muted-dark-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-          >
+          </div>
+          <p className="rise mt-8 text-[15px] text-muted-dark-2" style={{ animationDelay: "240ms" }}>
             <Link href="/services" className="group inline-flex items-center gap-2 hover:text-white">
               Also building software and teams for growing businesses
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
-          </motion.p>
+          </p>
         </div>
 
         <div className="relative">
@@ -131,17 +109,13 @@ function Pipeline() {
             CRM · New <span className="font-mono tracking-normal">{crm.length}</span>
           </p>
           <ul className="space-y-2" aria-live="off">
-            <AnimatePresence initial={false}>
-              {crm.map((l, i) => (
-                <motion.li
+            {crm.map((l, i) => (
+                <li
                   key={l.id}
-                  layout
-                  initial={{ opacity: 0, y: -24, scale: 0.96 }}
-                  animate={{ opacity: i === 0 ? 1 : 0.7 - i * 0.12, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                  transition={{ duration: 0.5, ease: EASE }}
+                  style={{ opacity: i === 0 ? 1 : 0.7 - i * 0.12 }}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl border px-3 py-2.5",
+                    "flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-opacity duration-500",
+                    i === 0 && "anim-drop",
                     i === 0 ? "border-signal/40 bg-signal-soft" : "border-line-dark bg-ink-2",
                   )}
                 >
@@ -154,24 +128,18 @@ function Pipeline() {
                       {l.source} · {l.city}
                     </span>
                   </span>
-                </motion.li>
+                </li>
               ))}
-            </AnimatePresence>
           </ul>
         </div>
 
         {/* Activity column */}
         <div className="flex flex-col gap-3">
           <div className="relative h-[60px]">
-            <AnimatePresence mode="wait">
               {step === 0 && (
-                <motion.div
+                <div
                   key={`new-${counter}`}
-                  initial={{ opacity: 0, y: -30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, x: -40 }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className="absolute inset-0 flex items-center gap-3 rounded-xl border border-line-dark bg-white px-3 text-ink"
+                  className="anim-drop absolute inset-0 flex items-center gap-3 rounded-xl border border-line-dark bg-white px-3 text-ink"
                 >
                   <UserPlus className="size-4 flex-none" aria-hidden />
                   <span className="min-w-0 text-[13px] leading-tight">
@@ -180,20 +148,16 @@ function Pipeline() {
                       {lead.name}, {lead.city}
                     </span>
                   </span>
-                </motion.div>
+                </div>
               )}
               {step !== 0 && (
-                <motion.div
+                <div
                   key="synced"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute inset-0 flex items-center gap-2 rounded-xl border border-dashed border-line-dark px-3 text-[13px] text-muted-dark-2"
+                  className="anim-fade absolute inset-0 flex items-center gap-2 rounded-xl border border-dashed border-line-dark px-3 text-[13px] text-muted-dark-2"
                 >
                   <Check className="size-4 text-signal" aria-hidden /> Synced to CRM in seconds
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
           </div>
 
           {/* AI call pill */}
@@ -218,16 +182,11 @@ function Pipeline() {
 
           {/* WhatsApp bubble */}
           <div className="relative min-h-[76px]">
-            <AnimatePresence>
               {step >= 3 && (
-                <motion.div
+                <div
                   key={`wa-${counter}`}
-                  initial={{ opacity: 0, scale: 0.85, y: 8 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, ease: EASE }}
                   style={{ transformOrigin: "top right" }}
-                  className="ml-auto max-w-[95%] rounded-2xl rounded-tr-sm bg-[#1f3b2d] px-3 py-2 text-[13px] leading-snug text-white"
+                  className="anim-bubble ml-auto max-w-[95%] rounded-2xl rounded-tr-sm bg-[#1f3b2d] px-3 py-2 text-[13px] leading-snug text-white"
                 >
                   Hi {lead.name}, here&apos;s the brochure you asked for
                   <span className="mt-1.5 flex items-center gap-2 rounded-lg bg-black/20 px-2 py-1.5 text-[12px]">
@@ -236,9 +195,8 @@ function Pipeline() {
                   <span className="mt-1 flex items-center justify-end gap-1 text-[10px] text-white/60">
                     WhatsApp · now <CheckCheck className="size-3 text-whatsapp" aria-hidden />
                   </span>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
           </div>
 
           {/* Counter */}
@@ -246,11 +204,9 @@ function Pipeline() {
             <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-dark-2">Qualified today</span>
             <span className="flex items-center gap-2 font-mono text-3xl font-medium text-white tabular-nums">
               <Diamond size={8} />
-              <AnimatePresence mode="popLayout">
-                <motion.span key={qualified} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
-                  {qualified}
-                </motion.span>
-              </AnimatePresence>
+              <span key={qualified} className="anim-tick inline-block">
+                {qualified}
+              </span>
             </span>
           </div>
         </div>

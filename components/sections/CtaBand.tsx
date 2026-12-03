@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { useScroll, useTransform, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -23,7 +24,7 @@ export function CtaBand({
 
   return (
     <section ref={ref} aria-labelledby="cta-title" className="relative overflow-hidden bg-signal">
-      <motion.div
+      <m.div
         aria-hidden
         style={{
           y,
@@ -40,7 +41,7 @@ export function CtaBand({
         <div className="mt-10 flex flex-wrap gap-3">
           <Magnetic>
             <Button asChild size="lg" variant="ink">
-              <Link href="/demo">
+              <Link prefetch={false} href="/demo">
                 Book a demo <ArrowRight aria-hidden />
               </Link>
             </Button>

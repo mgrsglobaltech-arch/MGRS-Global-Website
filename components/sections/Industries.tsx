@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { MessageSquareText, PhoneCall } from "lucide-react";
 import { Eyebrow } from "@/components/brand/Diamond";
 import { Reveal } from "@/components/motion/Reveal";
@@ -49,7 +50,7 @@ export function Industries() {
 
         <div id="ind-panel" role="tabpanel" aria-labelledby={`ind-tab-${ind.id}`} className="mt-6 grid gap-3 md:grid-cols-2">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={ind.id + "q"}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -61,10 +62,10 @@ export function Industries() {
                 <PhoneCall className="size-4 text-signal" aria-hidden /> The AI asks
               </p>
               <p className="mt-4 text-xl font-semibold leading-snug text-white md:text-2xl">“{ind.question}”</p>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={ind.id + "f"}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -76,7 +77,7 @@ export function Industries() {
                 <MessageSquareText className="size-4 text-whatsapp" aria-hidden /> Then sends on WhatsApp
               </p>
               <p className="mt-4 text-xl leading-snug text-muted-dark md:text-2xl">“{ind.followUp}”</p>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
         <p className="illustrative mt-4">Sample scripts · Illustrative</p>

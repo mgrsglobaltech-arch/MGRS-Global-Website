@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
@@ -32,6 +34,7 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
       <PageHero
         eyebrow="About MGRS Global"
         title="Built in Hyderabad to turn ad spend into customers."
@@ -132,7 +135,7 @@ export default function AboutPage() {
               <p>{site.address.country}</p>
             </address>
             <p className="mt-6 text-muted-dark-2">We work with clients across India and worldwide.</p>
-            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-signal">
+            <Link prefetch={false} href="/contact" className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-signal">
               Get in touch <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>

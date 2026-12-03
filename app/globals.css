@@ -208,3 +208,45 @@ html.has-diamond-cursor input, html.has-diamond-cursor textarea { cursor: text !
 .group\/spot:hover .bento-person[data-i="1"] { left: 46px; }
 .group\/spot:hover .bento-person[data-i="2"] { left: 92px; }
 .group\/spot:hover .bento-person[data-i="3"] { left: 138px; border-color: rgb(255 79 31 / 0.5); }
+
+/* CSS-only entrance for above-the-fold content (no JS → no LCP delay) */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.7s var(--ease-brand) both; }
+
+/* Scroll progress hairline — CSS scroll-driven animation, no JS (hidden where unsupported). */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px;
+  background: var(--color-signal); transform-origin: left; transform: scaleX(0);
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { animation-duration: auto !important; animation-iteration-count: 1 !important; }
+}
+
+/* Lightweight CSS entrances (keep the motion library off the first load) */
+@keyframes drop { from { opacity: 0; transform: translateY(-24px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes bubble { from { opacity: 0; transform: translateY(8px) scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes tick { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.anim-drop { animation: drop 0.5s var(--ease-brand) both; }
+.anim-fade { animation: fade-in 0.3s ease both; }
+.anim-bubble { animation: bubble 0.4s var(--ease-brand) both; }
+.anim-tick { animation: tick 0.35s var(--ease-brand) both; }
+.page-in { animation: page-in 0.4s var(--ease-brand) both; }
+
+/* Scroll reveals (components/motion/Reveal.tsx) */
+[data-reveal-self],
+[data-stagger-item] {
+  transition:
+    opacity 0.6s var(--ease-brand) var(--reveal-delay, 0s),
+    transform 0.6s var(--ease-brand) var(--reveal-delay, 0s);
+}
+[data-reveal-self][data-reveal="pending"],
+[data-reveal-group][data-reveal="pending"] [data-stagger-item] {
+  opacity: 0;
+  transform: translateY(16px);
+}

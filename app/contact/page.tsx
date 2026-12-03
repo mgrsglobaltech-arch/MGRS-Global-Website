@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactLayout } from "@/components/sections/ContactLayout";
 
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
       <PageHero
         eyebrow="Contact"
         title="Let's talk."

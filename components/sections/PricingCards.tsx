@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowRight, Check } from "lucide-react";
 import { Eyebrow, Diamond } from "@/components/brand/Diamond";
 import { Reveal } from "@/components/motion/Reveal";
@@ -54,7 +55,7 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
 
                   <div className="mt-6 flex h-16 items-end gap-2 overflow-hidden">
                     <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.span
+                      <m.span
                         key={`${p.id}-${annual}`}
                         initial={{ y: 30, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
@@ -64,7 +65,7 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
                         style={{ fontSize: price === null ? 36 : 48, lineHeight: 1 }}
                       >
                         {price === null ? "₹ TBC" : formatINR(price)}
-                      </motion.span>
+                      </m.span>
                     </AnimatePresence>
                     <span className="pb-1 text-[14px] text-muted-dark-2">/ month{annual && ", billed yearly"}</span>
                   </div>

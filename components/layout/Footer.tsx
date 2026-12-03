@@ -38,7 +38,7 @@ export function Footer() {
               <ul className="space-y-3 text-[15px]">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-muted-dark transition-colors hover:text-white">
+                    <Link href={l.href} prefetch={["/demo", "/contact", "/careers"].includes(l.href) ? false : undefined} className="text-muted-dark transition-colors hover:text-white">
                       {l.label}
                     </Link>
                   </li>
@@ -54,7 +54,7 @@ export function Footer() {
           <p>© {site.founded} MGRS Global. All rights reserved.</p>
           <div className="flex items-center gap-5">
             {socials.length === 0 ? (
-              <span className="opacity-60">Social links [TBC]</span>
+              <span>Social links [TBC]</span>
             ) : (
               socials.map(([name, url]) => (
                 <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-white">

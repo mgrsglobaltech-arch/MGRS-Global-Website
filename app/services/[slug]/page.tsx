@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       />
       <PageHero eyebrow={s.eyebrow} title={s.title} lead={s.lead}>
         <Button asChild size="lg">
-          <Link href={`/contact?interest=${encodeURIComponent(s.name)}`}>
+          <Link prefetch={false} href={`/contact?interest=${encodeURIComponent(s.name)}`}>
             Talk to us <ArrowRight aria-hidden />
           </Link>
         </Button>

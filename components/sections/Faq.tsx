@@ -29,7 +29,7 @@ export function Faq({ items, title = "Questions, answered." }: { items: QA[]; ti
           <h2 id="faq-title" className="h2 mt-5">{title}</h2>
           <p className="lead mt-5">
             Something else?{" "}
-            <Link href="/contact" className="text-white underline underline-offset-4 hover:text-signal">
+            <Link prefetch={false} href="/contact" className="text-white underline underline-offset-4 hover:text-signal">
               Ask us directly
             </Link>
             .

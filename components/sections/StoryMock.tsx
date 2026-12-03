@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Bell, Check, CheckCheck, FileText, CalendarCheck, PhoneCall, ArrowDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Diamond } from "@/components/brand/Diamond";
@@ -26,7 +27,7 @@ export function StoryMock({ step }: { step: number }) {
         <span className="illustrative">Illustrative</span>
       </div>
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={step}
           initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -39,7 +40,7 @@ export function StoryMock({ step }: { step: number }) {
           {step === 2 && <Qualify />}
           {step === 3 && <FollowUp />}
           {step === 4 && <Close />}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );
@@ -56,7 +57,7 @@ function Capture() {
             ["Phone", "+91 98xxx xxx21"],
             ["Looking for", "3 BHK in Kondapur"],
           ].map(([k, v], i) => (
-            <motion.div
+            <m.div
               key={k}
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
@@ -65,12 +66,12 @@ function Capture() {
             >
               <span className="text-muted">{k}</span>
               <span className="font-semibold">{v}</span>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
       <ArrowDown className="mx-auto size-5 text-signal" aria-hidden />
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: -16, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: 0.6, duration: 0.5, ease: EASE }}
@@ -82,7 +83,7 @@ function Capture() {
           <span className="block text-[13px] text-muted-dark-2">New lead · Instagram ad</span>
         </span>
         <span className="font-mono text-[12px] text-signal">4s ago</span>
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -115,10 +116,10 @@ function Call() {
       </div>
       <div className="mt-4 flex-1 space-y-2.5 overflow-hidden font-mono text-[13px] leading-relaxed">
         {callLines.slice(0, shown).map((l, i) => (
-          <motion.p key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn(l.who === "AI" ? "text-white" : "text-muted-dark-2")}>
+          <m.p key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn(l.who === "AI" ? "text-white" : "text-muted-dark-2")}>
             <span className={cn("mr-2 font-semibold", l.who === "AI" ? "text-signal" : "text-muted-dark")}>{l.who}:</span>
             {l.text}
-          </motion.p>
+          </m.p>
         ))}
       </div>
     </div>
@@ -131,7 +132,7 @@ function Qualify() {
     <div className="flex h-full flex-col justify-center gap-6">
       <div className="flex flex-wrap gap-2">
         {tags.map((t, i) => (
-          <motion.span
+          <m.span
             key={t}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -139,7 +140,7 @@ function Qualify() {
             className="inline-flex items-center gap-1.5 rounded-full border border-signal/40 bg-signal-soft px-3.5 py-1.5 text-[14px] font-semibold text-white"
           >
             {t.replace(" ✓", "")} <Check className="size-4 text-signal" aria-hidden />
-          </motion.span>
+          </m.span>
         ))}
       </div>
       <div className="space-y-2 rounded-2xl border border-line-dark bg-ink/60 p-4 text-[14px]">
@@ -161,7 +162,7 @@ function Qualify() {
           <span className="font-mono text-signal">92 / 100</span>
         </div>
         <div className="h-2.5 overflow-hidden rounded-full bg-ink-3">
-          <motion.div className="h-full rounded-full bg-signal" initial={{ width: "0%" }} animate={{ width: "92%" }} transition={{ delay: 0.5, duration: 1, ease: EASE }} />
+          <m.div className="h-full rounded-full bg-signal" initial={{ width: "0%" }} animate={{ width: "92%" }} transition={{ delay: 0.5, duration: 1, ease: EASE }} />
         </div>
       </div>
     </div>
@@ -178,40 +179,40 @@ function FollowUp() {
     <div className="flex h-full flex-col rounded-2xl bg-[#0b141a] p-4">
       <p className="mb-3 text-center text-[11px] text-white/50">Today</p>
       <div className="flex flex-col items-end gap-2">
-        {msgs.map((m, i) => (
-          <motion.div
-            key={m.k}
+        {msgs.map((msg, i) => (
+          <m.div
+            key={msg.k}
             initial={{ opacity: 0, scale: 0.9, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: 0.2 + i * 0.45, ease: EASE }}
             style={{ transformOrigin: "right" }}
             className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] px-3 py-2 text-[13px] text-white"
           >
-            {m.k === "text" && m.body}
-            {m.k === "file" && (
+            {msg.k === "text" && msg.body}
+            {msg.k === "file" && (
               <span className="flex items-center gap-2 rounded-lg bg-black/20 px-2 py-2">
-                <FileText className="size-5 text-white/80" aria-hidden /> {m.body}
+                <FileText className="size-5 text-white/80" aria-hidden /> {msg.body}
               </span>
             )}
-            {m.k === "link" && (
+            {msg.k === "link" && (
               <span className="flex items-center gap-2 font-semibold text-[#53bdeb]">
-                <CalendarCheck className="size-4" aria-hidden /> {m.body}
+                <CalendarCheck className="size-4" aria-hidden /> {msg.body}
               </span>
             )}
             <span className="mt-1 flex justify-end">
               <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden />
             </span>
-          </motion.div>
+          </m.div>
         ))}
       </div>
-      <motion.p
+      <m.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6 }}
         className="mt-auto rounded-lg border border-white/10 px-3 py-2 text-[12px] text-white/60"
       >
         Rule: no reply in 24h → reminder with site-visit slots
-      </motion.p>
+      </m.p>
     </div>
   );
 }
@@ -225,7 +226,7 @@ function Close() {
           { n: "Rahul M.", s: "Qualified" },
           { n: "Ananya K.", s: "WhatsApp sent" },
         ].map((r, i) => (
-          <motion.div
+          <m.div
             key={r.n}
             layout
             initial={i === 0 ? { backgroundColor: "rgba(255,79,31,0)" } : false}
@@ -237,10 +238,10 @@ function Close() {
               {r.hot && <Diamond size={7} />} {r.n}
             </span>
             <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-semibold", r.hot ? "bg-signal text-ink" : "bg-ink-3 text-muted-dark")}>{r.s}</span>
-          </motion.div>
+          </m.div>
         ))}
       </div>
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.5, ease: EASE }}
@@ -253,7 +254,7 @@ function Close() {
           <span className="block font-bold">Hot lead ready</span>
           Priya Sharma (score 92) wants a site visit on Saturday. Assigned to your sales team.
         </span>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

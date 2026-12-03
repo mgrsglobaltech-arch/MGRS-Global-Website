@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbs } from "@/lib/seo";
 import { Briefcase, CalendarDays, Clock, MapPin } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHead, CardGrid, Tbc } from "@/components/sections/Blocks";
@@ -21,6 +22,7 @@ export default function CareersPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Careers", path: "/careers" }])} />
       {confirmed.length > 0 && (
         <JsonLd
           data={confirmed.map((j) => ({

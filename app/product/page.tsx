@@ -15,6 +15,8 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { faq } from "@/content/faq";
 import { consentPoints, integrations, productFeatures, setupDays, setupSteps } from "@/content/product";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, productLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "AI Voice Agent for Meta Lead Ads — Call, Qualify & Follow Up on WhatsApp",
@@ -28,6 +30,7 @@ const consentIcons = [ShieldCheck, Mic, MessageCircle, Database];
 export default function ProductPage() {
   return (
     <>
+      <JsonLd data={[productLd(), breadcrumbs([{ name: "AI Lead Automation", path: "/product" }])]} />
       <PageHero
         eyebrow={`AI Lead Automation · ${site.product.name}`}
         title={
@@ -48,7 +51,7 @@ export default function ProductPage() {
         <div className="flex w-full flex-wrap gap-3">
           <Magnetic>
             <Button asChild size="lg">
-              <Link href="/demo">
+              <Link prefetch={false} href="/demo">
                 Join early access / Book a demo <ArrowRight aria-hidden />
               </Link>
             </Button>

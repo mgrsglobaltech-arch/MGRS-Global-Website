@@ -15,8 +15,7 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/sheet";
 import { site } from "@/content/site";
 
-const EVENT = "mgrs:command-palette";
-export const openCommandPalette = () => window.dispatchEvent(new Event(EVENT));
+import { PALETTE_EVENT as EVENT } from "./palette-events";
 
 type Item = { label: string; href: string; icon: React.ElementType; external?: boolean; keywords?: string[] };
 
@@ -59,8 +58,8 @@ const groups: { heading: string; items: Item[] }[] = [
   },
 ];
 
-export function CommandPalette() {
-  const [open, setOpen] = useState(false);
+export default function CommandPalette({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [open, setOpen] = useState(initialOpen);
   const router = useRouter();
 
   useEffect(() => {

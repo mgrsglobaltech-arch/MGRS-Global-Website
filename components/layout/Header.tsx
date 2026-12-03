@@ -4,15 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Search, X, ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
 import { Logo } from "@/components/brand/Logo";
 import { Diamond } from "@/components/brand/Diamond";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetClose } from "@/components/ui/sheet";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { nav, site } from "@/content/site";
-import { cn, EASE } from "@/lib/utils";
-import { openCommandPalette } from "./CommandPalette";
+import { cn } from "@/lib/utils";
+import { openCommandPalette } from "./palette-events";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -76,7 +75,7 @@ export function Header() {
           </button>
           <Magnetic className="hidden sm:inline-flex">
             <Button asChild size="sm" className="h-10 px-5">
-              <Link href="/demo">Book a demo</Link>
+              <Link prefetch={false} href="/demo">Book a demo</Link>
             </Button>
           </Magnetic>
           <button
@@ -104,12 +103,7 @@ export function Header() {
           </div>
           <nav aria-label="Mobile" className="container-x mt-8 flex flex-1 flex-col">
             {[{ href: "/", label: "Home" }, ...nav, { href: "/contact", label: "Contact" }].map((item, i) => (
-              <motion.div
-                key={item.href}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05 + i * 0.05, duration: 0.45, ease: EASE }}
-              >
+              <div key={item.href} className="rise" style={{ animationDelay: `${50 + i * 50}ms`, animationDuration: "450ms" }}>
                 <Link
                   href={item.href}
                   className="flex items-center justify-between border-b border-line-dark py-4 text-3xl font-extrabold tracking-tight text-white"
@@ -117,11 +111,11 @@ export function Header() {
                   {item.label}
                   <ArrowUpRight className="size-6 text-muted-dark-2" aria-hidden />
                 </Link>
-              </motion.div>
+              </div>
             ))}
             <div className="mt-auto space-y-3 pb-10 pt-8">
               <Button asChild size="lg" className="w-full">
-                <Link href="/demo">Book a demo</Link>
+                <Link prefetch={false} href="/demo">Book a demo</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="w-full">
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">

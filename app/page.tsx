@@ -1,16 +1,38 @@
+import dynamic from "next/dynamic";
 import { PipelineHero } from "@/components/sections/PipelineHero";
-import { ScrollStory } from "@/components/sections/ScrollStory";
-import { CallDemo } from "@/components/sections/CallDemo";
-import { WhatsAppSim } from "@/components/sections/WhatsAppSim";
-import { DashboardPreview } from "@/components/sections/DashboardPreview";
-import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { BentoServices } from "@/components/sections/BentoServices";
-import { Industries } from "@/components/sections/Industries";
-import { PricingCards } from "@/components/sections/PricingCards";
 import { WhyUs, TrustStrip } from "@/components/sections/WhyTrust";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { faq } from "@/content/faq";
+
+// Below-the-fold interactive sections: still server-rendered (SEO), but split into their own
+// chunks so React hydrates them as separate, smaller tasks after the hero is interactive.
+const ScrollStory = dynamic(() =>
+  import("@/components/sections/ScrollStory").then((m) => m.ScrollStory),
+);
+const CallDemo = dynamic(() =>
+  import("@/components/sections/CallDemo").then((m) => m.CallDemo),
+);
+const WhatsAppSim = dynamic(() =>
+  import("@/components/sections/WhatsAppSim").then((m) => m.WhatsAppSim),
+);
+const DashboardPreview = dynamic(() =>
+  import("@/components/sections/DashboardPreview").then(
+    (m) => m.DashboardPreview,
+  ),
+);
+const RoiCalculator = dynamic(() =>
+  import("@/components/sections/RoiCalculator").then((m) => m.RoiCalculator),
+);
+const Industries = dynamic(() =>
+  import("@/components/sections/Industries").then((m) => m.Industries),
+);
+const PricingCards = dynamic(() =>
+  import("@/components/sections/PricingCards").then((m) => m.PricingCards),
+);
+const CtaBand = dynamic(() =>
+  import("@/components/sections/CtaBand").then((m) => m.CtaBand),
+);
 
 export default function Home() {
   return (
