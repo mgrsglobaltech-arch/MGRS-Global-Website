@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import { PipelineHero } from "@/components/sections/PipelineHero";
+import { LeadEngineHero } from "@/components/sections/LeadEngineHero";
 import { BentoServices } from "@/components/sections/BentoServices";
 import { WhyUs, TrustStrip } from "@/components/sections/WhyTrust";
 import { Faq } from "@/components/sections/Faq";
@@ -37,7 +37,7 @@ const CtaBand = dynamic(() =>
 export default function Home() {
   return (
     <>
-      <PipelineHero />
+      <LeadEngineHero />
       <ScrollStory />
       <CallDemo />
       <WhatsAppSim />

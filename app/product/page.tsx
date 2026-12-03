@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Mic, MessageCircle, Database } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
+import { Eyebrow } from "@/components/brand/Diamond";
+import { LightStrands } from "@/components/visual/LightStrands";
 import { Section, SectionHead, ProcessSteps, CardGrid, Tbc } from "@/components/sections/Blocks";
 import { ScrollStory } from "@/components/sections/ScrollStory";
 import { CallDemo } from "@/components/sections/CallDemo";
@@ -9,7 +10,7 @@ import { DashboardPreview } from "@/components/sections/DashboardPreview";
 import { PricingCards } from "@/components/sections/PricingCards";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { HeroDiamond } from "@/components/three/HeroDiamond";
+import { HeroDiamond, StaticDiamond } from "@/components/three/HeroDiamond";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { faq } from "@/content/faq";
@@ -31,37 +32,52 @@ export default function ProductPage() {
   return (
     <>
       <JsonLd data={[productLd(), breadcrumbs([{ name: "AI Lead Automation", path: "/product" }])]} />
-      <PageHero
-        eyebrow={`AI Lead Automation · ${site.product.name}`}
-        title={
-          <>
-            Every lead called, qualified and followed up<span className="text-signal">.</span>
-          </>
-        }
-        lead={site.supporting}
-        aside={
-          <div className="relative mx-auto hidden aspect-[4/5] w-full max-w-[380px] lg:block">
-            <HeroDiamond />
+      <section className="noise relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44" aria-labelledby="product-title">
+        {/* Strands converge on the diamond: left half on desktop, a faded backdrop on mobile */}
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] lg:block">
+          <div className="absolute inset-y-0 right-0 aspect-[3/2]">
+            <LightStrands className="absolute inset-0 size-full" />
+            <div className="absolute left-[77.8%] top-1/2 hidden aspect-[4/5] w-[22%] max-w-[240px] -translate-x-1/2 -translate-y-1/2 lg:block">
+              <HeroDiamond />
+            </div>
           </div>
-        }
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 bg-signal-soft px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-white">
-          <span className="size-1.5 animate-pulse rounded-full bg-signal" /> Early access · launching {site.product.launch} <Tbc />
-        </span>
-        <div className="flex w-full flex-wrap gap-3">
-          <Magnetic>
-            <Button asChild size="lg">
-              <Link prefetch={false} href="/demo">
-                Join early access / Book a demo <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </Magnetic>
-          <Button asChild size="lg" variant="outline">
-            <a href="#how-it-works">See how it works</a>
-          </Button>
         </div>
-        {site.product.nameTbc && <p className="w-full text-[13px] text-muted-dark-2">Product name “{site.product.name}” is a working name <Tbc /></p>}
-      </PageHero>
+        <div className="container-x relative grid lg:grid-cols-[1fr_1.05fr]">
+          <div className="hidden lg:block" />
+          <div>
+            {/* Phones: compact strands visual above the copy */}
+            <div aria-hidden className="relative -mx-5 -mt-6 mb-6 aspect-[3/2] overflow-hidden sm:-mx-8 lg:hidden">
+              <LightStrands className="absolute inset-0 size-full" />
+              <div className="absolute left-[77.8%] top-1/2 aspect-[4/5] w-[22%] -translate-x-1/2 -translate-y-1/2">
+                <StaticDiamond />
+              </div>
+            </div>
+            <Eyebrow>{`AI Lead Automation · ${site.product.name}`}</Eyebrow>
+            <h1 id="product-title" className="h1 mt-6 !text-[clamp(40px,5.6vw,84px)]">
+              Every lead called, qualified and followed up<span className="text-signal">.</span>
+            </h1>
+            <p className="lead mt-7 max-w-xl">{site.supporting}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <span className="pill !tracking-[0.12em] text-white">
+                <span className="size-1.5 animate-pulse rounded-full bg-signal" /> Early access · launching {site.product.launch} <Tbc />
+              </span>
+              <div className="flex w-full flex-wrap gap-3">
+                <Magnetic>
+                  <Button asChild size="lg">
+                    <Link prefetch={false} href="/demo">
+                      Join early access / Book a demo <ArrowRight aria-hidden />
+                    </Link>
+                  </Button>
+                </Magnetic>
+                <Button asChild size="lg" variant="outline">
+                  <a href="#how-it-works">See how it works</a>
+                </Button>
+              </div>
+              {site.product.nameTbc && <p className="w-full text-[13px] text-muted-dark-2">Product name “{site.product.name}” is a working name <Tbc /></p>}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Section labelledBy="features-title">
         <SectionHead id="features-title" eyebrow="Features" title="Everything between the ad and the sale." />

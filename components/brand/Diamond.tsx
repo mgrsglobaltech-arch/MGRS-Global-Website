@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Scramble } from "@/components/motion/Scramble";
 
 /** The brand diamond — square rotated 45°. Used as bullet, marker, loader. */
 export function Diamond({
@@ -24,7 +25,7 @@ export function Eyebrow({ children, className }: { children: React.ReactNode; cl
   return (
     <p className={cn("eyebrow", className)}>
       <Diamond size={7} />
-      {children}
+      {typeof children === "string" ? <Scramble text={children} /> : children}
     </p>
   );
 }

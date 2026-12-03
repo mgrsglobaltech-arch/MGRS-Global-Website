@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Search, X, ArrowUpRight } from "lucide-react";
+import { Menu, Search, X, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Diamond } from "@/components/brand/Diamond";
 import { Button } from "@/components/ui/button";
@@ -30,62 +30,81 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled
-          ? "border-b border-line-dark bg-ink/70 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        // Once scrolled, slide the announcement bar away and keep the capsule.
+        scrolled ? "-translate-y-9" : "translate-y-0",
       )}
     >
-      <div className="container-x flex h-16 items-center justify-between gap-6 md:h-[72px]">
-        <Link href="/" aria-label="MGRS Global — home" className="rounded-md">
-          <Logo size={28} />
-        </Link>
+      {/* Announcement bar */}
+      <div className="flex h-9 items-center border-b border-line-dark bg-ink/90 text-[12.5px] backdrop-blur">
+        <div className="container-x flex items-center justify-between gap-4">
+          <p className="flex min-w-0 items-center gap-2 text-muted-dark">
+            <Diamond size={6} />
+            <span className="truncate">
+              Early access open<span className="hidden sm:inline"> — an AI agent that calls every Meta lead in your own voice</span><span className="sm:hidden"> · AI that calls every lead</span>.
+            </span>
+            <Link prefetch={false} href="/demo" className="hidden flex-none items-center gap-1 font-semibold text-white hover:text-signal md:inline-flex">
+              Book a demo <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          </p>
+          <div className="hidden flex-none items-center gap-5 text-muted-dark-2 md:flex">
+            <a href={site.phone.tel} className="hover:text-white">{site.phone.display}</a>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
+          </div>
+        </div>
+      </div>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
-                  active ? "text-white" : "text-muted-dark-2 hover:text-white",
-                )}
-              >
-                {item.label}
-                {active && (
-                  <Diamond size={5} className="absolute bottom-0.5 left-1/2 -translate-x-1/2" />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+      {/* Capsule nav */}
+      <div className="container-x pt-3">
+        <div className={cn("capsule flex h-14 items-center justify-between gap-4 rounded-full pl-5 pr-2 md:h-[60px] md:pl-6", scrolled && "is-scrolled")}>
+          <Link href="/" aria-label="MGRS Global — home" className="rounded-md">
+            <Logo size={26} />
+          </Link>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={openCommandPalette}
-            className="hidden h-10 items-center gap-2 rounded-full border border-line-dark px-3 text-sm text-muted-dark-2 transition-colors hover:border-muted-dark-2 hover:text-white md:inline-flex"
-            aria-label="Search and quick actions (Ctrl K)"
-          >
-            <Search className="size-4" aria-hidden />
-            <kbd className="font-mono text-[11px] tracking-wide">⌘K</kbd>
-          </button>
-          <Magnetic className="hidden sm:inline-flex">
-            <Button asChild size="sm" className="h-10 px-5">
-              <Link prefetch={false} href="/demo">Book a demo</Link>
-            </Button>
-          </Magnetic>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="grid size-10 place-items-center rounded-full border border-line-dark text-white lg:hidden"
-            aria-label="Open menu"
-          >
-            <Menu className="size-5" aria-hidden />
-          </button>
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {nav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(item.href + "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
+                    active ? "bg-white/[0.06] text-white" : "text-muted-dark-2 hover:text-white",
+                  )}
+                >
+                  {item.label}
+                  {active && <Diamond size={5} className="absolute -bottom-0.5 left-1/2 -translate-x-1/2" />}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              className="hidden h-10 items-center gap-2 rounded-full border border-line-dark px-3 text-sm text-muted-dark-2 transition-colors hover:border-muted-dark-2 hover:text-white md:inline-flex"
+              aria-label="Search and quick actions (Ctrl K)"
+            >
+              <Search className="size-4" aria-hidden />
+              <kbd className="font-mono text-[11px] tracking-wide">⌘K</kbd>
+            </button>
+            <Magnetic className="hidden sm:inline-flex">
+              <Button asChild size="sm" className="h-10 px-5">
+                <Link prefetch={false} href="/demo">Book a demo</Link>
+              </Button>
+            </Magnetic>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="grid size-10 place-items-center rounded-full border border-line-dark text-white lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="size-5" aria-hidden />
+            </button>
+          </div>
         </div>
       </div>
 

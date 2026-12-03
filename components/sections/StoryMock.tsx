@@ -5,7 +5,7 @@ import * as m from "motion/react-m";
 import { Bell, Check, CheckCheck, FileText, CalendarCheck, PhoneCall, ArrowDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Diamond } from "@/components/brand/Diamond";
-import { Waveform } from "./PipelineHero";
+import { Waveform } from "./Waveform";
 import { cn, EASE } from "@/lib/utils";
 
 export const storySteps = [

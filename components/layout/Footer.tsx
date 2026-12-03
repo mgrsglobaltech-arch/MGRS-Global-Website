@@ -5,8 +5,18 @@ import { footerNav, site } from "@/content/site";
 export function Footer() {
   const socials = Object.entries(site.socials).filter(([, url]) => url);
   return (
-    <footer className="relative border-t border-line-dark bg-ink">
-      <div className="container-x grid gap-14 py-16 md:py-20 lg:grid-cols-[1.2fr_2fr]">
+    <footer className="relative overflow-hidden bg-ink">
+      {/* Horizon wordmark — decorative; the real logo sits in the column below */}
+      <div aria-hidden className="relative h-[clamp(170px,30vw,420px)] overflow-hidden border-t border-line-dark">
+        <div className="horizon" />
+        <div className="container-x relative flex h-full items-end justify-between pb-[5.5vw] font-extrabold lowercase leading-[0.8] text-white">
+          {["m", "g", "r", "s"].map((l) => (
+            <span key={l} className="text-[clamp(84px,19vw,300px)] tracking-[-0.05em]">{l}</span>
+          ))}
+          <span className="mb-[1.2vw] inline-block size-[clamp(16px,3.4vw,54px)] rotate-45 bg-signal" />
+        </div>
+      </div>
+      <div className="container-x grid gap-14 border-t border-line-dark py-16 md:py-20 lg:grid-cols-[1.2fr_2fr]">
         <div className="space-y-6">
           <Logo size={44} showGlobal />
           <p className="max-w-xs text-[15px] text-muted-dark-2">{site.tagline}</p>
