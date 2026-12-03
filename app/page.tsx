@@ -1,14 +1,33 @@
-import { PageHero, PlaceholderSection } from "@/components/sections/PageHero";
+import { PipelineHero } from "@/components/sections/PipelineHero";
+import { ScrollStory } from "@/components/sections/ScrollStory";
+import { CallDemo } from "@/components/sections/CallDemo";
+import { WhatsAppSim } from "@/components/sections/WhatsAppSim";
+import { DashboardPreview } from "@/components/sections/DashboardPreview";
+import { RoiCalculator } from "@/components/sections/RoiCalculator";
+import { BentoServices } from "@/components/sections/BentoServices";
+import { Industries } from "@/components/sections/Industries";
+import { PricingCards } from "@/components/sections/PricingCards";
+import { WhyUs, TrustStrip } from "@/components/sections/WhyTrust";
+import { Faq } from "@/components/sections/Faq";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { faq } from "@/content/faq";
 
 export default function Home() {
   return (
     <>
-      <PageHero
-        eyebrow="AI lead automation · Software · IT talent"
-        title="Every lead called, qualified and followed up — automatically."
-        lead="Your ads bring in leads. Our AI calls them in your voice, follows up on WhatsApp, and shows you exactly who's ready to buy."
-      />
-      <PlaceholderSection title="Home sections" note="Phase 2: pipeline hero, scroll story, call demo, WhatsApp simulator, dashboard, ROI, bento, pricing, FAQ, CTA" />
+      <PipelineHero />
+      <ScrollStory />
+      <CallDemo />
+      <WhatsAppSim />
+      <DashboardPreview />
+      <RoiCalculator />
+      <BentoServices />
+      <Industries />
+      <PricingCards />
+      <WhyUs />
+      <TrustStrip />
+      <Faq items={faq} />
+      <CtaBand />
     </>
   );
 }

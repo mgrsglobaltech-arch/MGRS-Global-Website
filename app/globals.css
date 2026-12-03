@@ -187,3 +187,24 @@ html.has-diamond-cursor input, html.has-diamond-cursor textarea { cursor: text !
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Bento micro-animations ─────────────────────────────────── */
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes reel { from { background-position: 0 0; } to { background-position: 0 300%; } }
+
+.bento-ad { transition: transform 500ms var(--ease-brand); }
+.bento-ad[data-i="0"] { transform: rotate(0deg); }
+.bento-ad[data-i="1"] { transform: rotate(6deg) translateX(10px); }
+.bento-ad[data-i="2"] { transform: rotate(-6deg) translateX(-10px); }
+.group\/spot:hover .bento-ad[data-i="1"] { transform: rotate(14deg) translateX(36px); }
+.group\/spot:hover .bento-ad[data-i="2"] { transform: rotate(-14deg) translateX(-36px); }
+
+.bento-person { transition: left 500ms var(--ease-brand), border-color 500ms; }
+.bento-person[data-i="0"] { left: 30px; }
+.bento-person[data-i="1"] { left: 48px; }
+.bento-person[data-i="2"] { left: 66px; }
+.bento-person[data-i="3"] { left: 84px; }
+.group\/spot:hover .bento-person[data-i="0"] { left: 0; }
+.group\/spot:hover .bento-person[data-i="1"] { left: 46px; }
+.group\/spot:hover .bento-person[data-i="2"] { left: 92px; }
+.group\/spot:hover .bento-person[data-i="3"] { left: 138px; border-color: rgb(255 79 31 / 0.5); }
