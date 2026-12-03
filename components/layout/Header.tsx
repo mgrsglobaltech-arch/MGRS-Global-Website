@@ -56,7 +56,7 @@ export function Header() {
 
       {/* Capsule nav */}
       <div className="container-x pt-3">
-        <div className={cn("capsule flex h-14 items-center justify-between gap-4 rounded-full pl-5 pr-2 md:h-[60px] md:pl-6", scrolled && "is-scrolled")}>
+        <div className={cn("capsule mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-[max-width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:h-[60px] md:pl-6", scrolled && "is-scrolled lg:max-w-[960px]")}>
           <Link href="/" aria-label="MGRS Global — home" className="rounded-md">
             <Logo size={26} />
           </Link>

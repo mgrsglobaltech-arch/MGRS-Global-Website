@@ -54,7 +54,7 @@ export const footerNav = [
     links: [
       { href: "/product", label: "AI Lead Automation" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/#roi", label: "ROI calculator" },
+      { href: "/pricing#roi", label: "ROI calculator" },
       { href: "/demo", label: "Book a demo" },
     ],
   },

@@ -7,6 +7,7 @@ import { Section, SectionHead, ProcessSteps, CardGrid, Tbc } from "@/components/
 import { ScrollStory } from "@/components/sections/ScrollStory";
 import { CallDemo } from "@/components/sections/CallDemo";
 import { DashboardPreview } from "@/components/sections/DashboardPreview";
+import { WhatsAppSim } from "@/components/sections/WhatsAppSim";
 import { PricingCards } from "@/components/sections/PricingCards";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -107,6 +108,7 @@ export default function ProductPage() {
 
       <ScrollStory />
       <CallDemo />
+      <WhatsAppSim />
       <DashboardPreview />
 
       <Section labelledBy="setup-title">

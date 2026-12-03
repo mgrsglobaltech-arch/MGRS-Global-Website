@@ -10,7 +10,6 @@ import { HeroDiamond, StaticDiamond } from "@/components/three/HeroDiamond";
 import { Scramble } from "@/components/motion/Scramble";
 import { Waveform } from "./Waveform";
 import { sampleLeads } from "@/content/demo-data";
-import { site } from "@/content/site";
 import { useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
@@ -32,15 +31,10 @@ export function LeadEngineHero() {
             <Scramble text="AI lead automation · Software · IT talent" />
           </span>
         </div>
-        <h1
-          id="hero-title"
-          className="h1 mx-auto mt-7 max-w-[15ch] bg-gradient-to-b from-white from-40% to-[#A8A8A3] bg-clip-text !text-[clamp(40px,6.6vw,96px)] text-transparent"
-        >
-          Every lead called, qualified and followed up<span className="text-signal"> — </span>automatically.
+        <h1 id="hero-title" className="h1 mx-auto mt-7 max-w-[15ch] !text-[clamp(40px,6.6vw,96px)]">
+          <HeroWords />
         </h1>
-        <p className="lead mx-auto mt-7 max-w-2xl">
-          {site.supporting}
-        </p>
+        <p className="lead mx-auto mt-7 max-w-xl">Your ads bring the leads. Our AI calls them in your voice.</p>
         <div className="rise mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "160ms" }}>
           <Magnetic>
             <Button asChild size="lg">
@@ -55,7 +49,7 @@ export function LeadEngineHero() {
         </div>
         <p className="rise mt-6 text-[15px] text-muted-dark-2" style={{ animationDelay: "220ms" }}>
           <Link href="/services" className="group inline-flex items-center gap-2 hover:text-white">
-            Also building software and teams for growing businesses
+            Software &amp; IT teams, too
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
         </p>
@@ -65,6 +59,29 @@ export function LeadEngineHero() {
         <LeadEngine />
       </div>
     </section>
+  );
+}
+
+/** Headline words rise in one after another (each carries its own white→grey fill). */
+function HeroWords() {
+  const parts = ["Every", "lead", "called,", "qualified", "and", "followed", "up", "—", "automatically."];
+  return (
+    <>
+      {parts.map((w, i) => (
+        <span key={i}>
+          <span
+            className={cn(
+              "word-in",
+              w === "—" ? "text-signal" : "bg-gradient-to-b from-white from-30% to-[#A8A8A3] bg-clip-text text-transparent",
+            )}
+            style={{ animationDelay: `${120 + i * 70}ms` }}
+          >
+            {w}
+          </span>
+          {i < parts.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
   );
 }
 

@@ -401,3 +401,92 @@ html.has-diamond-cursor input, html.has-diamond-cursor textarea { cursor: text !
 }
 @keyframes strand-run { from { stroke-dashoffset: 110; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .strand-light { display: none; } }
+
+/* ── v3: video-reference layout ── */
+
+/* Light panels that sit on the dark page with rounded corners */
+.light-panel {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: 28px;
+  margin-inline: 8px;
+}
+@media (min-width: 768px) { .light-panel { border-radius: 40px; margin-inline: 16px; } }
+/* In the components layer so colour utilities on nested (e.g. dark) components still win */
+@layer components {
+  .light-panel :is(h2, h3, h4) { color: var(--color-ink); }
+  .light-panel .eyebrow { color: var(--color-muted); }
+  .light-panel .lead { color: var(--color-muted); }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(10 10 11 / 0.1);
+  background: #fff;
+  padding: 0.4rem 0.8rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Words light up as the heading scrolls through the viewport (CSS scroll timeline; static elsewhere) */
+.sw-word { color: var(--color-white); }
+@supports (animation-timeline: view()) {
+  .sw-word {
+    color: #85857f;
+    animation: sw-on linear both;
+    animation-timeline: view();
+    animation-range: cover calc(18% + var(--p) * 26%) cover calc(24% + var(--p) * 26%);
+  }
+  @keyframes sw-on { to { color: var(--color-white); } }
+}
+@media (prefers-reduced-motion: reduce) { .sw-word { animation: none; color: var(--color-white); } }
+
+/* Dotted planet */
+.planet-spin { animation: planet-x 24s linear infinite; }
+@keyframes planet-x { to { transform: translateX(-288px); } }
+@media (prefers-reduced-motion: reduce) { .planet-spin { animation: none; } }
+
+/* Glow card (contact) */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid var(--color-line-dark);
+  background: var(--color-ink-2);
+}
+.glow-card::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -25%;
+  height: 85%;
+  background: radial-gradient(48% 62% at 50% 100%, #fff 0%, #ffe3d6 16%, #ff8a5c 36%, rgb(255 79 31 / 0.55) 55%, rgb(255 79 31 / 0.12) 72%, transparent 85%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Intro: logo splash on the first Home visit of a session */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  pointer-events: none;
+  animation: intro-out 0.55s 0.85s var(--ease-brand) forwards;
+}
+.intro > * { animation: intro-logo 0.8s var(--ease-brand) both; }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-logo { from { opacity: 0; transform: scale(0.92); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+html[data-intro="seen"] .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* Word-by-word hero entrance */
+.word-in { display: inline-block; animation: word-in 0.7s var(--ease-brand) both; }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.35em); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }

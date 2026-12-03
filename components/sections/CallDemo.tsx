@@ -24,7 +24,8 @@ const BARS = 40;
  * Uses /audio/demo-{scenario}-{lang}.mp3 when present (Web Audio analyser drives the waveform);
  * otherwise runs a silent timed simulation so the transcript demo still works. [TBC — record real demos]
  */
-export function CallDemo() {
+/** `bare` renders just the demo (no section heading/padding), for embedding in another section. */
+export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
   const [scenario, setScenario] = useState<Scenario>("real-estate");
   const [lang, setLang] = useState<Lang>("en");
   const [playing, setPlaying] = useState(false);
@@ -161,9 +162,15 @@ export function CallDemo() {
   const fmt = (s: number) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
 
   return (
-    <section id="call-demo" aria-labelledby="call-title" className="section relative scroll-mt-20 overflow-hidden border-t border-line-dark">
-      <div aria-hidden className="glow absolute -left-40 top-20 h-[600px] w-[600px]" />
-      <div className="container-x relative">
+    <section
+      id={bare ? undefined : "call-demo"}
+      aria-labelledby={bare ? undefined : "call-title"}
+      aria-label={bare ? "AI call demo" : undefined}
+      className={bare ? "relative" : "section relative scroll-mt-20 overflow-hidden border-t border-line-dark"}
+    >
+      {!bare && <div aria-hidden className="glow absolute -left-40 top-20 h-[600px] w-[600px]" />}
+      <div className={bare ? "relative" : "container-x relative"}>
+        {!bare && (
         <Reveal className="max-w-3xl">
           <Eyebrow>Hear the AI agent</Eyebrow>
           <h2 id="call-title" className="h2 mt-5">
@@ -173,8 +180,9 @@ export function CallDemo() {
             Pick a scenario and press play. Follow the conversation as the agent qualifies the lead and books the next step.
           </p>
         </Reveal>
+        )}
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", !bare && "mt-10")}>
           <div role="tablist" aria-label="Scenario" className="flex flex-wrap gap-2">
             {scenarios.map((s) => (
               <button

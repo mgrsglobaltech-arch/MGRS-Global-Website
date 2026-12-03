@@ -25,7 +25,7 @@ const groups: { heading: string; items: Item[] }[] = [
     items: [
       { label: "Book a demo", href: "/demo", icon: CalendarCheck, keywords: ["meeting", "call"] },
       { label: "WhatsApp us", href: site.whatsapp, icon: MessageCircle, external: true, keywords: ["chat"] },
-      { label: "Calculate ROI", href: "/#roi", icon: Calculator, keywords: ["roi", "calculator", "revenue"] },
+      { label: "Calculate ROI", href: "/pricing#roi", icon: Calculator, keywords: ["roi", "calculator", "revenue"] },
       { label: "Email us", href: `mailto:${site.email}`, icon: Mail, external: true },
       { label: "Call us", href: site.phone.tel, icon: Phone, external: true },
     ],
@@ -47,12 +47,12 @@ const groups: { heading: string; items: Item[] }[] = [
     ],
   },
   {
-    heading: "Home sections",
+    heading: "Jump to",
     items: [
       { label: "How it works", href: "/#how-it-works", icon: ArrowRight },
       { label: "Hear the AI agent", href: "/#call-demo", icon: ArrowRight },
-      { label: "WhatsApp follow-up", href: "/#whatsapp", icon: ArrowRight },
-      { label: "Dashboard preview", href: "/#dashboard", icon: ArrowRight },
+      { label: "WhatsApp follow-up", href: "/product#whatsapp", icon: ArrowRight },
+      { label: "Dashboard preview", href: "/product#dashboard", icon: ArrowRight },
       { label: "FAQ", href: "/#faq", icon: ArrowRight },
     ],
   },

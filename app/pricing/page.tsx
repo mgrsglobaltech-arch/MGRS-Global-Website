@@ -7,6 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHead } from "@/components/sections/Blocks";
 import { PricingCards } from "@/components/sections/PricingCards";
 import { Faq } from "@/components/sections/Faq";
+import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
@@ -120,6 +121,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
+      <RoiCalculator />
       <Faq items={billingFaq} title="Billing questions." />
       <CtaBand />
     </>
