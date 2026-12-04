@@ -128,7 +128,6 @@ export default function ProductPage() {
           lead="The agent only talks to people who asked to hear from you."
         />
         <CardGrid items={consentPoints.map((c, i) => ({ ...c, icon: consentIcons[i] }))} cols={4} />
-        <p className="mt-4 font-mono text-[11px] uppercase tracking-wide text-muted-dark-2">[Confirm each statement before launch]</p>
       </Section>
 
       <PricingCards />

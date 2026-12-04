@@ -1,8 +1,9 @@
 import { Diamond } from "@/components/brand/Diamond";
+import { DotGlobe } from "./DotGlobe";
 
 const LINE = "Built in Hyderabad, for growing businesses everywhere.";
 
-/** Heading whose words light up as it scrolls by, over a slowly turning dotted planet. */
+/** Heading whose words light up as it scrolls by, over a dotted world globe with arcs flying out from Hyderabad. */
 export function GlobalReach() {
   const words = LINE.split(" ");
   return (
@@ -19,47 +20,14 @@ export function GlobalReach() {
           ))}
         </h2>
       </div>
-      <DottedPlanet />
+      <div className="relative mx-auto -mt-2 w-[118%] max-w-[880px] -translate-x-[7.6%] md:mt-2 md:w-full md:translate-x-0">
+        <div className="relative -mb-[22%] aspect-square [mask-image:linear-gradient(to_bottom,black_60%,transparent_86%)]">
+          <DotGlobe className="absolute inset-0 size-full" />
+        </div>
+        <p className="relative z-10 px-5 pb-4 text-center text-[14px] text-muted-dark-2">
+          <span className="font-semibold text-white">Based in Hyderabad</span> · working with businesses across India and worldwide
+        </p>
+      </div>
     </section>
-  );
-}
-
-function DottedPlanet() {
-  return (
-    <div aria-hidden className="relative mx-auto -mt-4 aspect-[2/1] w-[160%] max-w-none -translate-x-[18.75%] md:mt-0 md:w-full md:max-w-[1200px] md:translate-x-0">
-      <svg viewBox="0 0 1000 500" className="absolute inset-0 size-full">
-        <defs>
-          <pattern id="planet-dots" width="14.4" height="14.4" patternUnits="userSpaceOnUse">
-            <circle cx="7.2" cy="7.2" r="2.1" fill="#E8E6E1" />
-          </pattern>
-          <clipPath id="planet-clip">
-            <circle cx="500" cy="560" r="430" />
-          </clipPath>
-          <radialGradient id="planet-shade" cx="0.5" cy="0.1" r="0.75">
-            <stop offset="0" stopColor="#0A0A0B" stopOpacity="0.05" />
-            <stop offset="0.55" stopColor="#0A0A0B" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#0A0A0B" stopOpacity="1" />
-          </radialGradient>
-          <radialGradient id="planet-atmo" cx="0.5" cy="1" r="0.62">
-            <stop offset="0.62" stopColor="#FF4F1F" stopOpacity="0" />
-            <stop offset="0.7" stopColor="#FF4F1F" stopOpacity="0.55" />
-            <stop offset="0.76" stopColor="#FFB08F" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#FF4F1F" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        {/* atmosphere glow */}
-        <ellipse cx="500" cy="560" rx="610" ry="610" fill="url(#planet-atmo)" />
-        <g clipPath="url(#planet-clip)">
-          <rect x="0" y="0" width="1000" height="500" fill="#121214" />
-          <g className="planet-spin">
-            <rect x="0" y="100" width="1600" height="420" fill="url(#planet-dots)" opacity="0.55" />
-          </g>
-          <circle cx="500" cy="560" r="430" fill="url(#planet-shade)" />
-        </g>
-        <circle cx="500" cy="560" r="436" fill="none" stroke="#FF4F1F" strokeOpacity="0.6" strokeWidth="18" style={{ filter: "blur(14px)" }} />
-        <circle cx="500" cy="560" r="430" fill="none" stroke="#FFB08F" strokeOpacity="0.9" strokeWidth="2" />
-      </svg>
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
-    </div>
   );
 }

@@ -1,0 +1,7 @@
+Demo call audio (demo-*.mp3) — synthetic sample voices generated with Piper TTS (https://github.com/rhasspy/piper, MIT/GPL engine)
+Voice models (https://huggingface.co/rhasspy/piper-voices):
+- en_US-john-medium, en_US-kristin-medium — public domain
+- te_IN-venkatesh-medium, te_IN-padmavathi-medium — trained on IndicVoices-R (CC BY 4.0, AI4Bharat)
+- ta_IN-google-medium — Google crowdsourced Tamil speech (OpenSLR 65), CC BY-SA 4.0
+- kn_IN-google-medium — Google crowdsourced Kannada speech (OpenSLR 79), CC BY-SA 4.0
+These recordings are CC BY-SA 4.0 where derived from CC BY-SA data.

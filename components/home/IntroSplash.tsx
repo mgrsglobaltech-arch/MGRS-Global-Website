@@ -1,8 +1,7 @@
-import { Logo } from "@/components/brand/Logo";
-
 /**
- * Logo splash on the first Home visit of a browser session (CSS only, ~1.4s,
- * never blocks clicks; skipped under reduced motion and on repeat visits).
+ * Entry animation on the first page view of a browser session: the logo appears, then the
+ * camera zooms into the orange diamond until it fills the screen, and the site is revealed.
+ * CSS only (~2s), never blocks clicks; skipped under reduced motion and on repeat visits.
  */
 export function IntroSplash() {
   return (
@@ -14,7 +13,13 @@ export function IntroSplash() {
         }}
       />
       <div className="intro" aria-hidden>
-        <Logo size={56} showGlobal />
+        <div className="intro-stack">
+          <div className="intro-logo">
+            <span className="intro-word">mgrs</span>
+            <span className="intro-diamond" />
+          </div>
+          <span className="intro-global">GLOBAL</span>
+        </div>
       </div>
     </>
   );

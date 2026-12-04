@@ -49,7 +49,11 @@ export function Section({
 /** Numbered process steps on a horizontal diamond rail. */
 export function ProcessSteps({ steps }: { steps: { name: string; text: string }[] }) {
   return (
-    <Stagger className={cn("mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line-dark bg-line-dark sm:grid-cols-2", steps.length >= 5 ? "lg:grid-cols-3 xl:grid-cols-6" : "lg:grid-cols-4")}>
+    <Stagger className={cn("mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line-dark bg-line-dark sm:grid-cols-2", steps.length === 5
+          ? "lg:grid-cols-5 sm:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1"
+          : steps.length >= 6
+            ? "lg:grid-cols-3 xl:grid-cols-6"
+            : "lg:grid-cols-4")}>
       {steps.map((s, i) => (
         <StaggerItem key={s.name} className="bg-ink-2 p-6">
           <div className="flex items-center gap-3">

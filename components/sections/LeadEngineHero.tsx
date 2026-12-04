@@ -6,7 +6,7 @@ import { ArrowRight, Camera, Check, CheckCheck, LayoutDashboard, Megaphone, Mess
 import { Button } from "@/components/ui/button";
 import { Diamond } from "@/components/brand/Diamond";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { HeroDiamond, StaticDiamond } from "@/components/three/HeroDiamond";
+import { AiCore } from "@/components/visual/AiCore";
 import { Scramble } from "@/components/motion/Scramble";
 import { Waveform } from "./Waveform";
 import { sampleLeads } from "@/content/demo-data";
@@ -227,8 +227,8 @@ function LeadEngine() {
           style={{ left: `${(485 / W) * 100}%`, top: `${(145 / H) * 100}%`, width: `${(150 / W) * 100}%`, aspectRatio: "1" }}
         >
           <span aria-hidden className="chip-pins" />
-          <div className="relative size-[92%]">
-            <HeroDiamond />
+          <div className="relative size-[86%]">
+            <AiCore active={step >= 1} />
           </div>
           <span className="absolute -bottom-7 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-dark-2">mgrs ai agent</span>
         </div>
@@ -268,8 +268,8 @@ function LeadEngine() {
         <div className={cn("v-trace mx-auto h-10", animate && step === 0 && "is-on")} key={`vin-${cycle}`} aria-hidden />
         <div className={cn("engine-chip mx-auto grid size-28 place-items-center", step >= 1 && "is-on")}>
           <span aria-hidden className="chip-pins" />
-          <div className="relative size-[88%]">
-            <StaticDiamond />
+          <div className="relative size-[86%]">
+            <AiCore active={step >= 1} />
           </div>
         </div>
         <div className={cn("v-trace mx-auto h-10", animate && step >= 1 && "is-on")} key={`vout-${cycle}-${step >= 1}`} aria-hidden />

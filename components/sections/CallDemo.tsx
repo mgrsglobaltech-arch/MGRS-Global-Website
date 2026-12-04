@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import {
   availableAudio,
   callOutcomes,
+  demoDuration,
   languages,
   scenarios,
   transcripts,
@@ -21,8 +22,9 @@ const BARS = 40;
 
 /**
  * "Hear the AI agent" (CLAUDE.md §6.3).
- * Uses /audio/demo-{scenario}-{lang}.mp3 when present (Web Audio analyser drives the waveform);
- * otherwise runs a silent timed simulation so the transcript demo still works. [TBC — record real demos]
+ * Uses /audio/demo-{scenario}-{lang}.mp3 when present (Web Audio analyser drives the waveform).
+ * Otherwise it speaks each line with the visitor's device voice for that language (Web Speech API),
+ * and if the device has none, runs a silent timed simulation so the transcript still plays.
  */
 /** `bare` renders just the demo (no section heading/padding), for embedding in another section. */
 export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
@@ -32,7 +34,8 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
   const [time, setTime] = useState(0);
 
   const lines = transcripts[scenario][lang];
-  const duration = lines[lines.length - 1].t + 4;
+  const duration = demoDuration(scenario, lang);
+  const langInfo = languages.find((l) => l.id === lang)!;
   const ended = time >= duration;
   const activeIdx = lines.reduce((acc, l, i) => (time >= l.t ? i : acc), -1);
   const speaker = activeIdx >= 0 ? lines[activeIdx].who : null;
@@ -50,10 +53,33 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
 
   const hasAudio = availableAudio.includes(`demo-${scenario}-${lang}.mp3`);
 
+  // Device-voice (speech synthesis) mode for languages without a recording.
+  const [deviceVoice, setDeviceVoice] = useState<"unknown" | "yes" | "no">("unknown");
+  const holdRef = useRef(Infinity); // clock may not pass this until the current line finishes speaking
+  const spokenRef = useRef(-1);
+  const useTts = !hasAudio && deviceVoice === "yes";
+
+  useEffect(() => {
+    if (hasAudio || typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setDeviceVoice(hasAudio ? "unknown" : "no");
+      return;
+    }
+    const check = () => {
+      const code = langInfo.bcp47.slice(0, 2);
+      setDeviceVoice(speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith(code)) ? "yes" : "no");
+    };
+    check();
+    speechSynthesis.addEventListener("voiceschanged", check);
+    return () => speechSynthesis.removeEventListener("voiceschanged", check);
+  }, [hasAudio, langInfo.bcp47]);
+
   const reset = useCallback(() => {
     setPlaying(false);
     setTime(0);
     timeRef.current = 0;
+    holdRef.current = Infinity;
+    spokenRef.current = -1;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) speechSynthesis.cancel();
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -76,7 +102,7 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
       if (hasAudio && audioRef.current) {
         timeRef.current = audioRef.current.currentTime;
       } else {
-        timeRef.current = Math.min(duration, timeRef.current + dt);
+        timeRef.current = Math.min(duration, holdRef.current, timeRef.current + dt);
       }
       setTime(timeRef.current);
 
@@ -111,6 +137,30 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
     const end = i + 1 < lines.length ? lines[i + 1].t - 0.4 : duration - 1;
     return t < end;
   };
+
+  // Device-voice mode: speak each line as it becomes active; hold the clock until it finishes.
+  useEffect(() => {
+    if (!useTts || !playing || activeIdx < 0 || spokenRef.current === activeIdx) return;
+    spokenRef.current = activeIdx;
+    const line = lines[activeIdx];
+    const next = lines[activeIdx + 1];
+    holdRef.current = next ? next.t - 0.01 : duration - 0.01;
+    const code = langInfo.bcp47.slice(0, 2);
+    const voices = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(code));
+    const u = new SpeechSynthesisUtterance(line.text);
+    u.lang = langInfo.bcp47;
+    u.voice = voices[line.who === "agent" ? 0 : Math.min(1, voices.length - 1)] ?? null;
+    u.pitch = line.who === "lead" && voices.length < 2 ? 1.3 : 1;
+    u.rate = 1.02;
+    u.onend = () => {
+      if (spokenRef.current !== activeIdx) return;
+      holdRef.current = Infinity;
+      timeRef.current = next ? Math.max(timeRef.current, next.t) : duration;
+    };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIdx, playing, useTts]);
 
   // Keep the active line in view inside the transcript box.
   useEffect(() => {
@@ -148,6 +198,13 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
         await ctxRef.current?.resume();
         await audioRef.current.play();
       }
+    } else if (useTts && playing) {
+      // Pausing: stop speaking; the current line is spoken again on resume.
+      speechSynthesis.cancel();
+      spokenRef.current = -1;
+      holdRef.current = timeRef.current;
+    } else if (useTts) {
+      holdRef.current = Infinity;
     }
     setPlaying((p) => !p);
   };
@@ -155,6 +212,11 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
   const seek = (t: number) => {
     timeRef.current = t;
     setTime(t);
+    if (useTts) {
+      speechSynthesis.cancel();
+      spokenRef.current = -1;
+      holdRef.current = Infinity;
+    }
     if (audioRef.current) audioRef.current.currentTime = t;
   };
 
@@ -199,7 +261,8 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
               </button>
             ))}
           </div>
-          <div role="tablist" aria-label="Language" className="inline-flex self-start rounded-full border border-line-dark bg-ink-2 p-1">
+          <div className="flex flex-col gap-1.5 sm:items-end">
+          <div role="tablist" aria-label="Language" className="flex max-w-full self-start overflow-x-auto rounded-full border border-line-dark bg-ink-2 p-1 [scrollbar-width:none] sm:self-auto [&::-webkit-scrollbar]:hidden">
             {languages.map((l) => (
               <button
                 key={l.id}
@@ -207,7 +270,7 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
                 aria-selected={lang === l.id}
                 onClick={() => setLang(l.id)}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors",
+                  "flex-none rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors sm:px-3.5",
                   lang === l.id ? "bg-signal text-ink" : "text-muted-dark-2 hover:text-white",
                 )}
               >
@@ -215,6 +278,8 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
               </button>
             ))}
           </div>
+          <p className="text-[12px] text-muted-dark-2">Telugu, Hindi &amp; English included · Tamil, Kannada &amp; more as add-ons</p>
+        </div>
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
@@ -224,7 +289,9 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
               <span className="flex items-center gap-2 text-[13px] font-semibold text-white">
                 <PhoneCall className="size-4 text-signal" aria-hidden /> Outbound call · AI agent
               </span>
-              <span className="illustrative">{hasAudio ? "Demo voice" : "Sample transcript · Illustrative"}</span>
+              <span className="illustrative">
+                {hasAudio ? "Sample AI voice" : useTts ? "Your device's voice" : deviceVoice === "no" ? "Transcript only" : "Sample AI voice"}
+              </span>
             </div>
 
             <div className="my-10 flex h-28 items-center justify-center gap-[3px]" aria-hidden>
@@ -268,7 +335,10 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
             </div>
 
             <p className="mt-6 border-t border-line-dark pt-5 text-[14px] text-muted-dark-2">
-              In production, the agent speaks in your own cloned voice — only with your consent.
+              {!hasAudio && deviceVoice === "no" && (
+                <span className="mb-2 block text-white">No {langInfo.label} voice on this device — follow the transcript.</span>
+              )}
+              Sample voices are synthetic demo voices. In production, the agent speaks in your own cloned voice — only with your consent.
             </p>
           </div>
 

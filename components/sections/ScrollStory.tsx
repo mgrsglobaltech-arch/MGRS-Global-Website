@@ -26,7 +26,7 @@ export function ScrollStory() {
       triggerRef.current = ScrollTrigger.create({
         trigger: sectionRef.current,
         start: "top top",
-        end: () => `+=${window.innerHeight * 3}`,
+        end: () => `+=${window.innerHeight * 2.5}`,
         pin: stageRef.current,
         scrub: true,
         onUpdate: (self) => setStep(Math.min(4, Math.floor(self.progress * 5))),

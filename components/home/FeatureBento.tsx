@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCheck, Play, Users } from "lucide-react";
 import { Waveform } from "@/components/sections/Waveform";
 import { cn } from "@/lib/utils";
+import { LeadFunnel } from "./LeadFunnel";
 
-const card = "group relative flex flex-col overflow-hidden rounded-[24px] border border-line-dark bg-ink-2 p-6 transition-colors hover:border-[#3a3a3f]";
+const card = "bento-card group relative flex flex-col overflow-hidden rounded-[24px] border border-line-dark p-6 transition-colors hover:border-[#3a3a3f]";
 
 function Head({ title, line }: { title: string; line: string }) {
   return (
@@ -26,7 +27,21 @@ export function FeatureBento() {
           Everything between the ad and the sale.
         </h2>
 
+        <p className="mx-auto mt-4 max-w-xl text-center text-[17px] text-muted-dark-2">One system captures, calls, qualifies and follows up — and shows you the numbers.</p>
+
         <div className="mt-14 grid gap-4 md:grid-cols-6">
+          {/* Dashboard infographic */}
+          <div className="bento-card relative overflow-hidden rounded-[24px] border border-line-dark p-5 sm:p-7 md:col-span-6">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-signal">Live dashboard · This month</p>
+                <h3 className="mt-1.5 text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-[-0.02em]">From 1,240 leads to 168 bookings.</h3>
+              </div>
+              <span className="illustrative">Sample data · Illustrative</span>
+            </div>
+            <LeadFunnel />
+          </div>
+
           {/* Voice */}
           <Link href="/product#call-demo" className={cn(card, "md:col-span-4 md:min-h-[320px]")}>
             <div aria-hidden className="absolute -right-20 -top-20 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(255_79_31/0.35),transparent)]" />
@@ -50,18 +65,8 @@ export function FeatureBento() {
             <Head title="WhatsApp follow-up" line="Follow-ups that never forget." />
           </Link>
 
-          {/* Dashboard */}
-          <Link href="/product#dashboard" className={cn(card, "md:col-span-2")}>
-            <div className="flex h-24 items-end gap-1.5" aria-hidden>
-              {[25, 40, 32, 55, 48, 70, 62, 88].map((h, i) => (
-                <span key={i} className={cn("flex-1 rounded-t", i === 7 ? "bg-signal" : "bg-ink-3")} style={{ height: `${h}%` }} />
-              ))}
-            </div>
-            <Head title="Live dashboard" line="Every lead, call and outcome." />
-          </Link>
-
           {/* Ads */}
-          <Link href="/services/meta-ads" className={cn(card, "md:col-span-2")}>
+          <Link href="/services/meta-ads" className={cn(card, "md:col-span-3")}>
             <div className="relative grid aspect-video place-items-center overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#2a1208,#0a0a0b_60%)]" aria-hidden>
               <span className="grid size-12 place-items-center rounded-full bg-white/10 backdrop-blur">
                 <Play className="size-5 translate-x-0.5 text-white" />
@@ -72,7 +77,7 @@ export function FeatureBento() {
           </Link>
 
           {/* CRM */}
-          <Link href="/product" className={cn(card, "md:col-span-2")}>
+          <Link href="/product#dashboard" className={cn(card, "md:col-span-3")}>
             <ul className="space-y-1.5" aria-hidden>
               {["Priya → Ready for sales", "Rahul → Callback Tue", "Ananya → Qualified"].map((r, i) => (
                 <li key={r} className={cn("flex items-center gap-2 rounded-lg px-3 py-2 text-[13px]", i === 0 ? "bg-signal-soft text-white" : "bg-ink text-muted-dark-2")}>

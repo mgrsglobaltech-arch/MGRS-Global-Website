@@ -26,13 +26,13 @@ export function StoryMock({ step }: { step: number }) {
         </span>
         <span className="illustrative">Illustrative</span>
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false}>
         <m.div
           key={step}
-          initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
-          transition={{ duration: 0.45, ease: EASE }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0 } }}
+          transition={{ duration: 0.25, ease: EASE }}
           className="h-[calc(100%-36px)]"
         >
           {step === 0 && <Capture />}
@@ -61,7 +61,7 @@ function Capture() {
               key={k}
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.15 + i * 0.12, ease: EASE }}
+              transition={{ delay: 0.018 + i * 0.042, ease: EASE }}
               className="flex justify-between rounded-lg border border-black/10 px-3 py-2"
             >
               <span className="text-muted">{k}</span>
@@ -74,7 +74,7 @@ function Capture() {
       <m.div
         initial={{ opacity: 0, y: -16, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ delay: 0.6, duration: 0.5, ease: EASE }}
+        transition={{ delay: 0.21, duration: 0.5, ease: EASE }}
         className="flex items-center gap-3 rounded-2xl border border-signal/40 bg-signal-soft p-4"
       >
         <span className="grid size-10 place-items-center rounded-full bg-ink-3 font-bold text-white">P</span>
@@ -136,7 +136,7 @@ function Qualify() {
             key={t}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.15 + i * 0.18, ease: EASE }}
+            transition={{ delay: 0.018 + i * 0.063, ease: EASE }}
             className="inline-flex items-center gap-1.5 rounded-full border border-signal/40 bg-signal-soft px-3.5 py-1.5 text-[14px] font-semibold text-white"
           >
             {t.replace(" ✓", "")} <Check className="size-4 text-signal" aria-hidden />
@@ -162,7 +162,7 @@ function Qualify() {
           <span className="font-mono text-signal">92 / 100</span>
         </div>
         <div className="h-2.5 overflow-hidden rounded-full bg-ink-3">
-          <m.div className="h-full rounded-full bg-signal" initial={{ width: "0%" }} animate={{ width: "92%" }} transition={{ delay: 0.5, duration: 1, ease: EASE }} />
+          <m.div className="h-full rounded-full bg-signal" initial={{ width: "0%" }} animate={{ width: "92%" }} transition={{ delay: 0.175, duration: 1, ease: EASE }} />
         </div>
       </div>
     </div>
@@ -184,7 +184,7 @@ function FollowUp() {
             key={msg.k}
             initial={{ opacity: 0, scale: 0.9, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.2 + i * 0.45, ease: EASE }}
+            transition={{ delay: 0.025 + i * 0.158, ease: EASE }}
             style={{ transformOrigin: "right" }}
             className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] px-3 py-2 text-[13px] text-white"
           >
@@ -208,7 +208,7 @@ function FollowUp() {
       <m.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
+        transition={{ delay: 0.56 }}
         className="mt-auto rounded-lg border border-white/10 px-3 py-2 text-[12px] text-white/60"
       >
         Rule: no reply in 24h → reminder with site-visit slots
@@ -228,10 +228,9 @@ function Close() {
         ].map((r, i) => (
           <m.div
             key={r.n}
-            layout
             initial={i === 0 ? { backgroundColor: "rgba(255,79,31,0)" } : false}
             animate={i === 0 ? { backgroundColor: "rgba(255,79,31,0.12)" } : undefined}
-            transition={{ delay: 0.3, duration: 0.6 }}
+            transition={{ delay: 0.105, duration: 0.6 }}
             className="flex items-center justify-between border-b border-line-dark px-4 py-3.5 last:border-0"
           >
             <span className="flex items-center gap-2 font-semibold text-white">
@@ -244,7 +243,7 @@ function Close() {
       <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.5, ease: EASE }}
+        transition={{ delay: 0.28, duration: 0.5, ease: EASE }}
         className="mt-auto flex items-start gap-3 rounded-2xl bg-white p-4 text-ink shadow-2xl"
       >
         <span className="grid size-9 flex-none place-items-center rounded-full bg-ink text-white">

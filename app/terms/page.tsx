@@ -47,7 +47,15 @@ export default function TermsPage() {
       <h2>6. Governing law</h2>
       <p>These terms are governed by the laws of India; courts in Hyderabad, Telangana have exclusive jurisdiction.</p>
 
-      <h2>7. Contact</h2>
+      <h2>7. Credits</h2>
+      <p>
+        Demo call voices on this website are synthetic sample voices generated with the open-source Piper text-to-speech engine, using
+        voice models trained on openly licensed datasets: IndicVoices-R (CC BY 4.0) for Telugu, Google&apos;s crowdsourced Tamil and
+        Kannada speech datasets (CC BY-SA 4.0), and public-domain English voices. Hindi demos use your device&apos;s own voice. They are not
+        anyone&apos;s cloned voice.
+      </p>
+
+      <h2>8. Contact</h2>
       <p>
         {site.name} · GSTIN {site.gstin} · <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phone.display}
       </p>

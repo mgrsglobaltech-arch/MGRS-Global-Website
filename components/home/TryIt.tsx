@@ -14,7 +14,7 @@ export function TryIt() {
               <Diamond size={12} color="#0A0A0B" />
             </span>
             <h2 id="try-title" className="h2 mt-6">Hear it for yourself.</h2>
-            <p className="mt-3 text-[15px] text-muted">Pick a scenario, press play. Demo voice · Illustrative.</p>
+            <p className="mt-3 text-[15px] text-muted">Pick a scenario and a language, then press play. Sample AI voices in 5 languages.</p>
           </div>
           <div className="relative rounded-[22px] bg-ink p-4 md:p-7">
             <CallDemo bare />

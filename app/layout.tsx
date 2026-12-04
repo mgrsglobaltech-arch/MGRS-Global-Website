@@ -1,3 +1,4 @@
+import { IntroSplash } from "@/components/home/IntroSplash";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${jakarta.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
+        <IntroSplash />
         <JsonLd data={[organizationLd, localBusinessLd]} />
         <a
           href="#main"
