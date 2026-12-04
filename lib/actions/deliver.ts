@@ -28,8 +28,9 @@ export async function sendEmail(opts: { subject: string; text: string; replyTo?:
   const { Resend } = await import("resend");
   const resend = new Resend(key);
   const { error } = await resend.emails.send({
-    from: process.env.RESEND_FROM ?? "MGRS Global Website <website@mgrsglobal.com>",
-    to: (process.env.LEADS_TO_EMAIL ?? "singamanil@mgrsglobal.com").split(",").map((s) => s.trim()),
+    // Until mgrsglobal.com is verified in Resend, its shared test sender works — but only to the Resend account's own email.
+    from: process.env.RESEND_FROM || "MGRS Global Website <onboarding@resend.dev>",
+    to: (process.env.LEADS_TO_EMAIL || "mgrsglobaltech@gmail.com").split(",").map((s) => s.trim()),
     subject: opts.subject,
     text: opts.text,
     replyTo: opts.replyTo,
@@ -55,6 +56,11 @@ export async function postWebhook(payload: Record<string, unknown>) {
     console.error("[crm-webhook]", e);
     return { sent: false as const, reason: String(e) };
   }
+}
+
+/** WhatsApp chat link with a pre-written message — the fallback when online delivery is unavailable. */
+export function whatsappLink(text: string) {
+  return `https://wa.me/919019086169?text=${encodeURIComponent(text.slice(0, 1500))}`;
 }
 
 /** True when at least one delivery channel is configured. */

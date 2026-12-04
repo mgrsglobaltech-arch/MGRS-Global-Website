@@ -5,7 +5,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 const why = [
   { title: "One partner for leads, software and talent", text: "The same team that automates your leads can build your app and staff your tech team." },
   { title: "Built in Hyderabad, serving India and abroad", text: "Based in Kondapur, working with startups, SMBs, enterprises and international clients." },
-  { title: "Clear pricing, no long lock-ins", text: "Straightforward plans sized to your lead volume. [TBC — confirm terms]" },
+  { title: "Clear pricing, short commitment", text: "Published prices sized to your lead volume, with a minimum term of just 3 months." },
   { title: "Direct access to the founding team", text: "You work with the people who build the product — not a ticket queue." },
 ];
 

@@ -199,7 +199,7 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
               </button>
             ))}
           </div>
-          <div role="tablist" aria-label="Language [TBC]" className="inline-flex self-start rounded-full border border-line-dark bg-ink-2 p-1">
+          <div role="tablist" aria-label="Language" className="inline-flex self-start rounded-full border border-line-dark bg-ink-2 p-1">
             {languages.map((l) => (
               <button
                 key={l.id}
@@ -224,7 +224,7 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
               <span className="flex items-center gap-2 text-[13px] font-semibold text-white">
                 <PhoneCall className="size-4 text-signal" aria-hidden /> Outbound call · AI agent
               </span>
-              <span className="illustrative">{hasAudio ? "Demo voice" : "Demo voice [TBC]"}</span>
+              <span className="illustrative">{hasAudio ? "Demo voice" : "Sample transcript · Illustrative"}</span>
             </div>
 
             <div className="my-10 flex h-28 items-center justify-center gap-[3px]" aria-hidden>

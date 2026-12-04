@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Upload } from "lucide-react";
+import { ArrowRight, Loader2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { applySchema, CV_TYPES, MAX_CV_BYTES, type ApplyInput } from "@/lib/validation";
 import { submitApplication } from "@/lib/actions/apply";
@@ -14,6 +14,7 @@ export function ApplyForm({ roles }: { roles: string[] }) {
   const [pending, start] = useTransition();
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [waLink, setWaLink] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string>();
 
@@ -40,6 +41,7 @@ export function ApplyForm({ roles }: { roles: string[] }) {
       if (res.ok) setDone(true);
       else {
         setServerError(res.error);
+        setWaLink(res.whatsapp ?? null);
         Object.entries(res.fieldErrors ?? {}).forEach(([k, m]) => (k === "cv" ? setFileError(m) : setError(k as keyof ApplyInput, { message: m })));
       }
     });
@@ -94,9 +96,14 @@ export function ApplyForm({ roles }: { roles: string[] }) {
       <BotTrap />
       <div className="sm:col-span-2"><Turnstile /></div>
       {serverError && (
-        <p role="alert" className="rounded-xl border border-[#ff7a59]/40 bg-[#ff7a59]/10 px-4 py-3 text-[14px] text-[#ffb7a6] sm:col-span-2">
-          {serverError}
-        </p>
+        <div role="alert" className="rounded-xl border border-[#ff7a59]/40 bg-[#ff7a59]/10 px-4 py-3 text-[14px] text-[#ffb7a6] sm:col-span-2">
+          <p>{serverError}</p>
+          {waLink && (
+            <a href={waLink} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 font-semibold text-ink">
+              Send on WhatsApp <ArrowRight className="size-4" aria-hidden />
+            </a>
+          )}
+        </div>
       )}
       <div className="sm:col-span-2">
         <Button type="submit" size="lg" disabled={pending}>

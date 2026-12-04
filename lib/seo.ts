@@ -12,11 +12,12 @@ export const organizationLd = {
   url: site.url,
   logo,
   foundingDate: String(site.founded),
+  taxID: site.gstin,
   founder: { "@type": "Person", name: site.founder.name, jobTitle: site.founder.role },
   email: site.email,
   telephone: "+919019086169",
   contactPoint: [
-    { "@type": "ContactPoint", telephone: "+919019086169", email: site.email, contactType: "sales", areaServed: ["IN", "Worldwide"], availableLanguage: ["en"] },
+    { "@type": "ContactPoint", telephone: "+919019086169", email: site.email, contactType: "sales", areaServed: ["IN", "Worldwide"], availableLanguage: ["en", "hi", "te"] },
   ],
   ...(sameAs.length ? { sameAs } : {}),
 };
@@ -46,11 +47,11 @@ export const localBusinessLd = {
 
 /** SoftwareApplication for the product; `offers` only once real prices exist in content/pricing.ts. */
 export function productLd() {
-  const priced = plans.filter((p) => p.monthly !== null);
+  const priced = plans;
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: site.product.name,
+    name: site.product.nameTbc ? "MGRS Global AI Lead Automation" : site.product.name,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description: site.supporting,

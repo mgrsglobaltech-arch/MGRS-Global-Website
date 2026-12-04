@@ -63,15 +63,12 @@ export function Footer() {
         <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-muted-dark-2 sm:flex-row sm:items-center sm:justify-between">
           <p>© {site.founded} MGRS Global. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            {socials.length === 0 ? (
-              <span>Social links [TBC]</span>
-            ) : (
-              socials.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-white">
-                  {name}
-                </a>
-              ))
-            )}
+            <span>GSTIN {site.gstin}</span>
+            {socials.map(([name, url]) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-white">
+                {name}
+              </a>
+            ))}
           </div>
         </div>
       </div>

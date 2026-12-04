@@ -93,13 +93,13 @@ export function CardGrid({
   );
 }
 
-/** "[TBC]" chip for unconfirmed content. */
-export function Tbc({ children = "TBC" }: { children?: React.ReactNode }) {
-  return (
-    <span className="ml-1 inline-block rounded border border-dashed border-signal/60 px-1.5 py-0.5 align-middle font-mono text-[10px] uppercase tracking-wide text-signal">
-      {children}
-    </span>
-  );
+/**
+ * Marker for unconfirmed content. Hidden on the live site (renders nothing);
+ * the list of open items lives in content/tbc.ts.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Tbc(props: { children?: React.ReactNode }) {
+  return null;
 }
 
 /** Legal/long-form prose wrapper. */

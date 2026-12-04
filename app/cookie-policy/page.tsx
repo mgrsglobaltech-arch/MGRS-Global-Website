@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 export default function CookiePage() {
   return (
-    <LegalPage title="Cookie policy" updated="[TBC]">
+    <LegalPage title="Cookie policy" updated="4 December 2026">
       <p>We use a small number of cookies and similar technologies. Non-essential cookies are only set after you agree.</p>
 
       <h2>Essential</h2>
       <p>Needed for the site to work — for example remembering your cookie choice and protecting forms from spam (Cloudflare Turnstile).</p>
 
       <h2>Analytics (optional)</h2>
-      <p>Help us understand which pages are useful so we can improve them (Google Analytics 4 or Plausible). <strong>[TBC — which tool]</strong></p>
+      <p>Help us understand which pages are useful so we can improve them (Google Analytics 4).</p>
 
       <h2>Advertising (optional)</h2>
       <p>The Meta Pixel helps us measure our Facebook and Instagram ads and show relevant ads.</p>

@@ -18,6 +18,7 @@ export function ContactForm({ source = "contact" }: { source?: "contact" | "demo
   const [pending, start] = useTransition();
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [waLink, setWaLink] = useState<string | null>(null);
 
   const {
     register,
@@ -57,6 +58,7 @@ export function ContactForm({ source = "contact" }: { source?: "contact" | "demo
       if (res.ok) setDone(true);
       else {
         setServerError(res.error);
+        setWaLink(res.whatsapp ?? null);
         Object.entries(res.fieldErrors ?? {}).forEach(([k, m]) => setError(k as keyof ContactInput, { message: m }));
       }
     });
@@ -93,9 +95,14 @@ export function ContactForm({ source = "contact" }: { source?: "contact" | "demo
         <Turnstile />
       </div>
       {serverError && (
-        <p role="alert" className="rounded-xl border border-[#ff7a59]/40 bg-[#ff7a59]/10 px-4 py-3 text-[14px] text-[#ffb7a6] sm:col-span-2">
-          {serverError}
-        </p>
+        <div role="alert" className="rounded-xl border border-[#ff7a59]/40 bg-[#ff7a59]/10 px-4 py-3 text-[14px] text-[#ffb7a6] sm:col-span-2">
+          <p>{serverError}</p>
+          {waLink && (
+            <a href={waLink} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 font-semibold text-ink">
+              Send on WhatsApp <ArrowRight className="size-4" aria-hidden />
+            </a>
+          )}
+        </div>
       )}
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[13px] text-muted-dark-2">

@@ -108,7 +108,7 @@ export function RoiCalculator() {
             <div className="rounded-2xl border border-dashed border-line-dark p-4">
               <Field
                 label="Assumption: % of leads reached with AI calling"
-                hint="Editable assumption, not a guarantee. [TBC — default to be confirmed]"
+                hint="Editable assumption, not a guarantee."
                 value={aiReach}
                 onChange={setAiReach}
                 min={0}

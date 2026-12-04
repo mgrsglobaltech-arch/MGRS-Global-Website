@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of service" updated="[TBC]">
+    <LegalPage title="Terms of service" updated="4 December 2026">
       <p>
         These terms apply to your use of {site.url}. Services such as AI lead automation, software development and staffing are governed by a
-        separate written agreement with each client. <strong>[TBC]</strong>
+        separate written agreement with each client. If that agreement conflicts with these terms, the agreement applies.
       </p>
 
       <h2>1. Website content</h2>
@@ -39,14 +39,17 @@ export default function TermsPage() {
       <p>The MGRS Global name, logo and website content belong to {site.name}. Don&apos;t use them without permission.</p>
 
       <h2>5. Liability</h2>
-      <p>To the extent permitted by law, we are not liable for indirect losses from using this website. <strong>[TBC]</strong></p>
+      <p>
+        This website is provided “as is”. To the extent permitted by law, we are not liable for any indirect or consequential loss arising from
+        your use of it.
+      </p>
 
       <h2>6. Governing law</h2>
-      <p>These terms are governed by the laws of India; courts in Hyderabad, Telangana have jurisdiction. <strong>[Confirm]</strong></p>
+      <p>These terms are governed by the laws of India; courts in Hyderabad, Telangana have exclusive jurisdiction.</p>
 
       <h2>7. Contact</h2>
       <p>
-        <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phone.display}
+        {site.name} · GSTIN {site.gstin} · <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phone.display}
       </p>
     </LegalPage>
   );

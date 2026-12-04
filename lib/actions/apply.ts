@@ -2,9 +2,9 @@
 
 import { headers } from "next/headers";
 import { applySchema, CV_TYPES, MAX_CV_BYTES, type ActionResult } from "@/lib/validation";
-import { hasDeliveryChannel, looksLikeBot, postWebhook, sendEmail, verifyTurnstile } from "./deliver";
+import { hasDeliveryChannel, looksLikeBot, postWebhook, sendEmail, verifyTurnstile, whatsappLink } from "./deliver";
 
-const GENERIC_ERROR = `We couldn't send your application right now. Please email it to us instead.`;
+const FALLBACK = "One last step: tap below to send your application on WhatsApp, then attach your CV in the chat.";
 
 export async function submitApplication(_: ActionResult | null, form: FormData): Promise<ActionResult> {
   if (looksLikeBot(form)) return { ok: true };
@@ -31,12 +31,18 @@ export async function submitApplication(_: ActionResult | null, form: FormData):
   const human = await verifyTurnstile(form.get("cf-turnstile-response") as string | null, h.get("x-forwarded-for")?.split(",")[0]);
   if (!human) return { ok: false, error: "Please complete the verification and try again." };
 
+  const d = parsed.data;
+  const whatsapp = whatsappLink(
+    [`Hi MGRS Global, I'd like to apply for: ${d.role}`, `Name: ${d.name}`, `Email: ${d.email} · Phone: ${d.phone}`, d.link ? `Link: ${d.link}` : "", d.message || "", "(Attaching my CV here.)"]
+      .filter(Boolean)
+      .join("\n"),
+  );
+
   if (!hasDeliveryChannel()) {
-    console.warn("[apply] No delivery channel configured — application not delivered:", parsed.data.email);
-    return process.env.NODE_ENV === "production" ? { ok: false, error: GENERIC_ERROR } : { ok: true };
+    console.warn("[apply] No delivery channel configured — offering WhatsApp fallback:", d.email);
+    return { ok: false, error: FALLBACK, whatsapp };
   }
 
-  const d = parsed.data;
   const file = cv as File;
   const safeName = file.name.replace(/[^\w.\- ]+/g, "_").slice(0, 120);
   const text = [
@@ -61,5 +67,5 @@ export async function submitApplication(_: ActionResult | null, form: FormData):
     postWebhook({ type: "job_application", submittedAt: new Date().toISOString(), ...d, cvFilename: safeName }),
   ]);
 
-  return email.sent || hook.sent ? { ok: true } : { ok: false, error: GENERIC_ERROR };
+  return email.sent || hook.sent ? { ok: true } : { ok: false, error: FALLBACK, whatsapp };
 }

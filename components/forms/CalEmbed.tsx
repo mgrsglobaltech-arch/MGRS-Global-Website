@@ -21,9 +21,8 @@ export function CalEmbed() {
       <span className="grid size-12 place-items-center rounded-xl bg-ink-3 text-signal">
         <CalendarCheck className="size-5" aria-hidden />
       </span>
-      <p className="mt-5 font-semibold text-white">Online booking is coming soon</p>
-      <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-muted-dark-2">Cal.com link [TBC]</p>
-      <p className="mt-4 max-w-xs text-[15px] text-muted-dark">Until then, send the form or reach us directly and we&apos;ll set up a time.</p>
+      <p className="mt-5 font-semibold text-white">Pick a time with us directly</p>
+      <p className="mt-3 max-w-xs text-[15px] text-muted-dark">Send the form, or message or call us and we&apos;ll book a 30-minute demo at a time that suits you.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-[14px] font-semibold text-ink">
           <MessageCircle className="size-4" aria-hidden /> WhatsApp

@@ -10,16 +10,20 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="[TBC]">
+    <LegalPage title="Privacy policy" updated="4 December 2026">
       <p>
         This policy explains how {site.name} (“we”, “us”) collects and uses personal data when you visit {site.url}, contact us, apply for a
-        job, or when our clients use our AI lead automation product. Registered entity name, CIN and GST: <strong>[TBC]</strong>.
+        job, or when our clients use our AI lead automation product.
       </p>
 
       <h2>1. Who we are</h2>
       <p>
-        {site.name}, {site.address.line1}, {site.address.line2}, {site.address.country}. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>,{" "}
-        {site.phone.display}. Grievance officer under the DPDP Act: <strong>[TBC — name and contact]</strong>.
+        {site.name} (GSTIN {site.gstin}), {site.address.line1}, {site.address.line2}, {site.address.country}. Contact:{" "}
+        <a href={`mailto:${site.email}`}>{site.email}</a>, {site.phone.display}.
+      </p>
+      <p>
+        Grievance officer under the DPDP Act, 2023: {site.founder.name}, {site.founder.role} —{" "}
+        <a href={`mailto:${site.email}`}>{site.email}</a>. We aim to respond to grievances within 30 days.
       </p>
 
       <h2>2. Data we collect on this website</h2>
@@ -40,10 +44,9 @@ export default function PrivacyPage() {
       <h2>4. Our AI lead automation product</h2>
       <p>When a business (our client) uses our product, we process their leads&apos; data on the client&apos;s behalf:</p>
       <ul>
-        <li>We call only people who submitted the client&apos;s ad form and agreed to be contacted. <strong>[Confirm]</strong></li>
+        <li>We call only people who submitted the client&apos;s ad form and agreed to be contacted.</li>
         <li>
-          Calls may be recorded and transcribed to qualify the lead and improve call quality; leads are informed at the start of the call.{" "}
-          <strong>[Confirm wording]</strong>
+          Calls may be recorded and transcribed to qualify the lead and improve call quality; leads are informed at the start of the call.
         </li>
         <li>A client&apos;s voice is cloned only with that person&apos;s written consent, and used only to call that client&apos;s own leads.</li>
         <li>WhatsApp messages are sent through the official WhatsApp Business API and follow its policies.</li>
@@ -53,11 +56,18 @@ export default function PrivacyPage() {
       <h2>5. Sharing</h2>
       <p>
         We share data only with service providers that help us run our services (for example email delivery, hosting, telephony and messaging
-        providers) under contract, or where the law requires it. <strong>[TBC — list processors]</strong>
+        providers) under contract, or where the law requires it. These include website hosting (Vercel), email delivery (Resend), voice AI and
+        telephony providers, the WhatsApp Business API (Meta) and, if you consent to cookies, analytics and advertising tools (Google and Meta).
+        Some providers may process data outside India, with appropriate safeguards.
       </p>
 
       <h2>6. Retention</h2>
-      <p>We keep data only as long as needed for the purposes above or as required by law. <strong>[TBC — retention periods]</strong></p>
+      <p>We keep data only as long as needed for the purposes above or as required by law:</p>
+      <ul>
+        <li>Website enquiries: up to 24 months after our last contact with you.</li>
+        <li>Job applications: up to 12 months, unless you ask us to delete them sooner.</li>
+        <li>Client lead data: for the duration of the client&apos;s contract, then deleted or returned to the client within 90 days.</li>
+      </ul>
 
       <h2>7. Your rights</h2>
       <p>

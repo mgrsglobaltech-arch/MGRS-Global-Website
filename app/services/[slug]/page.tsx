@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { Section, SectionHead, ProcessSteps, CardGrid, Tbc } from "@/components/sections/Blocks";
+import { Section, SectionHead, ProcessSteps, CardGrid } from "@/components/sections/Blocks";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DiamondList } from "@/components/brand/Diamond";
 import { Reveal } from "@/components/motion/Reveal";
@@ -86,7 +86,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {s.stack && (
         <Section labelledBy="stack-title">
-          <SectionHead id="stack-title" eyebrow={isStaffing ? "Roles" : "Technology"} title={<>{s.stackTitle?.replace(" [TBC]", "")} <Tbc /></>} />
+          <SectionHead id="stack-title" eyebrow={isStaffing ? "Roles" : "Technology"} title={s.stackTitle} />
           <ul className="mt-10 flex flex-wrap gap-2">
             {s.stack.map((t) => (
               <li key={t} className="rounded-full border border-line-dark bg-ink-2 px-5 py-2.5 font-semibold text-white">

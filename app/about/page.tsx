@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { Section, SectionHead, CardGrid, Tbc } from "@/components/sections/Blocks";
+import { Section, SectionHead, CardGrid } from "@/components/sections/Blocks";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MapEmbed } from "@/components/sections/MapEmbed";
-import { Monogram } from "@/components/brand/Logo";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { site } from "@/content/site";
 
@@ -27,8 +27,8 @@ const values = [
 
 const timeline = [
   { year: "2026", title: "Founded in Hyderabad", text: "MGRS Global starts in Kondapur.", confirmed: true },
-  { year: site.product.launch, title: "AI Lead Automation launch", text: "Early access opens to businesses running Meta lead ads.", confirmed: false },
-  { year: "Next", title: "What's next", text: "[TBC]", confirmed: false },
+  { year: "Now", title: "Early access open", text: "AI Lead Automation opens to businesses running Meta lead ads.", confirmed: true },
+  { year: "Next", title: "Onboarding our first clients", text: "Launch pricing for our first 20 clients: 50% off setup.", confirmed: true },
 ];
 
 export default function AboutPage() {
@@ -53,9 +53,6 @@ export default function AboutPage() {
               Alongside the product, we build custom software and apps, and help companies hire the tech talent they need — so one partner can
               support growth end to end.
             </p>
-            <p className="text-[14px] text-muted-dark-2">
-              Story copy to be refined by the founder <Tbc />
-            </p>
           </Reveal>
         </div>
       </Section>
@@ -65,7 +62,7 @@ export default function AboutPage() {
           <div aria-hidden className="glow absolute -left-20 -top-20 h-96 w-96" />
           <p className="eyebrow relative">Mission</p>
           <p id="mission-title" className="relative mt-5 max-w-4xl text-[clamp(26px,3.2vw,44px)] font-extrabold leading-tight tracking-tight text-white">
-            Help every growing business turn interest into revenue — automatically. <Tbc />
+            Help every growing business turn interest into revenue — automatically.
           </p>
         </div>
       </Section>
@@ -79,18 +76,25 @@ export default function AboutPage() {
         <SectionHead id="team-title" eyebrow="Leadership" title="Meet the founder." />
         <Reveal className="mt-12">
           <div className="card grid gap-8 p-6 md:grid-cols-[280px_1fr] md:p-8">
-            <div className="grid aspect-square place-items-center rounded-2xl border border-dashed border-line-dark bg-ink">
-              <div className="text-center">
-                <Monogram size={96} />
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-wide text-muted-dark-2">Photo [TBC]</p>
-              </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink">
+              <Image
+                src="/images/singam-anil.webp"
+                alt={`${site.founder.name}, ${site.founder.role} of MGRS Global`}
+                fill
+                sizes="(min-width: 768px) 280px, 100vw"
+                className="object-cover object-top"
+              />
             </div>
             <div className="flex flex-col">
               <h3 className="text-3xl font-extrabold tracking-tight text-white">{site.founder.name}</h3>
               <p className="mt-1 font-semibold text-signal">{site.founder.role}</p>
-              <p className="mt-5 max-w-2xl text-muted-dark">
-                Founder bio to be added <Tbc />
-              </p>
+              <div className="mt-5 max-w-2xl space-y-4 text-muted-dark">
+                <p>
+                  {site.founder.name} founded MGRS Global in Hyderabad in 2026 to help businesses stop losing the leads they already pay
+                  for. He leads the AI lead automation product and the company&apos;s software and IT staffing work.
+                </p>
+                <p>When you work with MGRS Global, you work directly with the founding team — from the first call to going live.</p>
+              </div>
               <div className="mt-auto flex flex-wrap gap-2 pt-8">
                 <a href={`mailto:${site.email}`} className="rounded-full border border-line-dark px-4 py-2 text-[14px] font-semibold text-white hover:border-muted-dark-2">
                   {site.email}
@@ -100,7 +104,9 @@ export default function AboutPage() {
                     LinkedIn <ArrowUpRight className="size-3.5" aria-hidden />
                   </a>
                 ) : (
-                  <span className="rounded-full border border-dashed border-line-dark px-4 py-2 text-[14px] text-muted-dark-2">LinkedIn [TBC]</span>
+                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-line-dark px-4 py-2 text-[14px] font-semibold text-white hover:border-muted-dark-2">
+                    WhatsApp <ArrowUpRight className="size-3.5" aria-hidden />
+                  </a>
                 )}
               </div>
             </div>
@@ -116,7 +122,7 @@ export default function AboutPage() {
             <StaggerItem key={t.title} className="relative">
               <span aria-hidden className="relative block size-3.5 rotate-45 bg-signal" />
               <p className="mt-6 font-mono text-[13px] text-signal">
-                {t.year} {!t.confirmed && <Tbc />}
+                {t.year}
               </p>
               <h3 className="mt-2 text-xl font-bold text-white">{t.title}</h3>
               <p className="mt-2 text-muted-dark-2">{t.text}</p>

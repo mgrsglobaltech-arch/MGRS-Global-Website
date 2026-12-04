@@ -9,7 +9,7 @@ import { Eyebrow, Diamond } from "@/components/brand/Diamond";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { addOns, formatINR, plans } from "@/content/pricing";
+import { addOns, enterprise, formatINR, launchOffer, plans, terms } from "@/content/pricing";
 import { cn, EASE } from "@/lib/utils";
 
 /** Pricing plan cards with monthly/annual toggle (CLAUDE.md §6.9). Values from /content/pricing.ts. */
@@ -23,15 +23,18 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow className="justify-center">Pricing</Eyebrow>
             <h2 id="pricing-title" className="h2 mt-5">
-              Simple plans. Built around your lead volume.
+              Clear prices. Built around your lead volume.
             </h2>
           </Reveal>
         )}
 
+        {!showHeading && <h2 className="sr-only">Plans</h2>}
         <div className="mt-10 flex items-center justify-center gap-3 text-[15px] font-semibold">
           <span className={annual ? "text-muted-dark-2" : "text-white"} id="bill-monthly">Monthly</span>
           <Switch checked={annual} onCheckedChange={setAnnual} aria-label="Bill annually" />
-          <span className={annual ? "text-white" : "text-muted-dark-2"}>Annual</span>
+          <span className={annual ? "text-white" : "text-muted-dark-2"}>
+            Annual <span className="ml-1 rounded-full bg-signal-soft px-2 py-0.5 text-[12px] text-signal">2 months free</span>
+          </span>
         </div>
 
         <div className="mt-10 grid gap-3 lg:grid-cols-3">
@@ -62,19 +65,19 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
                         exit={{ y: -30, opacity: 0 }}
                         transition={{ duration: 0.35, ease: EASE }}
                         className="font-extrabold tracking-tight text-white"
-                        style={{ fontSize: price === null ? 36 : 48, lineHeight: 1 }}
+                        style={{ fontSize: 44, lineHeight: 1 }}
                       >
-                        {price === null ? "₹ TBC" : formatINR(price)}
+                        {formatINR(price)}
                       </m.span>
                     </AnimatePresence>
-                    <span className="pb-1 text-[14px] text-muted-dark-2">/ month{annual && ", billed yearly"}</span>
+                    <span className="pb-1 text-[14px] text-muted-dark-2">/ month</span>
                   </div>
                   <p className="mt-2 text-[14px] text-muted-dark-2">
-                    Setup fee: {p.setupFee === null ? "[TBC]" : formatINR(p.setupFee)}
+                    {annual ? "Billed yearly · 2 months free" : "+ GST"} · Setup {formatINR(p.setupFee)} one-time
                   </p>
 
                   <ul className="mt-7 space-y-3 border-t border-line-dark pt-7 text-[15px]">
-                    {[p.leads, p.whatsapp, ...p.features].map((f) => (
+                    {[...p.limits, ...p.features].map((f) => (
                       <li key={f} className="flex items-start gap-3">
                         <Check className="mt-0.5 size-4 flex-none text-signal" aria-hidden />
                         <span className="text-muted-dark">{f}</span>
@@ -84,7 +87,7 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
 
                   <div className="mt-auto pt-8">
                     <Button asChild size="lg" variant={p.popular ? "primary" : "outline"} className="w-full">
-                      <Link href={`/demo?plan=${encodeURIComponent(p.name)}`}>Book a demo</Link>
+                      <Link prefetch={false} href={`/demo?plan=${encodeURIComponent(p.name)}`}>Book a demo</Link>
                     </Button>
                   </div>
                 </div>
@@ -109,7 +112,16 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
             </Link>
           )}
         </div>
-        <p className="illustrative mt-4 text-center">Plan names, prices and limits are placeholders [TBC]</p>
+        <div className="mt-3 flex flex-col items-center justify-between gap-3 rounded-2xl border border-line-dark p-5 text-[15px] md:flex-row">
+          <p className="text-muted-dark">
+            <span className="font-semibold text-white">Enterprise: </span>from {formatINR(enterprise.from)} / month. {enterprise.text}
+          </p>
+          <Link prefetch={false} href="/contact?interest=AI%20Lead%20Automation%20(Enterprise)" className="group inline-flex flex-none items-center gap-2 font-semibold text-white">
+            Talk to us <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          </Link>
+        </div>
+        <p className="mt-5 text-center text-[14px] font-semibold text-signal">{launchOffer}</p>
+        <p className="mt-1.5 text-center text-[13px] text-muted-dark-2">{terms.join(" · ")}</p>
       </div>
     </section>
   );

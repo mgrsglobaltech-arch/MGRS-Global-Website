@@ -16,7 +16,7 @@ export function UseCases() {
       <div className="container-x">
         <div className="text-center">
           <h2 id="uses-title" className="h2 mx-auto max-w-3xl">Made for businesses that run lead ads.</h2>
-          <p className="mt-3 text-[14px] text-muted">Sample scripts · industries [TBC]</p>
+          <p className="mt-3 text-[14px] text-muted">Sample scripts · Illustrative</p>
         </div>
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((ind) => {

@@ -6,6 +6,7 @@ export const site = {
   name: "MGRS Global",
   url: "https://www.mgrsglobal.com",
   founded: 2026,
+  gstin: "36DQMPS4107K1ZD",
   founder: { name: "Singam Anil", role: "Founder & CEO" },
   tagline: "AI lead automation, software and IT talent for growing businesses.",
   positioning: "Every lead called, qualified and followed up — automatically.",
@@ -27,12 +28,12 @@ export const site = {
     mapQuery: "Innov8 Pranava Business Park, Kondapur, Hyderabad",
   },
   product: {
-    name: "MGRS LeadFlow", // [TBC] working name
+    name: "MGRS LeadFlow", // working name — not shown on the site while nameTbc is true
     nameTbc: true,
-    launch: "January 2027", // [TBC]
+    launch: "January 2027",
     status: "Early access",
   },
-  // [TBC] — add real URLs; empty strings are hidden in the UI.
+  // Add real profile URLs; empty strings are hidden in the UI.
   socials: {
     linkedin: "",
     instagram: "",

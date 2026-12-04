@@ -53,14 +53,14 @@ export default function ProductPage() {
                 <StaticDiamond />
               </div>
             </div>
-            <Eyebrow>{`AI Lead Automation · ${site.product.name}`}</Eyebrow>
+            <Eyebrow>{site.product.nameTbc ? "AI Lead Automation" : `AI Lead Automation · ${site.product.name}`}</Eyebrow>
             <h1 id="product-title" className="h1 mt-6 !text-[clamp(40px,5.6vw,84px)]">
               Every lead called, qualified and followed up<span className="text-signal">.</span>
             </h1>
             <p className="lead mt-7 max-w-xl">{site.supporting}</p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <span className="pill !tracking-[0.12em] text-white">
-                <span className="size-1.5 animate-pulse rounded-full bg-signal" /> Early access · launching {site.product.launch} <Tbc />
+                <span className="size-1.5 animate-pulse rounded-full bg-signal" /> Early access open · 50% off setup for our first 20 clients
               </span>
               <div className="flex w-full flex-wrap gap-3">
                 <Magnetic>
@@ -74,7 +74,6 @@ export default function ProductPage() {
                   <a href="#how-it-works">See how it works</a>
                 </Button>
               </div>
-              {site.product.nameTbc && <p className="w-full text-[13px] text-muted-dark-2">Product name “{site.product.name}” is a working name <Tbc /></p>}
             </div>
           </div>
         </div>
@@ -115,7 +114,7 @@ export default function ProductPage() {
         <SectionHead
           id="setup-title"
           eyebrow="Setup"
-          title={setupDays ? `Live in ${setupDays} days.` : <>Live fast, with us doing the setup.<Tbc>Live in X days</Tbc></>}
+          title={setupDays ? `Live in ${setupDays} days.` : "Live fast, with us doing the setup."}
           lead="We handle the setup with you, start to finish."
         />
         <ProcessSteps steps={setupSteps} />

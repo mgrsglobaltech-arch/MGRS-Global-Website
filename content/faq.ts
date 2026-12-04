@@ -1,6 +1,6 @@
 import { site } from "./site";
 
-/** Home/product FAQ — CLAUDE.md §6.12. Answers marked [TBC] need confirming. */
+/** Home/product FAQ — CLAUDE.md §6.12. */
 export const faq: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
     q: "What does MGRS Global do?",
@@ -14,12 +14,14 @@ export const faq: { q: string; a: string; link?: { href: string; label: string }
     q: "Will the AI really sound like me? How is my voice used?",
     a: "Yes — the agent can speak in a cloned version of your own voice. We only clone a voice with the owner's written consent, and it is used only to call your own leads.",
   },
-  { q: "Which languages does it speak?", a: "[TBC — e.g. English, Telugu and Hindi. Confirm supported languages.]" },
-  { q: "How fast are leads called after they come in?", a: "[TBC — confirm time to first call.]" },
-  { q: "Does it work with my existing CRM?", a: "[TBC — confirm supported CRMs and integrations.]" },
+  { q: "Which languages does it speak?", a: "Telugu, Hindi and English are included in every plan. An extra language or an additional voice clone can be added for a one-time ₹10,000." },
+  {
+    q: "Does it work with my existing CRM?",
+    a: "Every plan includes our own CRM and client dashboard. If you already use Zoho, HubSpot or Salesforce, we can connect it for a one-time ₹25,000–50,000.",
+  },
   {
     q: "What does it cost?",
-    a: "Plans are based on your monthly lead volume, with a one-time setup fee. Meta ads management and creatives are optional add-ons.",
+    a: "Plans start at ₹30,000 a month (Starter, up to 1,000 leads) plus a one-time setup fee, GST extra. Growth is ₹60,000 and Full-Funnel — with Meta ads and creatives included — is ₹1,50,000 a month. Our first 20 clients get 50% off setup.",
     link: { href: "/pricing", label: "See pricing" },
   },
   {

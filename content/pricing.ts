@@ -1,65 +1,76 @@
 /**
- * Pricing — CLAUDE.md §12. ALL VALUES ARE PLACEHOLDERS until the pricing table is pasted in.
- * Set a number (INR per month) to show a price; leave `null` to show "TBC".
+ * Pricing — confirmed price list (2027 projection sheet). All prices in INR, GST extra.
+ * Annual billing = 2 months free, so annualPerMonth = monthly × 10 / 12.
  */
 export type Plan = {
   id: string;
   name: string;
   blurb: string;
-  setupFee: number | null;
-  monthly: number | null;
-  annualPerMonth: number | null;
-  leads: string;
-  whatsapp: string;
+  setupFee: number;
+  monthly: number;
+  annualPerMonth: number;
+  /** Usage limits — shown first on the card. */
+  limits: string[];
   popular?: boolean;
   features: string[];
 };
 
+const annual = (monthly: number) => Math.round((monthly * 10) / 12);
+
 export const plans: Plan[] = [
   {
-    id: "plan-1",
-    name: "Starter [TBC]",
-    blurb: "For businesses getting their first lead campaigns automated.",
-    setupFee: null,
-    monthly: null,
-    annualPerMonth: null,
-    leads: "[TBC] leads / AI calls",
-    whatsapp: "[TBC] WhatsApp messages",
-    features: ["Meta lead sync", "AI voice agent", "WhatsApp follow-up", "Client dashboard"],
+    id: "starter",
+    name: "Starter",
+    blurb: "For businesses automating their first Meta lead campaigns.",
+    setupFee: 75000,
+    monthly: 30000,
+    annualPerMonth: annual(30000),
+    limits: ["Up to 1,000 leads a month", "1,500 AI voice-call minutes", "3,000 WhatsApp messages"],
+    features: ["Calls in Telugu, Hindi & English", "Your own voice clone", "CRM & client dashboard"],
   },
   {
-    id: "plan-2",
-    name: "Growth [TBC]",
-    blurb: "For teams running ads every month and wanting every lead worked.",
-    setupFee: null,
-    monthly: null,
-    annualPerMonth: null,
-    leads: "[TBC] leads / AI calls",
-    whatsapp: "[TBC] WhatsApp messages",
+    id: "growth",
+    name: "Growth",
+    blurb: "For teams running ads every month who want every lead worked.",
+    setupFee: 100000,
+    monthly: 60000,
+    annualPerMonth: annual(60000),
+    limits: ["Up to 3,000 leads a month", "3,500 AI voice-call minutes", "9,000 WhatsApp messages"],
     popular: true,
-    features: [
-      "Everything in Starter",
-      "Voice cloned in your own voice",
-      "Lead scoring & tags",
-      "Team notifications",
-    ],
+    features: ["Everything in Starter", "Call-back scheduling", "Two-way WhatsApp chat", "Weekly reports"],
   },
   {
-    id: "plan-3",
-    name: "Scale [TBC]",
-    blurb: "For high-volume advertisers and multi-location businesses.",
-    setupFee: null,
-    monthly: null,
-    annualPerMonth: null,
-    leads: "[TBC] leads / AI calls",
-    whatsapp: "[TBC] WhatsApp messages",
-    features: ["Everything in Growth", "Multiple campaigns & teams", "Reports & exports [TBC]", "Priority support"],
+    id: "full-funnel",
+    name: "Full-Funnel",
+    blurb: "We run the ads, make the creatives and work every lead.",
+    setupFee: 150000,
+    monthly: 150000,
+    annualPerMonth: annual(150000),
+    limits: ["Everything in Growth", "Meta ads management", "8 ad creatives + 4 video ads (reels) a month"],
+    features: ["Creatives by Signadz Studios", "Meta ad spend paid separately by you"],
   },
 ];
 
+export const enterprise = {
+  from: 250000,
+  text: "For multiple branches, unlimited leads or custom software integrations.",
+};
+
+export const launchOffer = "Launch offer: 50% off setup for our first 20 clients.";
+
+export const terms = ["Prices exclude GST", "Minimum 3-month contract", "Pay annually, get 2 months free"];
+
+export const extraUsage = [
+  { name: "AI voice calls", price: "₹10 / minute" },
+  { name: "WhatsApp promotional messages", price: "₹1.50 each" },
+  { name: "WhatsApp service & update messages", price: "₹0.30 each" },
+];
+
 export const addOns = [
-  { name: "Meta ads management", price: "[TBC — ₹ / % of ad spend]", href: "/services/meta-ads" },
-  { name: "Creatives & video", price: "[TBC — ₹ per pack]", href: "/services/creatives" },
+  { name: "Meta ads management", price: "15% of ad spend · min ₹25,000 / month", href: "/services/meta-ads" },
+  { name: "Video ads (reels)", price: "₹8,000 – ₹25,000 each", href: "/services/creatives" },
+  { name: "Connect your CRM", price: "Zoho · HubSpot · Salesforce — ₹25,000 – ₹50,000 one-time", href: "/contact?interest=CRM%20integration" },
+  { name: "Extra language or voice clone", price: "₹10,000 one-time", href: "/contact?interest=Extra%20language%20or%20voice" },
 ];
 
 /** Comparison table rows for /pricing. `true` = included, `false` = not, string = value. */
@@ -67,37 +78,44 @@ export const comparison: { group: string; rows: { label: string; tip?: string; v
   {
     group: "Leads & calling",
     rows: [
-      { label: "Leads / AI calls per month", values: ["[TBC]", "[TBC]", "[TBC]"] },
+      { label: "Leads per month", values: ["Up to 1,000", "Up to 3,000", "Up to 3,000"] },
+      { label: "AI voice-call minutes", tip: "Extra minutes: ₹10 each.", values: ["1,500", "3,500", "3,500"] },
       { label: "Meta lead ads sync", tip: "Leads from Facebook & Instagram lead forms arrive in seconds.", values: [true, true, true] },
-      { label: "AI voice agent", values: [true, true, true] },
-      { label: "Agent speaks in your cloned voice", tip: "Only with your written consent.", values: [false, true, true] },
-      { label: "Languages", values: ["[TBC]", "[TBC]", "[TBC]"] },
+      { label: "Your own voice clone", tip: "Only with your written consent.", values: [true, true, true] },
+      { label: "Languages", values: ["Telugu · Hindi · English", "Telugu · Hindi · English", "Telugu · Hindi · English"] },
+      { label: "Call-back scheduling", values: [false, true, true] },
     ],
   },
   {
     group: "Follow-up & tracking",
     rows: [
-      { label: "WhatsApp messages per month", values: ["[TBC]", "[TBC]", "[TBC]"] },
-      { label: "Lead scoring & tags", values: [false, true, true] },
-      { label: "Client dashboard", values: [true, true, true] },
-      { label: "Team notifications", values: [false, true, true] },
-      { label: "Reports & exports", values: [false, false, "[TBC]"] },
+      { label: "WhatsApp messages per month", values: ["3,000", "9,000", "9,000"] },
+      { label: "Two-way WhatsApp chat", values: [false, true, true] },
+      { label: "CRM & client dashboard", values: [true, true, true] },
+      { label: "Weekly reports", values: [false, true, true] },
     ],
   },
   {
-    group: "Support",
+    group: "Growth",
     rows: [
-      { label: "Setup & onboarding", values: ["[TBC]", "[TBC]", "[TBC]"] },
-      { label: "Priority support", values: [false, false, true] },
+      { label: "Meta ads management", tip: "Meta ad spend is paid separately by you.", values: [false, false, true] },
+      { label: "Ad creatives per month", values: [false, false, "8"] },
+      { label: "Video ads (reels) per month", values: [false, false, "4"] },
     ],
+  },
+  {
+    group: "Setup",
+    rows: [{ label: "One-time setup", tip: "50% off for our first 20 clients.", values: ["₹75,000", "₹1,00,000", "₹1,50,000"] }],
   },
 ];
 
 export const billingFaq = [
-  { q: "Is there a setup fee?", a: "Each plan has a one-time setup fee covering onboarding, CRM connection and voice setup. [TBC — confirm amounts]" },
-  { q: "Can I switch plans?", a: "Yes. You can move up or down a plan as your lead volume changes. [TBC — confirm terms]" },
-  { q: "Is there a long lock-in?", a: "[TBC — confirm minimum term and notice period]" },
-  { q: "What payment methods do you accept?", a: "[TBC]" },
+  { q: "Is there a setup fee?", a: "Yes, a one-time fee covering onboarding, Meta and CRM connection, voice clone and scripts: ₹75,000 (Starter), ₹1,00,000 (Growth) or ₹1,50,000 (Full-Funnel). Our first 20 clients get 50% off setup." },
+  { q: "Is GST included?", a: "No. All prices are exclusive of GST, which is added at the applicable rate." },
+  { q: "Is there a minimum term?", a: "Yes, a minimum 3-month contract. If you pay annually in advance, you get 2 months free." },
+  { q: "What if I go over my plan's limits?", a: "Extra usage is billed at ₹10 per voice-call minute, ₹1.50 per WhatsApp promotional message and ₹0.30 per WhatsApp service or update message." },
+  { q: "Is Meta ad spend included in Full-Funnel?", a: "No. Your Meta ad spend is paid by you directly to Meta. Full-Funnel covers managing the ads and producing the creatives." },
+  { q: "We need more than 3,000 leads a month.", a: `Our Enterprise plan starts at ₹2,50,000 a month and covers multiple branches, unlimited leads and custom software integrations.` },
 ];
 
 export const formatINR = (n: number) =>

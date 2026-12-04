@@ -54,4 +54,6 @@ export const applySchema = z.object({
 });
 export type ApplyInput = z.infer<typeof applySchema>;
 
-export type ActionResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+export type ActionResult =
+  | { ok: true }
+  | { ok: false; error: string; fieldErrors?: Record<string, string>; /** Pre-filled WhatsApp link when online delivery is unavailable. */ whatsapp?: string };

@@ -27,6 +27,9 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   title: {
     default: "MGRS Global — AI Lead Automation, Software Development & IT Staffing | Hyderabad",
     template: "%s | MGRS Global",

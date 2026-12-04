@@ -12,7 +12,7 @@ export type Service = {
   modelsTitle: string;
   models: { name: string; text: string }[];
   stackTitle?: string;
-  stack?: string[]; // [TBC]
+  stack?: string[];
   metaTitle: string;
   metaDescription: string;
 };
@@ -49,7 +49,7 @@ export const services: Service[] = [
       { name: "Monthly retainer", text: "Ongoing improvements and support with a predictable monthly budget." },
       { name: "Dedicated team", text: "Your own team of developers and designers working as an extension of yours." },
     ],
-    stackTitle: "Technologies [TBC]",
+    stackTitle: "Technologies",
     stack: ["React / Next.js", "React Native / Flutter", "Node.js", "Python", "PostgreSQL", "Cloud (AWS / GCP)"],
     metaTitle: "Software & App Development — Web, Android & iOS",
     metaDescription:
@@ -84,7 +84,7 @@ export const services: Service[] = [
       { name: "Permanent", text: "We find and place full-time hires on your team." },
       { name: "Dedicated team", text: "A remote team that works only on your product." },
     ],
-    stackTitle: "Roles we place [TBC]",
+    stackTitle: "Roles we place",
     stack: ["Frontend developers", "Backend developers", "Mobile developers", "QA engineers", "DevOps / Cloud", "UI/UX designers"],
     metaTitle: "IT Staffing & Consulting — Contract, Permanent & Dedicated Teams",
     metaDescription:
@@ -113,7 +113,7 @@ export const services: Service[] = [
       { name: "Optimise", text: "Budget shifts toward the ads that produce qualified leads." },
     ],
     modelsTitle: "Pricing",
-    models: [{ name: "Add-on to the product", text: "Priced as a monthly fee or % of ad spend [TBC]. See pricing." }],
+    models: [{ name: "Ads management", text: "15% of ad spend, minimum ₹25,000 a month. Included in the Full-Funnel plan. Ad spend is paid by you directly to Meta." }],
     metaTitle: "Meta Ads Management — Facebook & Instagram Lead Campaigns",
     metaDescription:
       "Facebook and Instagram lead ad campaigns managed by MGRS Global, optimised for qualified leads using AI call outcomes.",
@@ -141,7 +141,7 @@ export const services: Service[] = [
       { name: "Refresh", text: "New variations based on what performs." },
     ],
     modelsTitle: "Pricing",
-    models: [{ name: "Creative packs", text: "Priced per pack [TBC]. See pricing." }],
+    models: [{ name: "Video ads (reels)", text: "₹8,000 – ₹25,000 per video. The Full-Funnel plan includes 8 ad creatives and 4 reels every month." }],
     metaTitle: "Ad Creatives & Video for Facebook and Instagram",
     metaDescription:
       "Ad creatives and short-form video for Facebook & Instagram lead campaigns, produced by MGRS Global.",

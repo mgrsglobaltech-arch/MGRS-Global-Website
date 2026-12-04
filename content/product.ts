@@ -7,14 +7,14 @@ export const productFeatures = [
   { title: "WhatsApp automation", text: "Follow-ups, brochures, reminders and booking links sent automatically." },
   { title: "Client dashboard", text: "Leads, calls, outcomes, qualified leads and conversions — all in one view." },
   { title: "Team notifications", text: "Your sales team is alerted the moment a lead is ready for a call." },
-  { title: "Reports & exports", text: "Share results and export your data. [TBC]", tag: "TBC" },
+  { title: "Weekly reports", text: "A weekly summary of leads, calls, outcomes and conversions (Growth and above)." },
 ];
 
 export const integrations = [
   { name: "Meta Lead Ads", note: "Facebook & Instagram lead forms", confirmed: true },
   { name: "WhatsApp Business API", note: "Official API for follow-ups", confirmed: true },
-  { name: "CRM integrations", note: "[TBC — names]", confirmed: false },
-  { name: "Google Sheets", note: "[TBC]", confirmed: false },
+  { name: "Zoho · HubSpot · Salesforce", note: "Connect your existing CRM (one-time add-on)", confirmed: true },
+  { name: "Built-in CRM & dashboard", note: "Included in every plan", confirmed: true },
 ];
 
 export const setupSteps = [
@@ -25,7 +25,7 @@ export const setupSteps = [
   { name: "Go live", text: "Your leads start getting called. We tune the scripts from real calls." },
 ];
 
-/** [TBC] e.g. "7" — shown as "Live in X days". Leave empty to hide the number. */
+/** e.g. "7" — shown as "Live in X days". Leave empty to hide the number. */
 export const setupDays = "";
 
 export const consentPoints = [
