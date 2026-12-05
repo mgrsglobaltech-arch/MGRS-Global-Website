@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="description" content="Krish &amp; Kalpana warmly invite you to their House Warming · Saturday, 12 December 2026 · Vue Residency, Puppalguda, Hyderabad">
+<meta name="description" content="Krish &amp; Kalpana warmly invite you to their House Warming · Saturday, 12 December 2026 · Flat D601, Tower D, The VUE Residency, Nanakramguda, Hyderabad">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="House Warming Invitation">
 <meta property="og:title" content="Krish &amp; Kalpana · House Warming Invitation">
-<meta property="og:description" content="Saturday, 12 December 2026 · Muhurtham 4:29 AM · Flat D601, Vue Residency, Puppalguda, Hyderabad">
+<meta property="og:description" content="Saturday, 12 December 2026 · Muhurtham 4:22 AM · Flat D601, Tower D, The VUE Residency, Puppalaguda, Nanakramguda, Hyderabad">
 <meta property="og:url" content="https://www.mgrsglobal.com/housewarming.html">
-<meta property="og:image" content="https://www.mgrsglobal.com/housewarming/preview.jpg">
+<meta property="og:image" content="https://www.mgrsglobal.com/housewarming/preview-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="House Warming invitation from Krish &amp; Kalpana, 12 December 2026">
@@ -102,7 +102,8 @@ a,button,input,select{font:inherit}
 .calltx{opacity:0;transform:translateY(10px);transition:opacity 1.2s .9s,transform 1.4s .9s cubic-bezier(.2,.7,.2,1)}
 .calltx.on{opacity:1;transform:none}
 .hero .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.scrollcue{left:50%;bottom:16px;translate:-50% 0;z-index:3;color:var(--ivory2);font:500 11px/1 var(--cap);letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.scrollcue{left:50%;bottom:18px;translate:-50% 0;z-index:3;display:grid;justify-items:center;gap:2px;color:var(--ivory);text-decoration:none;font:500 12px/1.4 var(--cap);letter-spacing:.2em;text-transform:uppercase;text-align:center;width:max-content;max-width:90%}
+.scrollcue svg{width:28px;height:28px;animation:nudge 1.6s ease-in-out infinite}
 .play .title>*{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 .play .title>:nth-child(2){animation-delay:.15s}.play .title>:nth-child(3){animation-delay:.3s}.play .title>:nth-child(4){animation-delay:.45s}.play .title>:nth-child(5){animation-delay:.6s}.play .title>:nth-child(6){animation-delay:.75s}
 .play .tower{animation:up 2s cubic-bezier(.16,.8,.25,1) both}
@@ -224,8 +225,47 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
 /* D601 halo */
 .halo{fill:url(#halo);opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity 2s}
 .halo.on{opacity:1;animation:breathe 4s ease-in-out infinite}
+.mark{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
 @keyframes breathe{50%{transform:scale(1.35);opacity:.6}}
 .sky{will-change:transform}
+.nw{white-space:nowrap}
+/* guidance: pulsing buttons, pointing hand, scroll prompt */
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:-1px;border:1px solid var(--gold2);animation:ring2 1.8s ease-out infinite;pointer-events:none}
+@keyframes ring2{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.18,1.45)}}
+.tap{display:grid;justify-items:center;gap:2px;font:italic 400 17px/1.35 var(--serif);color:var(--gold2)}
+.tap b{font:500 13px/1 var(--cap);letter-spacing:.14em;font-style:normal}
+.tap [lang=te]{font-size:14px;font-style:normal;color:#bfb08a}
+.hand{font-size:34px;line-height:1;font-style:normal;animation:poke 1.1s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+@keyframes poke{50%{transform:translateY(-10px)}}
+@keyframes nudge{50%{transform:translateY(6px)}}
+.go{display:grid;justify-items:center;gap:10px}
+.more{flex-direction:row;position:fixed;z-index:19;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:9px 12px 9px 18px;border:1px solid var(--gold);border-radius:999px;background:rgba(8,26,22,.92);color:var(--gold2);text-decoration:none;font:500 11px/1.2 var(--cap);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .5s,translate .5s}
+.more svg{width:20px;height:20px;animation:nudge 1.6s ease-in-out infinite}
+.more[hidden]{display:none}
+.more.gone{opacity:0;translate:-50% 20px;pointer-events:none}
+/* mobile: tighter, more compact */
+@media (max-width:520px){
+  :root{--gl:max(14px,env(safe-area-inset-left,0px));--gr:max(14px,env(safe-area-inset-right,0px))}
+  body{font-size:18px}
+  .card-band{padding-top:40px;padding-bottom:40px}
+  .card{padding:8px}
+  .card>div{padding:38px 14px 34px;gap:15px;outline-offset:-6px}
+  .corner{width:30px;height:30px}.corner.a,.corner.b{top:8px}.corner.c,.corner.d{bottom:8px}.corner.a,.corner.c{left:8px}.corner.b,.corner.d{right:8px}
+  .host{font-size:clamp(21px,6.6vw,28px)}
+  .host-te{font-size:20px}.bless{font-size:19px}.sloka{font-size:14px}
+  .req{font-size:18px}
+  .addr{font-size:12.5px;letter-spacing:.08em}
+  .date-band{padding-top:44px;padding-bottom:44px;gap:14px}
+  .prog,.res,.rsvp{padding-top:48px;padding-bottom:48px;gap:22px}
+  .item{padding:20px 0}
+  .place{font-size:18px}.place .n{font-size:18px;letter-spacing:.08em}
+  .close{padding-top:48px;padding-bottom:64px}
+  .title .names{font-size:clamp(15px,4.4vw,19px);letter-spacing:.05em}
+  .crest{padding:28px 18px 22px;gap:12px}
+  .crest .cap{font-size:11.5px;letter-spacing:.22em}
+  .tap{font-size:16px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.card.rv,.w.rv,.date.rv .d{opacity:1;transform:none;clip-path:none;filter:none}.rule,.trace rect{clip-path:none;stroke-dashoffset:0}.corner,.mono text{opacity:1}.mono circle{stroke-dashoffset:0}}
 </style>
 </head>
@@ -259,10 +299,11 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
   <div class="leaf r"><svg viewBox="0 0 300 800" preserveAspectRatio="none"><use href="#leaf"/></svg></div>
   <div class="crest">
     <svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="url(#g)" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#g)" stroke-width=".8"/><text x="50" y="60" text-anchor="middle" font-family="Cinzel,serif" font-size="28" fill="url(#g)">K·K</text></svg>
-    <p class="cap">Vue Residency · Hyderabad</p>
+    <p class="cap"><span class="nw">The VUE Residency</span> · <span class="nw">Hyderabad</span></p>
     <p class="t foil track">House Warming</p>
     <div class="rule"></div>
-    <button class="btn" id="open" type="button"><span>Enter</span><span lang="te">ప్రవేశించండి</span></button>
+    <button class="btn pulse" id="open" type="button"><span>Enter</span><span lang="te">ప్రవేశించండి</span></button>
+    <p class="tap"><span class="hand" aria-hidden="true">👆</span><span>Tap <b>Enter</b> to open the invitation</span><span lang="te">ఆహ్వాన పత్రిక తెరవడానికి Enter నొక్కండి</span></p>
     <small>With music</small>
   </div>
 </div>
@@ -276,14 +317,14 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
       <h1 class="foil track">House Warming</h1>
       <p class="te" lang="te">నూతన గృహప్రవేశ మహోత్సవం</p>
       <p class="of">at the residence of</p>
-      <p class="names">Krish Bandipally &amp; Kalpana Annu</p>
+      <p class="names"><span class="nw">Krish Bandipally</span> &amp; <span class="nw">Kalpana Annu</span></p>
       <div class="rule"></div>
     </div>
-    <div class="sky"><svg id="sky" viewBox="0 0 720 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The towers of Vue Residency at dawn, with residence D601 lit in gold"></svg></div>
+    <div class="sky"><svg id="sky" viewBox="0 0 720 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The towers of The VUE Residency at dawn, with residence D601 lit in gold"></svg></div>
     <canvas class="fx" id="dust" aria-hidden="true"></canvas>
   </header>
 
-  <section class="card-band in">
+  <section class="card-band in" id="invite">
     <div class="card rv"><svg class="trace" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="1"/></svg><div>
       <svg class="corner a" aria-hidden="true"><use href="#corner"/></svg><svg class="corner b" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c" aria-hidden="true"><use href="#corner"/></svg><svg class="corner d" aria-hidden="true"><use href="#corner"/></svg>
       <p class="bless" lang="te">॥ శ్రీ గణేశాయ నమః ॥</p>
@@ -291,11 +332,11 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
       <div class="rule"></div>
       <p class="req">With hearts full of joy and the blessings of the Almighty</p>
       <div><p class="host">Krish Bandipally</p><p class="req" style="font-size:24px">&amp;</p><p class="host">Kalpana Annu</p></div>
-      <p class="host-te" lang="te">క్రిష్ బండిపల్లి · కల్పన అన్ను</p>
+      <p class="host-te" lang="te"><span class="nw">క్రిష్ బండిపల్లి</span> · <span class="nw">కల్పన అన్ను</span></p>
       <p class="req">request the honour of your gracious presence at the</p>
       <p class="big foil">House Warming</p>
       <p class="req">of their new home</p>
-      <p class="addr">Flat D601 · Vue Residency<br>Shiva Hills, Puppalguda, Hyderabad</p>
+      <p class="addr"><span class="nw">Flat D601 · Tower D</span><br><span class="nw">The VUE Residency</span><br><span class="nw">Shiva Hills, Puppalaguda,</span> <span class="nw">Nanakramguda,</span><br><span class="nw">Near Gachibowli, Hyderabad,</span> <span class="nw">Telangana – 500089</span></p>
       <div class="rule"></div>
       <p lang="te" style="font-size:17px;color:var(--soft)">మా నూతన గృహ ప్రవేశ మహోత్సవానికి మీరు విచ్చేసి, మమ్మల్ని ఆశీర్వదించవలసిందిగా సవినయంగా ఆహ్వానిస్తున్నాము.</p>
     </div></div>
@@ -314,20 +355,21 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
   <section class="prog in">
     <div class="hd rv"><h2>Programme</h2><p lang="te">కార్యక్రమం</p></div>
     <div class="items">
-      <div class="item rv"><p class="tm">4:29 AM<small>Muhurtham</small></p><i class="bar"></i><div><h3>House Warming Pooja</h3><p lang="te">గృహప్రవేశ పూజ · శుభ ముహూర్తం</p></div></div>
+      <div class="item rv"><p class="tm">4:22 AM<small>Muhurtham</small></p><i class="bar"></i><div><h3>House Warming Pooja</h3><p lang="te">గృహప్రవేశ పూజ · శుభ ముహూర్తం</p></div></div>
       <div class="item rv"><p class="tm">Followed by<small>After the pooja</small></p><i class="bar"></i><div><h3>Lunch</h3><p lang="te">పూజ అనంతరం భోజనం</p></div></div>
     </div>
   </section>
 
   <section class="res in">
     <div class="hd rv"><h2>The Residence</h2><p lang="te">వేదిక</p></div>
-    <div class="frame rv"><svg id="tower" viewBox="0 0 520 390" role="img" aria-label="A residential tower at night with one home, D601, lit in gold"></svg></div>
+    <div class="frame rv"><svg id="tower" viewBox="0 0 520 390" role="img" aria-label="Tower D of The VUE Residency at night, with our new home, D601, lit in gold and marked"></svg></div>
     <div class="place rv">
-      <p class="n">Flat No. D601, Vue Residency</p>
-      <p>Shiva Hills, Puppalguda, Hyderabad<br>Telangana 500089</p>
-      <p lang="te" style="font-size:17px;color:var(--gold2)">ఫ్లాట్ నం. D601, వ్యూ రెసిడెన్సీ, శివ హిల్స్, పుప్పాలగూడ, హైదరాబాద్</p>
+      <p class="n"><span class="nw">Flat D601, Tower D</span><br><span class="nw">The VUE Residency</span></p>
+      <p><span class="nw">Shiva Hills, Puppalaguda,</span> <span class="nw">Nanakramguda,</span><br><span class="nw">Near Gachibowli,</span> <span class="nw">Hyderabad,</span><br><span class="nw">Telangana – 500089</span></p>
+      <p lang="te" style="font-size:17px;color:var(--gold2)">ఫ్లాట్ నం. D601, టవర్ D, ది వ్యూ రెసిడెన్సీ, శివ హిల్స్, పుప్పాలగూడ, నానక్‌రామ్‌గూడ, గచ్చిబౌలి దగ్గర, హైదరాబాద్, తెలంగాణ – 500089</p>
     </div>
-    <a class="btn rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Vue%20Residency%2C%20Shiva%20Hills%2C%20Puppalguda%2C%20Hyderabad%2C%20Telangana%20500089"><span>Directions</span><span lang="te">దారి చూడండి</span></a>
+    <div class="go rv"><a class="btn pulse" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20VUE%20Residency%2C%20Shiva%20Hills%2C%20Puppalaguda%2C%20Nanakramguda%2C%20Hyderabad%2C%20Telangana%20500089"><span>Directions</span><span lang="te">దారి చూడండి</span></a>
+      <p class="tap"><span class="hand" aria-hidden="true">👆</span><span>Tap for directions in Google Maps</span></p></div>
   </section>
 
   <section class="rsvp in">
@@ -343,8 +385,8 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
     </form>
     <p class="note">WhatsApp opens with your reply written. Press Send there.</p>
     <div class="nums">
-      <div class="num"><b>+91 99489 93229</b><button class="copy" type="button" data-n="+919948993229">Copy</button></div>
       <div class="num"><b>+91 90522 44956</b><button class="copy" type="button" data-n="+919052244956">Copy</button></div>
+      <div class="num"><b>+91 99489 93229</b><button class="copy" type="button" data-n="+919948993229">Copy</button></div>
     </div>
   </section>
 
@@ -357,10 +399,11 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
     <p class="w foil rv">Welcome</p>
     <p lang="te" class="rv" style="font:400 22px/1.5 var(--te-d);color:var(--gold2)">సుస్వాగతం</p>
     <div class="rule rv"></div>
-    <p class="sig rv">Krish Bandipally &amp; Kalpana Annu</p>
+    <p class="sig rv"><span class="nw">Krish Bandipally</span> &amp; <span class="nw">Kalpana Annu</span></p>
   </footer>
 </main>
 
+<a class="more" id="more" href="#invite" hidden><span>Scroll down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
 <audio id="song" src="/housewarming/song.mp3" loop preload="auto"></audio>
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Music" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="off" d="M2 2l20 20"/></svg>
@@ -372,6 +415,9 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; };
+  const more = $('more');
+  addEventListener('scroll', () => { if (scrollY > 120) more.classList.add('gone'); }, { passive: true });
+  more.addEventListener('click', () => more.classList.add('gone'));
   const hero = $('hero'), gates = $('gates'), main = $('main'), song = $('song'), music = $('music');
 
   // ---- skyline: towers with window grids; D601 is the key window ----
@@ -396,7 +442,7 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
   el('rect', { x: 0, y: B, width: 720, height: 40, fill: '#0a1916' }, sky);
   el('rect', { x: 0, y: B - 2, width: 720, height: 3, fill: '#c9a45c', opacity: .7 }, sky);
   for (const px of [300, 404]) { el('rect', { x: px, y: B - 30, width: 16, height: 70, fill: '#14302b' }, sky); el('rect', { x: px - 3, y: B - 34, width: 22, height: 5, fill: '#c9a45c' }, sky); el('circle', { cx: px + 8, cy: B - 42, r: 5, fill: '#ffe3a0' }, sky); el('circle', { cx: px + 8, cy: B - 42, r: 16, fill: '#ffd789', opacity: .18 }, sky); }
-  el('text', { x: 360, y: B + 26, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-size': 13, 'letter-spacing': 5, fill: '#e9d29a' }, sky).textContent = 'VUE RESIDENCY';
+  el('text', { x: 360, y: B + 26, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-size': 13, 'letter-spacing': 5, fill: '#e9d29a' }, sky).textContent = 'THE VUE RESIDENCY';
   const kx = +key.getAttribute('x') + +key.getAttribute('width'), ky = +key.getAttribute('y') + 4;
   const halo = el('circle', { cx: kx - 8, cy: ky + 3, r: 46, class: 'halo' }, sky); sky.insertBefore(halo, D.nextSibling);
   // D601 plaque: sits in a solid gold-framed panel so it reads clearly over the towers
@@ -418,7 +464,21 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
   T.wins.forEach((w, i) => { if ((i * 7) % 5 > 1) w.classList.add('on'); });
   for (let i = 0; i < 9; i++) el('circle', { cx: 20 + i * 62, cy: 330, r: 20 + (i * 5) % 10, fill: '#0b1d1a' }, tw);
   el('rect', { x: 0, y: 328, width: 520, height: 2, fill: '#c9a45c', opacity: .6 }, tw);
-  el('text', { x: 260, y: 362, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-size': 14, 'letter-spacing': 5, fill: '#e9d29a' }, tw).textContent = 'D601';
+  el('text', { x: 260, y: 362, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-size': 13, 'letter-spacing': 4, fill: '#e9d29a' }, tw).textContent = 'TOWER D · THE VUE RESIDENCY';
+  el('text', { x: 260, y: 26, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-size': 16, 'letter-spacing': 4, fill: '#c9a45c' }, tw).textContent = 'TOWER D';
+  {
+    const k = T.key, wx = +k.getAttribute('x'), wy = +k.getAttribute('y'), ww = +k.getAttribute('width'), wh = +k.getAttribute('height');
+    const cx = wx + ww / 2, cy = wy + wh / 2;
+    tw.insertBefore(el('circle', { cx, cy, r: 40, class: 'halo on' }, tw), T.nextSibling);
+    el('rect', { x: wx - 5, y: wy - 5, width: ww + 10, height: wh + 10, fill: 'none', stroke: '#fff3cf', 'stroke-width': 1.6, class: 'mark' }, tw);
+    const bx = 384, by = cy - 70, bw = 126, bh = 66;
+    el('path', { d: `M${wx + ww + 5} ${cy}H${wx + ww + 22}L${bx} ${by + bh - 12}`, stroke: '#fff3cf', 'stroke-width': 1.5, fill: 'none' }, tw);
+    el('circle', { cx: wx + ww + 5, cy, r: 3, fill: '#fff3cf' }, tw);
+    el('rect', { x: bx, y: by, width: bw, height: bh, rx: 3, fill: 'rgba(6,20,17,.94)', stroke: 'url(#g)', 'stroke-width': 1.6 }, tw);
+    el('rect', { x: bx + 4, y: by + 4, width: bw - 8, height: bh - 8, rx: 2, fill: 'none', stroke: '#c9a45c', 'stroke-width': .6, opacity: .7 }, tw);
+    el('text', { x: bx + bw / 2, y: by + 34, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-weight': 500, 'font-size': 28, 'letter-spacing': 1.5, fill: 'url(#g)' }, tw).textContent = 'D601';
+    el('text', { x: bx + bw / 2, y: by + 52, 'text-anchor': 'middle', 'font-family': 'Cinzel,serif', 'font-size': 9.5, 'letter-spacing': 2, fill: '#fff3cf' }, tw).textContent = 'OUR NEW HOME';
+  }
 
   const lightUp = () => {
     const pick = wins.filter((_, i) => (i * 13) % 7 > 2);
@@ -501,6 +561,7 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
     setTimeout(() => gates.classList.add('open'), calm ? 0 : 700);
     setTimeout(() => { hero.classList.add('play'); lightUp(); }, calm ? 0 : 1300);
     setTimeout(() => { gates.hidden = true; }, calm ? 0 : 3400);
+    setTimeout(() => { if (scrollY < 120) more.hidden = false; }, calm ? 0 : 5200);
   });
 
   // ---- RSVP on WhatsApp ----
@@ -510,7 +571,7 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
     const body = r === 'no'
       ? `Namaskaram. ${who}Thank you for the kind invitation to your House Warming on 12 December 2026. I regret that I will be unable to attend, and send my warm wishes for your new home.`
       : `Namaskaram. ${who}Thank you for the kind invitation. I am pleased to confirm my presence at your House Warming on 12 December 2026${r === 'pooja' ? ' for the pooja' : r === 'lunch' ? ' for lunch' : ' for the pooja and lunch'}. Guests: ${c}. Warm wishes on your new home.`;
-    $('r-send').href = 'https://wa.me/919948993229?text=' + encodeURIComponent(body);
+    $('r-send').href = 'https://wa.me/919052244956?text=' + encodeURIComponent(body);
   };
   $('rsvp').addEventListener('input', reply); $('rsvp').addEventListener('submit', e => e.preventDefault()); reply();
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
@@ -520,7 +581,7 @@ input,select{width:100%;min-height:50px;padding:10px 14px;border:0;border-bottom
   }));
 
   // ---- countdown ----
-  const when = Date.parse('2026-12-12T04:29:00+05:30');
+  const when = Date.parse('2026-12-12T04:22:00+05:30');
   const tick = () => {
     const s = Math.max(0, Math.floor((when - Date.now()) / 1000));
     $('cd').textContent = Math.floor(s / 86400); $('ch').textContent = Math.floor(s / 3600) % 24;
