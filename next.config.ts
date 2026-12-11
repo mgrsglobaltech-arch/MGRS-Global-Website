@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.mgrsglobal.com/:path*",
         permanent: true,
       },
+      // Friendly share link for the house warming invitation (public/housewarming.html).
+      {
+        source: "/krish-kalpana-housewarming",
+        destination: "/housewarming.html",
+        permanent: false,
+      },
     ];
   },
 };
