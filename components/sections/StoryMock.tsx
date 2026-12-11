@@ -139,7 +139,7 @@ function Qualify() {
             transition={{ delay: 0.018 + i * 0.063, ease: EASE }}
             className="inline-flex items-center gap-1.5 rounded-full border border-signal/40 bg-signal-soft px-3.5 py-1.5 text-[14px] font-semibold text-white"
           >
-            {t.replace(" ✓", "")} <Check className="size-4 text-signal" aria-hidden />
+            {t.replace(" ✓", "")} <Check className="size-4 text-champagne" aria-hidden />
           </m.span>
         ))}
       </div>

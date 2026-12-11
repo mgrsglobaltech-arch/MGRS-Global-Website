@@ -91,7 +91,7 @@ export default function ProductPage() {
             {integrations.map((i) => (
               <li key={i.name} className="card flex items-start gap-4 p-5">
                 <span className="grid size-10 flex-none place-items-center rounded-lg bg-ink-3">
-                  <Check className="size-4 text-signal" aria-hidden />
+                  <Check className="size-4 text-champagne" aria-hidden />
                 </span>
                 <span>
                   <span className="block font-bold text-white">

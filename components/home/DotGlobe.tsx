@@ -103,9 +103,9 @@ export function DotGlobe({ className }: { className?: string }) {
 
       // Atmosphere
       const atmo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
-      atmo.addColorStop(0, "rgba(255,79,31,0.38)");
-      atmo.addColorStop(0.35, "rgba(255,79,31,0.12)");
-      atmo.addColorStop(1, "rgba(255,79,31,0)");
+      atmo.addColorStop(0, "rgba(201,169,110,0.26)");
+      atmo.addColorStop(0.35, "rgba(201,169,110,0.08)");
+      atmo.addColorStop(1, "rgba(201,169,110,0)");
       ctx.fillStyle = atmo;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
@@ -113,8 +113,8 @@ export function DotGlobe({ className }: { className?: string }) {
 
       // Ocean sphere with a lit upper-left
       const sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      sea.addColorStop(0, "#1f1f23");
-      sea.addColorStop(1, "#0b0b0c");
+      sea.addColorStop(0, "#201d19");
+      sea.addColorStop(1, "#0c0b09");
       ctx.fillStyle = sea;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -122,7 +122,7 @@ export function DotGlobe({ className }: { className?: string }) {
 
       // Land dots — size and brightness by depth
       const r0 = Math.max(0.75, W / 640);
-      ctx.fillStyle = "#E8E6E1";
+      ctx.fillStyle = "#E9DFCC";
       for (const v of dots) {
         const [x, y, d] = P(v);
         if (d <= 0.02) continue;
@@ -133,7 +133,7 @@ export function DotGlobe({ className }: { className?: string }) {
       ctx.globalAlpha = 1;
 
       // Rim light
-      ctx.strokeStyle = "rgba(255,176,143,0.55)";
+      ctx.strokeStyle = "rgba(201,169,110,0.5)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -155,7 +155,7 @@ export function DotGlobe({ className }: { className?: string }) {
         let py = 0;
         ctx.lineWidth = Math.max(1.6, W / 380);
         ctx.lineCap = "round";
-        ctx.shadowColor = "rgba(255,79,31,0.8)";
+        ctx.shadowColor = "rgba(201,169,110,0.7)";
         ctx.shadowBlur = 6;
         let prev: [number, number, boolean] | null = null;
         for (let k = 0; k <= steps; k++) {
@@ -166,7 +166,7 @@ export function DotGlobe({ className }: { className?: string }) {
           const off = Math.hypot(x - cx, y - cy) > R;
           const vis = d > 0 || off;
           if (prev && vis && prev[2]) {
-            ctx.strokeStyle = `rgba(255,79,31,${0.9 * fade})`;
+            ctx.strokeStyle = `rgba(214,180,120,${0.9 * fade})`;
             ctx.beginPath();
             ctx.moveTo(prev[0], prev[1]);
             ctx.lineTo(x, y);
@@ -180,13 +180,13 @@ export function DotGlobe({ className }: { className?: string }) {
         ctx.shadowBlur = 0;
         // travelling head / arrival ring
         if (prev && prev[2]) {
-          ctx.fillStyle = `rgba(255,214,196,${fade})`;
+          ctx.fillStyle = `rgba(245,230,200,${fade})`;
           ctx.beginPath();
           ctx.arc(px, py, grow < 1 ? 2.6 : 2, 0, Math.PI * 2);
           ctx.fill();
           if (grow >= 1) {
             const ring = Math.min(1, (local - ARC_MS) / 900);
-            ctx.strokeStyle = `rgba(255,79,31,${(1 - ring) * fade})`;
+            ctx.strokeStyle = `rgba(201,169,110,${(1 - ring) * fade})`;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.arc(px, py, 3 + ring * 10, 0, Math.PI * 2);
@@ -218,7 +218,7 @@ export function DotGlobe({ className }: { className?: string }) {
       const tw = ctx.measureText(label).width;
       const lx = hx + 14;
       const ly = hy - 16;
-      ctx.fillStyle = "rgba(10,10,11,0.78)";
+      ctx.fillStyle = "rgba(11,10,9,0.78)";
       ctx.beginPath();
       ctx.roundRect(lx - 8, ly - fs, tw + 16, fs + 10, 8);
       ctx.fill();

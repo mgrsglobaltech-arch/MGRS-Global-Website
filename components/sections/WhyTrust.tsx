@@ -47,7 +47,7 @@ export function TrustStrip() {
       <ul className="container-x grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((i) => (
           <li key={i.text} className="flex items-start gap-3 text-[15px] leading-snug text-muted-dark">
-            <i.icon className="mt-0.5 size-5 flex-none text-signal" aria-hidden />
+            <i.icon className="mt-0.5 size-5 flex-none text-champagne" aria-hidden />
             {i.text}
           </li>
         ))}

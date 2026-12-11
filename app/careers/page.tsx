@@ -80,7 +80,7 @@ export default function CareersPage() {
                     ...(j.duration ? [{ icon: Clock, v: j.duration }] : []),
                   ].map((m) => (
                     <li key={m.v} className="inline-flex items-center gap-2 rounded-full border border-line-dark px-3 py-1.5 text-muted-dark">
-                      <m.icon className="size-4 text-signal" aria-hidden /> {m.v}
+                      <m.icon className="size-4 text-champagne" aria-hidden /> {m.v}
                     </li>
                   ))}
                 </ul>

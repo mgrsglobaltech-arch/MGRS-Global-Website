@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "AI lead automation, software development and IT staffing.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0A0A0B",
-    theme_color: "#0A0A0B",
+    background_color: "#0B0A09",
+    theme_color: "#0B0A09",
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { src: "/brand/logo-512.png", type: "image/png", sizes: "512x512", purpose: "any" },

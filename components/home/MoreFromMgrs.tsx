@@ -26,8 +26,8 @@ export function MoreFromMgrs() {
             const Icon = icons[s.slug];
             return (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="group flex h-full flex-col rounded-[22px] border border-line-dark bg-ink-2 p-6 transition-colors hover:border-[#3a3a3f]">
-                  <span className="grid size-11 place-items-center rounded-xl bg-signal-soft text-signal">
+                <Link href={`/services/${s.slug}`} className="group flex h-full flex-col rounded-[22px] border border-line-dark bg-ink-2 p-6 transition-colors hover:border-[#3b362f]">
+                  <span className="grid size-11 place-items-center rounded-xl bg-champagne-soft text-champagne">
                     {Icon && <Icon className="size-5" aria-hidden />}
                   </span>
                   <h3 className="mt-6 text-[18px] font-bold">{s.name}</h3>

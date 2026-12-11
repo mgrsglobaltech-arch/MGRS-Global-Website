@@ -17,7 +17,7 @@ import {
  * Recharts pieces for the dashboard preview — loaded lazily.
  * Emphasis encoding: Qualified = signal orange (highlight), Leads = gray context.
  */
-const AXIS = { stroke: "#2A2A2D", tick: { fill: "#A8A8A3", fontSize: 12 }, tickLine: false };
+const AXIS = { stroke: "#2B2722", tick: { fill: "#A39E94", fontSize: 12 }, tickLine: false };
 
 function ChartTooltip({ active, payload, label }: Partial<TooltipContentProps<number, string>>) {
   if (!active || !payload?.length) return null;
@@ -45,12 +45,12 @@ export function LeadsChart({ data }: { data: { day: string; leads: number; quali
             <stop offset="1" stopColor="#FF4F1F" stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid vertical={false} stroke="#1C1C1F" />
+        <CartesianGrid vertical={false} stroke="#1E1B17" />
         <XAxis dataKey="day" {...AXIS} axisLine={false} interval="preserveStartEnd" minTickGap={24} />
         <YAxis {...AXIS} axisLine={false} width={44} />
-        <Tooltip content={<ChartTooltip />} cursor={{ stroke: "#55554F", strokeDasharray: "3 3" }} />
-        <Area type="monotone" dataKey="leads" name="Leads" stroke="#A8A8A3" strokeWidth={2} fill="transparent" dot={false} activeDot={{ r: 4, stroke: "#121214", strokeWidth: 2 }} isAnimationActive={false} />
-        <Area type="monotone" dataKey="qualified" name="Qualified" stroke="#FF4F1F" strokeWidth={2} fill="url(#q-fill)" dot={false} activeDot={{ r: 4, stroke: "#121214", strokeWidth: 2 }} animationDuration={700} />
+        <Tooltip content={<ChartTooltip />} cursor={{ stroke: "#57524A", strokeDasharray: "3 3" }} />
+        <Area type="monotone" dataKey="leads" name="Leads" stroke="#A39E94" strokeWidth={2} fill="transparent" dot={false} activeDot={{ r: 4, stroke: "#14120F", strokeWidth: 2 }} isAnimationActive={false} />
+        <Area type="monotone" dataKey="qualified" name="Qualified" stroke="#FF4F1F" strokeWidth={2} fill="url(#q-fill)" dot={false} activeDot={{ r: 4, stroke: "#14120F", strokeWidth: 2 }} animationDuration={700} />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -60,7 +60,7 @@ export function SimpleBars({ data, name }: { data: { label: string; value: numbe
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} margin={{ top: 10, right: 8, left: -18, bottom: 0 }} barCategoryGap="22%">
-        <CartesianGrid vertical={false} stroke="#1C1C1F" />
+        <CartesianGrid vertical={false} stroke="#1E1B17" />
         <XAxis dataKey="label" {...AXIS} axisLine={false} interval={0} />
         <YAxis {...AXIS} axisLine={false} width={44} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />

@@ -69,7 +69,7 @@ export function ApplyForm({ roles }: { roles: string[] }) {
           htmlFor="cv"
           className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-line-dark bg-ink px-4 py-5 transition-colors hover:border-signal focus-within:border-signal"
         >
-          <span className="grid size-10 flex-none place-items-center rounded-lg bg-ink-3 text-signal">
+          <span className="grid size-10 flex-none place-items-center rounded-lg bg-ink-3 text-champagne">
             <Upload className="size-4" aria-hidden />
           </span>
           <span className="min-w-0 text-[15px]">

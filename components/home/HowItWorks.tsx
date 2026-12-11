@@ -98,8 +98,8 @@ export function HowItWorks() {
 function StepVisual({ id }: { id: StepId }) {
   return (
     <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[22px] bg-ink p-6 md:aspect-auto md:min-h-[360px]">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_10%,rgb(255_79_31/0.45),transparent_70%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_10%_100%,rgb(255_79_31/0.25),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_10%,rgb(232_68_26/0.28),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_10%_100%,rgb(201_169_110/0.16),transparent_70%)]" />
       <span className="illustrative absolute left-4 top-4 !text-white/70">Illustrative</span>
       <div key={id} className="anim-bubble relative w-full max-w-[300px]">
         {id === "capture" && (
@@ -132,7 +132,7 @@ function StepVisual({ id }: { id: StepId }) {
             </div>
             <Waveform active bars={22} className="mt-5 h-10 w-full justify-between" />
             <p className="mt-4 flex items-center gap-1.5 text-[13px] text-white">
-              <Check className="size-4 text-signal" aria-hidden /> Budget · Timeline · Interested
+              <Check className="size-4 text-champagne" aria-hidden /> Budget · Timeline · Interested
             </p>
           </div>
         )}

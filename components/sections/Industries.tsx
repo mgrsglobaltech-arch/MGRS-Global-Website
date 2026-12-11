@@ -59,7 +59,7 @@ export function Industries() {
               className="card p-6 md:p-8"
             >
               <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-muted-dark-2">
-                <PhoneCall className="size-4 text-signal" aria-hidden /> The AI asks
+                <PhoneCall className="size-4 text-champagne" aria-hidden /> The AI asks
               </p>
               <p className="mt-4 text-xl font-semibold leading-snug text-white md:text-2xl">“{ind.question}”</p>
             </m.div>

@@ -128,7 +128,7 @@ export function SuccessCheck() {
       transition={{ type: "spring", stiffness: 220, damping: 16 }}
       className="grid size-20 place-items-center rounded-xl bg-signal shadow-[0_0_80px_rgb(255_79_31/0.5)]"
     >
-      <m.svg viewBox="0 0 24 24" className="size-9 -rotate-45" fill="none" stroke="#0A0A0B" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <m.svg viewBox="0 0 24 24" className="size-9 -rotate-45" fill="none" stroke="#0B0A09" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <m.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.45 }} />
       </m.svg>
     </m.div>

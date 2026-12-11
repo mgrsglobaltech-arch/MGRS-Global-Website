@@ -20,13 +20,13 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-white transition-colors hover:text-signal md:text-xl",
+          "group flex flex-1 items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-white transition-colors hover:text-champagne md:text-xl",
           className,
         )}
         {...props}
       >
         {children}
-        <span className="grid size-9 flex-none place-items-center rounded-full border border-line-dark transition-transform duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:border-signal group-data-[state=open]:text-signal">
+        <span className="grid size-9 flex-none place-items-center rounded-full border border-line-dark transition-transform duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:border-champagne group-data-[state=open]:text-champagne">
           <Plus className="size-4" aria-hidden />
         </span>
       </AccordionPrimitive.Trigger>

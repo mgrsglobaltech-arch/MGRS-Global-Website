@@ -158,7 +158,7 @@ function MobileCarousel() {
       >
         {storySteps.map((s, i) => (
           <div key={s.name} className="w-full flex-none snap-start">
-            <p className="font-mono text-[13px] text-signal">0{i + 1} · {s.name}</p>
+            <p className="font-mono text-[13px] text-champagne">0{i + 1} · {s.name}</p>
             <h3 className="h3 mt-2">{s.title}</h3>
             <p className="mt-2 text-[16px] text-muted-dark">{s.text}</p>
             <div className="mt-5">{Math.abs(active - i) <= 1 ? <StoryMock step={i} /> : <div className="h-[440px]" />}</div>

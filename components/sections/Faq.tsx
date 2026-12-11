@@ -29,7 +29,7 @@ export function Faq({ items, title = "Questions, answered." }: { items: QA[]; ti
           <h2 id="faq-title" className="h2 mt-5">{title}</h2>
           <p className="lead mt-5">
             Something else?{" "}
-            <Link prefetch={false} href="/contact" className="text-white underline underline-offset-4 hover:text-signal">
+            <Link prefetch={false} href="/contact" className="text-white underline underline-offset-4 hover:text-champagne">
               Ask us directly
             </Link>
             .
@@ -42,7 +42,7 @@ export function Faq({ items, title = "Questions, answered." }: { items: QA[]; ti
               <AccordionContent>
                 <p>{i.a}</p>
                 {i.link && (
-                  <Link href={i.link.href} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-white hover:text-signal">
+                  <Link href={i.link.href} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-white hover:text-champagne">
                     {i.link.label} <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 )}

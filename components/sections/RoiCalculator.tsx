@@ -134,7 +134,7 @@ export function RoiCalculator() {
               <Output label="Cost per customer" formula="Ad spend ÷ customers (reached leads × conversion %), before vs. after" wide>
                 <span className="flex flex-wrap items-baseline gap-x-2 text-2xl">
                   <span className="text-muted-dark-2 line-through decoration-1">{money(r.cpcNow)}</span>
-                  <ArrowRight className="size-4 self-center text-signal" aria-label="becomes" />
+                  <ArrowRight className="size-4 self-center text-champagne" aria-label="becomes" />
                   <span>{money(r.cpcAi)}</span>
                 </span>
               </Output>

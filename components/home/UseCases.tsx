@@ -119,7 +119,7 @@ export function UseCases() {
             aria-labelledby={`uc-tab-${ind.id}`}
             className="relative overflow-hidden rounded-[28px] bg-ink p-4 text-white shadow-[0_40px_90px_-45px_rgb(10_10_11/0.7)] sm:p-6"
           >
-            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(255_79_31/0.35),transparent)]" />
+            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(232_68_26/0.18),transparent)]" />
             <div className="relative flex items-center justify-between text-[12px] text-muted-dark-2">
               <span className="flex items-center gap-2 font-semibold text-white">
                 <span className="relative flex size-2">

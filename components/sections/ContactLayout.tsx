@@ -45,7 +45,7 @@ export function ContactLayout({ source }: { source: "contact" | "demo" }) {
                         {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.03]"
                       >
-                        <c.icon className="size-5 flex-none text-signal" aria-hidden />
+                        <c.icon className="size-5 flex-none text-champagne" aria-hidden />
                         <span className="min-w-0">
                           <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-dark-2">{c.label}</span>
                           <span className="block truncate font-semibold text-white">{c.value}</span>
@@ -54,7 +54,7 @@ export function ContactLayout({ source }: { source: "contact" | "demo" }) {
                     </li>
                   ))}
                   <li className="flex items-start gap-4 px-5 py-4">
-                    <MapPin className="mt-0.5 size-5 flex-none text-signal" aria-hidden />
+                    <MapPin className="mt-0.5 size-5 flex-none text-champagne" aria-hidden />
                     <address className="not-italic">
                       <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-dark-2">Office</span>
                       <span className="block font-semibold text-white">{site.address.line1}</span>

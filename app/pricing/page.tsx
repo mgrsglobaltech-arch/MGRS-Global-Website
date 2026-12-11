@@ -41,7 +41,7 @@ export default function PricingPage() {
                 {plans.map((p) => (
                   <th key={p.id} scope="col" className="px-5 py-5 text-center last:rounded-tr-[20px]">
                     <span className="block font-extrabold text-white">{p.name}</span>
-                    {p.popular && <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.12em] text-signal">Most popular</span>}
+                    {p.popular && <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.12em] text-champagne">Most popular</span>}
                   </th>
                 ))}
               </tr>
@@ -73,7 +73,7 @@ export default function PricingPage() {
                     {r.values.map((v, i) => (
                       <td key={i} className="px-5 py-4 text-center">
                         {v === true ? (
-                          <Check className="mx-auto size-5 text-signal" aria-label="Included" />
+                          <Check className="mx-auto size-5 text-champagne" aria-label="Included" />
                         ) : v === false ? (
                           <Minus className="mx-auto size-5 text-line-dark" aria-label="Not included" />
                         ) : (

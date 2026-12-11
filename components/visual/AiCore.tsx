@@ -64,7 +64,7 @@ export function AiCore({ active = true, className }: { active?: boolean; classNa
               width="4"
               height={36 * h}
               rx="2"
-              fill="#0A0A0B"
+              fill="#0B0A09"
               style={{ transformOrigin: `${x}px 100px`, animationDelay: `${i * 0.11}s` }}
             />
           );

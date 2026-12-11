@@ -72,7 +72,7 @@ function HeroWords() {
           <span
             className={cn(
               "word-in",
-              w === "—" ? "text-signal" : "bg-gradient-to-b from-white from-30% to-[#A8A8A3] bg-clip-text text-transparent",
+              w === "—" ? "text-signal" : "bg-gradient-to-b from-white from-30% to-[#A39E94] bg-clip-text text-transparent",
             )}
             style={{ animationDelay: `${120 + i * 70}ms` }}
           >
@@ -197,7 +197,7 @@ function LeadEngine() {
           {animate && outActive >= 0 && <path key={`out-${cycle}-${outActive}`} d={outPath(outActive)} className="pulse" pathLength={100} />}
           {/* Solder points */}
           {[...IN_Y.map((y) => [236, y]), ...OUT_Y.map((y) => [868, y])].map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r={3} fill="#2A2A2D" />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={3} fill="#2B2722" />
           ))}
         </svg>
 

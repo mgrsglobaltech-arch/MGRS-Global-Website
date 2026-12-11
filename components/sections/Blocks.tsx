@@ -82,7 +82,7 @@ export function CardGrid({
       {items.map((it) => (
         <StaggerItem key={it.title} className="card relative h-full p-6 md:p-7">
           {it.icon ? (
-            <span className="grid size-11 place-items-center rounded-xl border border-line-dark bg-ink text-signal">
+            <span className="grid size-11 place-items-center rounded-xl border border-line-dark bg-ink text-champagne">
               <it.icon className="size-5" aria-hidden />
             </span>
           ) : (
@@ -109,7 +109,7 @@ export function Tbc(props: { children?: React.ReactNode }) {
 /** Legal/long-form prose wrapper. */
 export function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="max-w-3xl space-y-5 text-muted-dark [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-white [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_li]:pl-1 [&_strong]:text-white [&_ul]:list-[square] [&_ul]:space-y-2 [&_ul]:pl-6 [&_ul]:marker:text-signal">
+    <div className="max-w-3xl space-y-5 text-muted-dark [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-white [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_li]:pl-1 [&_strong]:text-white [&_ul]:list-[square] [&_ul]:space-y-2 [&_ul]:pl-6 [&_ul]:marker:text-champagne">
       {children}
     </div>
   );

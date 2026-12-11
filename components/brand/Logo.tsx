@@ -11,7 +11,7 @@ type LogoProps = {
 
 /** "Signal" wordmark — CLAUDE.md §3. Lowercase, diamond never recoloured. */
 export function Logo({ size = 34, showGlobal = false, dark = true, className }: LogoProps) {
-  const ink = dark ? "#FFFFFF" : "#0A0A0B";
+  const ink = dark ? "#FFFFFF" : "#0B0A09";
   return (
     <span
       role="img"

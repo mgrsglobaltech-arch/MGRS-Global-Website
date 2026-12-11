@@ -18,7 +18,7 @@ export function CalEmbed() {
   }
   return (
     <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-line-dark bg-ink p-8 text-center">
-      <span className="grid size-12 place-items-center rounded-xl bg-ink-3 text-signal">
+      <span className="grid size-12 place-items-center rounded-xl bg-ink-3 text-champagne">
         <CalendarCheck className="size-5" aria-hidden />
       </span>
       <p className="mt-5 font-semibold text-white">Pick a time with us directly</p>

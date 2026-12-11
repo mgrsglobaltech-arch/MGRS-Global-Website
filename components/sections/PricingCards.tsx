@@ -33,7 +33,7 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
           <span className={annual ? "text-muted-dark-2" : "text-white"} id="bill-monthly">Monthly</span>
           <Switch checked={annual} onCheckedChange={setAnnual} aria-label="Bill annually" />
           <span className={annual ? "text-white" : "text-muted-dark-2"}>
-            Annual <span className="ml-1 rounded-full bg-signal-soft px-2 py-0.5 text-[12px] text-signal">2 months free</span>
+            Annual <span className="ml-1 rounded-full bg-champagne-soft px-2 py-0.5 text-[12px] text-champagne">2 months free</span>
           </span>
         </div>
 
@@ -45,11 +45,11 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
                 <div
                   className={cn(
                     "relative flex h-full flex-col rounded-[20px] border p-7 md:p-8",
-                    p.popular ? "border-signal bg-ink-2 shadow-[0_30px_100px_-30px_rgb(255_79_31/0.45)] lg:-my-3 lg:py-11" : "border-line-dark bg-ink-2",
+                    p.popular ? "border-champagne/60 bg-ink-2 shadow-[0_30px_100px_-30px_rgb(201_169_110/0.35)] lg:-my-3 lg:py-11" : "border-line-dark bg-ink-2",
                   )}
                 >
                   {p.popular && (
-                    <span className="absolute -top-3.5 left-7 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-ink">
+                    <span className="absolute -top-3.5 left-7 inline-flex items-center gap-1.5 rounded-full bg-champagne px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-ink">
                       <Diamond size={6} color="var(--color-ink)" /> Most popular
                     </span>
                   )}
@@ -79,7 +79,7 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
                   <ul className="mt-7 space-y-3 border-t border-line-dark pt-7 text-[15px]">
                     {[...p.limits, ...p.features].map((f) => (
                       <li key={f} className="flex items-start gap-3">
-                        <Check className="mt-0.5 size-4 flex-none text-signal" aria-hidden />
+                        <Check className="mt-0.5 size-4 flex-none text-champagne" aria-hidden />
                         <span className="text-muted-dark">{f}</span>
                       </li>
                     ))}
@@ -120,7 +120,7 @@ export function PricingCards({ showHeading = true, showCompareLink = true }: { s
             Talk to us <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
-        <p className="mt-5 text-center text-[14px] font-semibold text-signal">{launchOffer}</p>
+        <p className="mt-5 text-center text-[14px] font-semibold text-champagne">{launchOffer}</p>
         <p className="mt-1.5 text-center text-[13px] text-muted-dark-2">{terms.join(" · ")}</p>
       </div>
     </section>

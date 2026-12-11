@@ -86,7 +86,7 @@ export function LeadFunnel() {
                 </div>
                 <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-ink-3">
                   <span
-                    className={cn("fb-bar block h-full rounded-full", i === STAGES.length - 1 ? "bg-signal" : "bg-signal/70")}
+                    className={cn("fb-bar block h-full rounded-full", i === STAGES.length - 1 ? "bg-signal" : "bg-champagne/55")}
                     style={{
                       width: `${Math.max(4, (s.value / max) * 100)}%`,
                       transform: seen ? "scaleX(1)" : "scaleX(0)",
@@ -140,8 +140,8 @@ export function LeadFunnel() {
           </ul>
         </div>
 
-        <p className="flex items-start gap-2 rounded-2xl bg-signal px-4 py-3 text-[14px] font-semibold leading-snug text-ink">
-          <Target className="mt-0.5 size-4 flex-none" aria-hidden />
+        <p className="flex items-start gap-2 rounded-2xl border border-champagne/35 bg-champagne-soft px-4 py-3 text-[14px] font-semibold leading-snug text-white">
+          <Target className="mt-0.5 size-4 flex-none text-champagne" aria-hidden />
           Your sales team calls 168 ready-to-buy leads — not 1,240 cold ones.
         </p>
       </div>

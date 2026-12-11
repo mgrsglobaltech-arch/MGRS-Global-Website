@@ -135,7 +135,7 @@ function VideoReel() {
     <div className="absolute inset-0 flex items-center justify-center gap-2 overflow-hidden" aria-hidden>
       {[0, 1, 2].map((i) => (
         <div key={i} className={cn("relative h-28 w-16 overflow-hidden rounded-lg border border-line-dark", i === 1 ? "scale-110" : "opacity-70")}>
-          <div className="absolute inset-0 animate-[reel_6s_linear_infinite] bg-[linear-gradient(180deg,#1C1C1F,#2A2A2D_30%,#FF4F1F_55%,#1C1C1F_80%,#2A2A2D)] bg-[length:100%_300%]" style={{ animationDelay: `${i * -2}s` }} />
+          <div className="absolute inset-0 animate-[reel_6s_linear_infinite] bg-[linear-gradient(180deg,#1E1B17,#2B2722_30%,#FF4F1F_55%,#1E1B17_80%,#2B2722)] bg-[length:100%_300%]" style={{ animationDelay: `${i * -2}s` }} />
           <Play className="absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 fill-white text-white" />
         </div>
       ))}
@@ -189,7 +189,7 @@ function TeamShuffle() {
 function DiamondArch() {
   return (
     <svg viewBox="0 0 200 110" className="absolute inset-0 m-auto h-full max-h-32 w-full" aria-hidden>
-      <g stroke="#2A2A2D" strokeWidth="1.5" fill="none">
+      <g stroke="#2B2722" strokeWidth="1.5" fill="none">
         <path d="M100 22 L45 60 M100 22 L155 60 M45 60 L100 92 M155 60 L100 92 M45 60 L155 60" className="transition-[stroke] duration-500 group-hover/spot:stroke-[#FF4F1F]" />
       </g>
       {[
@@ -198,7 +198,7 @@ function DiamondArch() {
         [155, 60, false],
         [100, 92, false],
       ].map(([x, y, hot], i) => (
-        <rect key={i} x={(x as number) - 7} y={(y as number) - 7} width="14" height="14" transform={`rotate(45 ${x} ${y})`} fill={hot ? "#FF4F1F" : "#1C1C1F"} stroke="#55554F" />
+        <rect key={i} x={(x as number) - 7} y={(y as number) - 7} width="14" height="14" transform={`rotate(45 ${x} ${y})`} fill={hot ? "#FF4F1F" : "#1E1B17"} stroke="#57524A" />
       ))}
     </svg>
   );

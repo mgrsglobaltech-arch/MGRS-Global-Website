@@ -123,7 +123,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <Link href={`/services/${o.slug}`} className="card group flex h-full flex-col p-6 transition-colors hover:border-white/15">
                 <span className="font-bold text-white">{o.name}</span>
                 <span className="mt-2 text-[15px] text-muted-dark-2">{o.short}</span>
-                <ArrowRight className="mt-6 size-4 text-signal transition-transform group-hover:translate-x-1" aria-hidden />
+                <ArrowRight className="mt-6 size-4 text-champagne transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </li>
           ))}

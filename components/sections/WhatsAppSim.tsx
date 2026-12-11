@@ -160,7 +160,7 @@ export function WhatsAppSim() {
                       {(!msg.kind || msg.kind === "text") && msg.text}
                       {msg.kind === "file" && (
                         <span className="flex items-center gap-2 rounded-lg bg-black/25 px-2.5 py-2">
-                          <FileText className="size-5 text-signal" aria-hidden /> {msg.text}
+                          <FileText className="size-5 text-champagne" aria-hidden /> {msg.text}
                         </span>
                       )}
                       {msg.kind === "link" && (

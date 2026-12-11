@@ -43,7 +43,7 @@ export function Header() {
             <span className="truncate">
               Early access open<span className="hidden sm:inline"> — an AI agent that calls every Meta lead in your own voice</span><span className="sm:hidden"> · AI that calls every lead</span>.
             </span>
-            <Link prefetch={false} href="/demo" className="hidden flex-none items-center gap-1 font-semibold text-white hover:text-signal md:inline-flex">
+            <Link prefetch={false} href="/demo" className="hidden flex-none items-center gap-1 font-semibold text-white hover:text-champagne md:inline-flex">
               Book a demo <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </p>

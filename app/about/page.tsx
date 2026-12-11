@@ -87,7 +87,7 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col">
               <h3 className="text-3xl font-extrabold tracking-tight text-white">{site.founder.name}</h3>
-              <p className="mt-1 font-semibold text-signal">{site.founder.role}</p>
+              <p className="mt-1 font-semibold text-champagne">{site.founder.role}</p>
               <div className="mt-5 max-w-2xl space-y-4 text-muted-dark">
                 <p>
                   {site.founder.name} founded MGRS Global in Hyderabad in 2026 to help businesses stop losing the leads they already pay
@@ -121,7 +121,7 @@ export default function AboutPage() {
           {timeline.map((t) => (
             <StaggerItem key={t.title} className="relative">
               <span aria-hidden className="relative block size-3.5 rotate-45 bg-signal" />
-              <p className="mt-6 font-mono text-[13px] text-signal">
+              <p className="mt-6 font-mono text-[13px] text-champagne">
                 {t.year}
               </p>
               <h3 className="mt-2 text-xl font-bold text-white">{t.title}</h3>
@@ -141,7 +141,7 @@ export default function AboutPage() {
               <p>{site.address.country}</p>
             </address>
             <p className="mt-6 text-muted-dark-2">We work with clients across India and worldwide.</p>
-            <Link prefetch={false} href="/contact" className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-signal">
+            <Link prefetch={false} href="/contact" className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-champagne">
               Get in touch <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>

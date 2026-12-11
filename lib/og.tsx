@@ -30,7 +30,7 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0A0A0B",
+          background: "#0B0A09",
           padding: 72,
           fontFamily: "Jakarta",
           position: "relative",
@@ -54,7 +54,7 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
           <span style={{ width: 11, height: 11, background: "#FF4F1F", transform: "rotate(45deg)", marginLeft: 6, marginBottom: 2 }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 820 }}>
-          <span style={{ fontSize: 22, fontWeight: 600, color: "#A8A8A3", letterSpacing: "0.2em", textTransform: "uppercase" }}>{eyebrow}</span>
+          <span style={{ fontSize: 22, fontWeight: 600, color: "#A39E94", letterSpacing: "0.2em", textTransform: "uppercase" }}>{eyebrow}</span>
           <span style={{ marginTop: 18, fontSize: 68, fontWeight: 800, color: "#fff", letterSpacing: "-0.04em", lineHeight: 1.02 }}>{title}</span>
         </div>
         <span style={{ fontSize: 22, fontWeight: 600, color: "#D6D6D2" }}>www.mgrsglobal.com · Kondapur, Hyderabad</span>
