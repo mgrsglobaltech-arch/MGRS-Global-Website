@@ -54,9 +54,22 @@ export const footerNav = [
     title: "Product",
     links: [
       { href: "/product", label: "AI Lead Automation" },
+      { href: "/solutions/ai-voice-agent", label: "AI voice agent" },
+      { href: "/solutions/whatsapp-lead-automation", label: "WhatsApp automation" },
+      { href: "/solutions/meta-lead-ads-automation", label: "Meta lead ads automation" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/pricing#roi", label: "ROI calculator" },
       { href: "/demo", label: "Book a demo" },
+    ],
+  },
+  {
+    title: "Industries",
+    links: [
+      { href: "/industries/real-estate", label: "Real estate" },
+      { href: "/industries/education", label: "Education" },
+      { href: "/industries/healthcare", label: "Clinics & healthcare" },
+      { href: "/industries/automobile-dealers", label: "Automobile dealers" },
+      { href: "/industries/interiors", label: "Interiors" },
+      { href: "/industries/local-services", label: "Local services" },
     ],
   },
   {
@@ -72,6 +85,7 @@ export const footerNav = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
+      { href: "/guides", label: "Guides" },
       { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Contact" },
     ],

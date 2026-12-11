@@ -51,7 +51,7 @@ export const services: Service[] = [
     ],
     stackTitle: "Technologies",
     stack: ["React / Next.js", "React Native / Flutter", "Node.js", "Python", "PostgreSQL", "Cloud (AWS / GCP)"],
-    metaTitle: "Software & App Development — Web, Android & iOS",
+    metaTitle: "Software & App Development Company Hyderabad",
     metaDescription:
       "Custom web apps, Android & iOS apps, business software, APIs and maintenance from MGRS Global in Hyderabad.",
   },
@@ -86,7 +86,7 @@ export const services: Service[] = [
     ],
     stackTitle: "Roles we place",
     stack: ["Frontend developers", "Backend developers", "Mobile developers", "QA engineers", "DevOps / Cloud", "UI/UX designers"],
-    metaTitle: "IT Staffing & Consulting — Contract, Permanent & Dedicated Teams",
+    metaTitle: "IT Staffing & Consulting Company Hyderabad",
     metaDescription:
       "Contract staffing, contract-to-hire, permanent placement, dedicated remote teams and technology consulting from MGRS Global.",
   },
@@ -114,7 +114,7 @@ export const services: Service[] = [
     ],
     modelsTitle: "Pricing",
     models: [{ name: "Ads management", text: "15% of ad spend, minimum ₹25,000 a month. Included in the Full-Funnel plan. Ad spend is paid by you directly to Meta." }],
-    metaTitle: "Meta Ads Management — Facebook & Instagram Lead Campaigns",
+    metaTitle: "Meta Ads Agency Hyderabad — Lead Campaigns",
     metaDescription:
       "Facebook and Instagram lead ad campaigns managed by MGRS Global, optimised for qualified leads using AI call outcomes.",
   },

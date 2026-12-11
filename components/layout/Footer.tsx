@@ -16,7 +16,7 @@ export function Footer() {
           <span className="mb-[1.2vw] inline-block size-[clamp(16px,3.4vw,54px)] rotate-45 bg-signal" />
         </div>
       </div>
-      <div className="container-x grid gap-14 border-t border-line-dark py-16 md:py-20 lg:grid-cols-[1.2fr_2fr]">
+      <div className="container-x grid gap-14 border-t border-line-dark py-16 md:py-20 lg:grid-cols-[1fr_2.6fr]">
         <div className="space-y-6">
           <Logo size={44} showGlobal />
           <p className="max-w-xs text-[15px] text-muted-dark-2">{site.tagline}</p>
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 xl:grid-cols-5">
           {footerNav.map((col) => (
             <div key={col.title}>
               <h2 className="mb-4 text-[13px] font-bold uppercase tracking-[0.2em] text-muted-dark-2">

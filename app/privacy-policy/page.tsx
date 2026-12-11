@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How MGRS Global collects, uses and protects personal data.",
+  description: "How MGRS Global collects, uses, stores and protects personal data, and your rights under India's DPDP Act 2023.",
   alternates: { canonical: "/privacy-policy" },
 };
 

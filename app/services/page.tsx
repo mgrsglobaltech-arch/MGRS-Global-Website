@@ -11,7 +11,7 @@ import { SpotlightCard } from "@/components/motion/SpotlightCard";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Services — Software Development, IT Staffing, Meta Ads & Creatives",
+  title: "Software, IT Staffing & Meta Ads Services",
   description:
     "Software & app development, IT staffing & consulting, Meta ads management and ad creatives from MGRS Global in Hyderabad.",
   alternates: { canonical: "/services" },

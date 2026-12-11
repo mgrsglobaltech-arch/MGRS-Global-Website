@@ -4,7 +4,7 @@ import { CookieSettingsButton } from "@/components/layout/ConsentBanner";
 
 export const metadata: Metadata = {
   title: "Cookie policy",
-  description: "How MGRS Global uses cookies and how to change your choices.",
+  description: "Which cookies the MGRS Global website uses, why we use them, and how you can change or withdraw your cookie choices.",
   alternates: { canonical: "/cookie-policy" },
 };
 

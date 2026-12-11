@@ -9,8 +9,33 @@ export const organizationLd = {
   "@type": "Organization",
   "@id": `${site.url}/#organization`,
   name: site.name,
+  alternateName: ["MGRS", "mgrs global", "MGRS Global Hyderabad"],
+  legalName: site.name,
   url: site.url,
   logo,
+  image: logo,
+  slogan: "Every lead called, qualified and followed up — automatically.",
+  description:
+    "MGRS Global is a Hyderabad IT company. Its AI Lead Automation product calls every Facebook and Instagram lead with an AI voice agent in Telugu, Hindi or English, qualifies them and follows up on WhatsApp. It also offers software and app development, IT staffing, Meta ads management and ad creatives.",
+  knowsAbout: [
+    "AI voice agents",
+    "AI lead qualification",
+    "Meta lead ads automation",
+    "WhatsApp Business API automation",
+    "CRM",
+    "Software development",
+    "Mobile app development",
+    "IT staffing",
+    "Meta ads management",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.countryCode,
+  },
   foundingDate: String(site.founded),
   taxID: site.gstin,
   founder: { "@type": "Person", name: site.founder.name, jobTitle: site.founder.role },
@@ -43,6 +68,19 @@ export const localBusinessLd = {
   // [TBC] exact coordinates of Innov8 Pranava Business Park — approximate Kondapur centre for now.
   geo: { "@type": "GeoCoordinates", latitude: 17.4615, longitude: 78.3657 },
   areaServed: ["Hyderabad", "India", "Worldwide"],
+  priceRange: "₹₹₹",
+  hasMap: "https://www.google.com/maps/search/?api=1&query=Innov8+Pranava+Business+Park+Kondapur+Hyderabad",
+};
+
+export const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  alternateName: "MGRS",
+  url: site.url,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${site.url}/#organization` },
 };
 
 /** SoftwareApplication for the product; `offers` only once real prices exist in content/pricing.ts. */

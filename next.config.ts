@@ -35,7 +35,17 @@ const nextConfig: NextConfig = {
   },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Personal invitation pages: keep link previews working but out of search results.
+      { source: "/housewarming:rest(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Vercel preview hostnames must not compete with www.mgrsglobal.com in search.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
   },
   async redirects() {
     // Canonical host is www.mgrsglobal.com (also set the apex → www redirect in Vercel domains).

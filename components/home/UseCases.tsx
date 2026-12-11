@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Building2,
   Camera,
@@ -13,10 +14,13 @@ import {
   Sparkles,
   Stethoscope,
   Wrench,
+  ArrowRight,
 } from "lucide-react";
 import { industries } from "@/content/industries";
 import { Waveform } from "@/components/sections/Waveform";
 import { cn } from "@/lib/utils";
+
+const industrySlug: Record<string, string> = { auto: "automobile-dealers", local: "local-services" };
 
 const icons: Record<string, React.ElementType> = {
   "real-estate": Building2,
@@ -190,6 +194,12 @@ export function UseCases() {
                 </p>
               </li>
             </ol>
+            <Link
+              href={`/industries/${industrySlug[ind.id] ?? ind.id}`}
+              className="relative mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-white underline-offset-4 hover:text-champagne hover:underline"
+            >
+              AI lead automation for {ind.name.toLowerCase()} <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
         </div>
       </div>

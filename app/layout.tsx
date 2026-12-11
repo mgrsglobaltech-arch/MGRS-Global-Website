@@ -9,7 +9,7 @@ import { DiamondCursor, SmoothScroll, WhatsAppFab } from "@/components/layout/Gl
 import { LazyChrome } from "@/components/layout/LazyChrome";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { localBusinessLd, organizationLd } from "@/lib/seo";
+import { localBusinessLd, websiteLd, organizationLd } from "@/lib/seo";
 
 // Variable fonts: one file each instead of one per weight.
 const jakarta = Plus_Jakarta_Sans({
@@ -29,14 +29,38 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
-    : {}),
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION, ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}) } }
+    : process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { verification: { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } }
+      : {}),
   title: {
-    default: "MGRS Global — AI Lead Automation, Software Development & IT Staffing | Hyderabad",
+    default: "MGRS Global — AI Voice Agent & Lead Automation, Hyderabad",
     template: "%s | MGRS Global",
   },
-  description: site.supporting,
+  description:
+    "AI voice agent that calls every Facebook & Instagram lead in seconds, qualifies them in Telugu, Hindi or English and follows up on WhatsApp. Hyderabad, India.",
   applicationName: "MGRS Global",
+  keywords: [
+    "MGRS Global",
+    "AI voice agent",
+    "AI calling agent India",
+    "AI lead automation",
+    "Meta lead ads automation",
+    "Facebook lead follow up",
+    "WhatsApp automation",
+    "AI voice agent Telugu",
+    "AI voice agent Hindi",
+    "lead qualification",
+    "software development company Hyderabad",
+    "IT staffing Hyderabad",
+    "Meta ads agency Hyderabad",
+  ],
+  authors: [{ name: "Singam Anil", url: "https://www.mgrsglobal.com/about" }],
+  creator: "MGRS Global",
+  publisher: "MGRS Global",
+  category: "technology",
+  formatDetection: { telephone: true, email: true, address: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "MGRS Global", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
@@ -52,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${jakarta.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <IntroSplash />
-        <JsonLd data={[organizationLd, localBusinessLd]} />
+        <JsonLd data={[organizationLd, localBusinessLd, websiteLd]} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-signal focus:px-5 focus:py-3 focus:font-semibold focus:text-ink"

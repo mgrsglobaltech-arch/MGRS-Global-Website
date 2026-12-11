@@ -12,7 +12,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About — Built in Hyderabad",
+  title: "About MGRS Global — IT & AI Company in Hyderabad",
   description:
     "MGRS Global was founded in 2026 in Hyderabad to help businesses turn ad spend into customers, with software and talent behind it.",
   alternates: { canonical: "/about" },

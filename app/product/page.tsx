@@ -19,9 +19,11 @@ import { consentPoints, integrations, productFeatures, setupDays, setupSteps } f
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs, productLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/seo/RelatedLinks";
+import { solutions, industryPages } from "@/content/seo-pages";
 
 export const metadata: Metadata = {
-  title: "AI Voice Agent for Meta Lead Ads — Call, Qualify & Follow Up on WhatsApp",
+  title: "AI Voice Agent & Lead Automation for Meta Ads",
   description:
     "MGRS Global's AI lead automation calls every Facebook & Instagram lead in your own cloned voice, qualifies them, follows up on WhatsApp and tracks it all on a dashboard.",
   alternates: { canonical: "/product" },
@@ -132,6 +134,14 @@ export default function ProductPage() {
 
       <PricingCards />
       <Faq items={faq.slice(1, 7)} title="Product questions." />
+      <RelatedLinks
+        eyebrow="Explore"
+        title="By feature and industry."
+        links={[
+          ...solutions.map((o) => ({ href: `/solutions/${o.slug}`, label: o.eyebrow, text: o.metaDescription.split(".")[0] + "." })),
+          ...industryPages.map((o) => ({ href: `/industries/${o.slug}`, label: `For ${o.name.toLowerCase()}`, text: o.title })),
+        ]}
+      />
       <CtaBand />
     </>
   );

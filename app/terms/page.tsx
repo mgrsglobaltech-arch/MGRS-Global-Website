@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Terms of service",
-  description: "Terms for using the MGRS Global website and services.",
+  description: "The terms for using the MGRS Global website, AI lead automation product and IT services, including billing and usage.",
   alternates: { canonical: "/terms" },
 };
 
