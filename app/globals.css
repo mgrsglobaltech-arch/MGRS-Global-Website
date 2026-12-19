@@ -565,6 +565,3 @@ html[data-intro="seen"] .intro { display: none; }
 .phd-line { animation: phd-line .45s var(--ease-brand) both; }
 @keyframes phd-line { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .phd-in, .phd-line { transition: none; animation: none; } }
-
-/* Skip rendering work for off-screen sections until they approach the viewport (sizes are remembered once seen) */
-.cv-group > section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
