@@ -55,6 +55,8 @@ export const footerNav = [
     links: [
       { href: "/product", label: "AI Lead Automation" },
       { href: "/solutions/ai-voice-agent", label: "AI voice agent" },
+      { href: "/solutions/ai-voice-agent-telugu", label: "AI calling in Telugu" },
+      { href: "/solutions/ai-voice-agent-hindi", label: "AI calling in Hindi" },
       { href: "/solutions/whatsapp-lead-automation", label: "WhatsApp automation" },
       { href: "/solutions/meta-lead-ads-automation", label: "Meta lead ads automation" },
       { href: "/pricing", label: "Pricing" },

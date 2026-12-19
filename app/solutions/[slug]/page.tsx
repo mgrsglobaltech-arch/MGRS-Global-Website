@@ -46,7 +46,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             description: s.metaDescription,
             provider: { "@id": `${site.url}/#organization` },
             areaServed: ["IN", "Worldwide"],
-            availableLanguage: ["English", "Telugu", "Hindi"],
+            availableLanguage: s.language ? [s.language, "English"] : ["English", "Telugu", "Hindi"],
             url: `${site.url}/solutions/${s.slug}`,
           },
           breadcrumbs([
@@ -70,6 +70,23 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         <SectionHead id="features-title" eyebrow="What you get" title="Built for businesses that run lead ads." />
         <CardGrid items={s.points} />
       </Section>
+
+      {s.sample && (
+        <Section labelledBy="sample-title">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+            <SectionHead id="sample-title" eyebrow="Listen" title="Hear a sample call." lead={s.sample.note} />
+            <div className="card p-6 md:p-8">
+              <p className="font-semibold text-white">{s.sample.label}</p>
+              <audio controls preload="none" src={s.sample.src} className="mt-5 w-full">
+                Your browser does not support audio playback.
+              </audio>
+              <p className="mt-4 text-[14px] text-muted-dark-2">
+                More scenarios and languages in the <Link href="/product#call-demo" className="text-white underline underline-offset-4">live call demo</Link>.
+              </p>
+            </div>
+          </div>
+        </Section>
+      )}
 
       <Section labelledBy="steps-title">
         <SectionHead id="steps-title" eyebrow="How it works" title={s.stepsTitle} />

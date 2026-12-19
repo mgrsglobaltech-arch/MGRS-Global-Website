@@ -231,11 +231,22 @@ export function DotGlobe({ className }: { className?: string }) {
       if (visible && !reduced) raf = requestAnimationFrame(loop);
     };
 
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible && dots.length) raf = requestAnimationFrame(loop);
-    });
+    let requested = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        cancelAnimationFrame(raf);
+        if (visible && !requested) {
+          // Load the land dots only when the globe is about to scroll into view, in idle time.
+          requested = true;
+          const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+          if (idle) idle(load);
+          else setTimeout(load, 1);
+        }
+        if (visible && dots.length) raf = requestAnimationFrame(loop);
+      },
+      { rootMargin: "300px 0px" },
+    );
 
     const ro = new ResizeObserver(() => {
       resize();
@@ -243,7 +254,7 @@ export function DotGlobe({ className }: { className?: string }) {
     });
 
     let cancelled = false;
-    import("@/content/land-dots.json").then((mod) => {
+    const load = () => import("@/content/land-dots.json").then((mod) => {
       if (cancelled) return;
       const flat = (mod.default ?? mod) as unknown as number[];
       const pts: V3[] = [];

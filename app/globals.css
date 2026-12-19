@@ -124,7 +124,7 @@
   @media (min-width: 768px) {
     .container-x { padding-inline: 32px; }
   }
-  .section { padding-block: clamp(80px, 11vw, 144px); }
+  .section { padding-block: clamp(64px, 8vw, 112px); }
 
   .glass {
     background: color-mix(in oklab, var(--color-ink-2) 72%, transparent);
@@ -558,3 +558,10 @@ html[data-intro="seen"] .intro { display: none; }
 @keyframes ai-pulse { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.04); } }
 @keyframes ai-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .ai-core * { animation: none !important; } .ai-core .ai-bar { transform: none; } }
+
+/* Product hero demo: cards are always laid out (no blank space), they brighten as each step happens */
+.phd-in { opacity: 0.28; transform: translateY(6px); filter: saturate(0.4); transition: opacity .55s var(--ease-brand), transform .55s var(--ease-brand), filter .55s; }
+.phd-in.is-in { opacity: 1; transform: none; filter: none; }
+.phd-line { animation: phd-line .45s var(--ease-brand) both; }
+@keyframes phd-line { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .phd-in, .phd-line { transition: none; animation: none; } }

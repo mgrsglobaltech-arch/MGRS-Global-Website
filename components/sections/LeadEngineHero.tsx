@@ -34,7 +34,7 @@ export function LeadEngineHero() {
         <h1 id="hero-title" className="h1 mx-auto mt-7 max-w-[15ch] !text-[clamp(40px,6.6vw,96px)]">
           <HeroWords />
         </h1>
-        <p className="lead mx-auto mt-7 max-w-xl">Your ads bring the leads. Our AI calls them in your voice.</p>
+        <p className="lead mx-auto mt-7 max-w-xl">Your ads bring the leads. Our AI voice agent calls them in your voice — in Telugu, Hindi or English.</p>
         <div className="rise mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "160ms" }}>
           <Magnetic>
             <Button asChild size="lg">

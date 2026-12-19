@@ -17,6 +17,10 @@ export type Solution = {
   stepsTitle: string;
   steps: { name: string; text: string }[];
   faq: QA[];
+  /** Optional sample recording shown on the page. */
+  sample?: { src: string; label: string; note: string };
+  /** Optional language this page is about (for structured data). */
+  language?: string;
 };
 
 export const solutions: Solution[] = [
@@ -137,6 +141,73 @@ export const solutions: Solution[] = [
       { q: "Why do Facebook lead ads give low-quality leads?", a: "Lead forms are quick to submit, so many people fill them casually. Calling every lead fast and asking a few qualifying questions separates real buyers from casual clicks." },
       { q: "How fast should I call a Facebook lead?", a: "As fast as possible — ideally within minutes, while the person still remembers your ad. Our AI agent calls within seconds of the form being submitted." },
       { q: "Do you also manage Meta ad campaigns?", a: "Yes. Meta ads management is included in the Full-Funnel plan and available as an add-on." },
+    ],
+  },
+  {
+    slug: "ai-voice-agent-telugu",
+    language: "Telugu",
+    metaTitle: "AI Voice Agent in Telugu — AI Calling for Telugu Leads",
+    metaDescription:
+      "An AI calling agent that speaks Telugu: it calls every lead from your Facebook and Instagram ads, qualifies them in Telugu or English and follows up on WhatsApp.",
+    keywords: ["AI voice agent Telugu", "Telugu AI calling", "AI calling agent in Telugu", "Telugu voice bot", "AI telecaller Telugu", "Hyderabad AI calling"],
+    eyebrow: "AI voice agent · Telugu",
+    title: "An AI voice agent that speaks Telugu.",
+    lead:
+      "Your customers in Telangana and Andhra Pradesh are more comfortable in Telugu. Our AI agent calls every lead in Telugu, switches to English when they do, and books the serious ones for your team.",
+    points: [
+      { title: "Natural Telugu conversations", text: "The agent greets, asks and listens in Telugu — including the everyday Telugu-English mix people actually speak." },
+      { title: "Switches language mid-call", text: "If the lead replies in English or Hindi, the agent follows them." },
+      { title: "Your questions, in Telugu", text: "Budget, timeline, location, best time to talk — we write the Telugu script with you." },
+      { title: "Your own cloned voice", text: "With your written consent, the agent speaks Telugu in your voice." },
+      { title: "WhatsApp in Telugu or English", text: "Brochures, price sheets and booking links follow every call." },
+      { title: "Built in Hyderabad", text: "Our team is in Kondapur, so setup, scripts and support happen in your language and your time zone." },
+    ],
+    stepsTitle: "How Telugu AI calling works.",
+    steps: [
+      { name: "Lead arrives", text: "A lead fills your Facebook or Instagram form." },
+      { name: "Calls in Telugu", text: "The agent rings within seconds and speaks Telugu." },
+      { name: "Qualifies", text: "It asks your questions and understands the answers." },
+      { name: "Follows up", text: "WhatsApp sends the details the lead asked for." },
+      { name: "Hands over", text: "Hot leads go to your sales team with a summary." },
+    ],
+    sample: { src: "/audio/demo-real-estate-te.mp3", label: "Sample Telugu call · real-estate enquiry", note: "Synthetic sample voice. In production the agent speaks in your own cloned voice, with your written consent." },
+    faq: [
+      { q: "Can an AI voice agent really speak Telugu?", a: "Yes. Telugu is included in every plan along with Hindi and English. The agent understands everyday Telugu, including Telugu mixed with English words." },
+      { q: "Is Telugu AI calling more expensive?", a: "No. Telugu, Hindi and English cost the same and are included in all plans. Plans start at ₹30,000 a month." },
+      { q: "Can it call leads across Andhra Pradesh and Telangana?", a: "Yes. The agent can call any Indian mobile number that submitted your lead form." },
+    ],
+  },
+  {
+    slug: "ai-voice-agent-hindi",
+    language: "Hindi",
+    metaTitle: "AI Voice Agent in Hindi — AI Calling for Hindi-Speaking Leads",
+    metaDescription:
+      "An AI calling agent that speaks Hindi: calls every lead from your ads within seconds, qualifies them in Hindi or English and follows up on WhatsApp.",
+    keywords: ["AI voice agent Hindi", "Hindi AI calling", "AI calling agent in Hindi", "Hindi voice bot", "AI telecaller Hindi"],
+    eyebrow: "AI voice agent · Hindi",
+    title: "An AI voice agent that speaks Hindi.",
+    lead:
+      "Reach leads across India in the language they're comfortable with. Our AI agent calls every lead in Hindi, switches to English or Telugu when they do, and books the serious ones for your team.",
+    points: [
+      { title: "Natural Hindi conversations", text: "The agent greets, asks and listens in Hindi — including the Hindi-English mix people use every day." },
+      { title: "Switches language mid-call", text: "If the lead replies in English or Telugu, the agent follows them." },
+      { title: "Your questions, in Hindi", text: "Budget, timeline, location, best time to talk — we write the Hindi script with you." },
+      { title: "Your own cloned voice", text: "With your written consent, the agent speaks Hindi in your voice." },
+      { title: "WhatsApp follow-up", text: "Brochures, price sheets and booking links follow every call." },
+      { title: "One team, many languages", text: "Telugu, Hindi and English are included; Tamil, Kannada and more are available as add-ons." },
+    ],
+    stepsTitle: "How Hindi AI calling works.",
+    steps: [
+      { name: "Lead arrives", text: "A lead fills your Facebook or Instagram form." },
+      { name: "Calls in Hindi", text: "The agent rings within seconds and speaks Hindi." },
+      { name: "Qualifies", text: "It asks your questions and understands the answers." },
+      { name: "Follows up", text: "WhatsApp sends the details the lead asked for." },
+      { name: "Hands over", text: "Hot leads go to your sales team with a summary." },
+    ],
+    faq: [
+      { q: "Can an AI voice agent speak Hindi?", a: "Yes. Hindi is included in every plan along with Telugu and English, and the agent understands Hindi mixed with English words." },
+      { q: "Can I hear a Hindi sample?", a: "Yes — pick Hindi in the call demo on our product page to hear the sample script, or book a demo and we'll walk you through a Hindi call." },
+      { q: "Which other Indian languages are available?", a: "Telugu, Hindi and English are included. Tamil, Kannada and other languages can be added." },
     ],
   },
 ];
@@ -400,8 +471,87 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "ai-voice-agent-pricing-india",
+    title: "How much does an AI voice agent cost in India?",
+    metaTitle: "AI Voice Agent Pricing in India (2027 Guide)",
+    description:
+      "What AI calling agents cost in India, what's included, how to work out cost per lead, and the real prices of MGRS Global's plans.",
+    keywords: ["AI voice agent price India", "AI calling agent cost", "AI telecaller pricing", "AI voice agent pricing"],
+    published: "2026-12-19",
+    readMinutes: 5,
+    sections: [
+      {
+        heading: "What you actually pay for",
+        body: ["AI voice agent pricing in India usually has three parts. Compare all three, not just the monthly fee:"],
+        list: [
+          "A one-time setup fee — connecting your lead forms and CRM, writing scripts, setting up the voice.",
+          "A monthly plan — a set number of leads, call minutes and WhatsApp messages.",
+          "Extra usage — what you pay when you go over the plan's minutes or messages.",
+        ],
+      },
+      {
+        heading: "MGRS Global's prices",
+        body: ["Our prices are public. All amounts are in rupees and exclude GST:"],
+        list: [
+          "Starter — ₹30,000/month + ₹75,000 setup: up to 1,000 leads, 1,500 call minutes, 3,000 WhatsApp messages.",
+          "Growth — ₹60,000/month + ₹1,00,000 setup: up to 3,000 leads, 3,500 call minutes, 9,000 WhatsApp messages.",
+          "Full-Funnel — ₹1,50,000/month + ₹1,50,000 setup: everything in Growth, plus Meta ads management and monthly ad creatives.",
+          "Enterprise — from ₹2,50,000/month for multiple branches and unlimited leads.",
+          "Extra usage — ₹10 per call minute, ₹1.50 per WhatsApp promotional message, ₹0.30 per service message.",
+        ],
+      },
+      {
+        heading: "Work out your cost per lead",
+        body: [
+          "Divide the monthly fee by the leads you actually get. On Starter, 1,000 leads a month works out to about ₹30 per lead; on Growth, 3,000 leads is about ₹20 per lead. Every one of those leads gets a call within seconds, a WhatsApp follow-up and a score.",
+          "The more useful number is cost per qualified lead: what you spend on ads and automation divided by the leads that are actually ready to buy. That's the number our dashboard shows you.",
+        ],
+      },
+      {
+        heading: "Questions to ask any provider",
+        body: ["Before you sign up with anyone, ask:"],
+        list: [
+          "Which Indian languages are included, and which cost extra?",
+          "Can the agent speak in my own voice, and how is consent handled?",
+          "Does it connect directly to Facebook and Instagram lead forms?",
+          "Is WhatsApp sent through the official Business API?",
+          "What is the minimum contract, and what happens to my data when I leave?",
+        ],
+      },
+      {
+        heading: "Our terms in short",
+        body: [
+          "Minimum term is 3 months. Annual billing gives you 2 months free. Our first 20 clients get 50% off the setup fee. Telugu, Hindi and English are included in every plan.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const getSolution = (slug: string) => solutions.find((s) => s.slug === slug);
 export const getIndustryPage = (slug: string) => industryPages.find((s) => s.slug === slug);
 export const getGuide = (slug: string) => guides.find((s) => s.slug === slug);
+
+/** Intro + FAQ for the Industries and Guides overview pages. */
+export const industriesHub = {
+  intro: [
+    "Every business that runs Facebook or Instagram lead ads has the same problem: leads come in faster than the team can call them, and the ones who wait go cold. What changes from industry to industry is what you need to ask, what you need to send and what the next step is.",
+    "Our AI voice agent is set up for your industry — the questions it asks, the WhatsApp messages it sends and the outcome it books (a site visit, a counselling call, an appointment, a test drive or a designer visit). It speaks Telugu, Hindi and English, and every lead appears on one dashboard.",
+  ],
+  faq: [
+    { q: "My industry isn't listed. Will it work for me?", a: "Very likely. If you run lead ads and your team calls leads to qualify them, the same flow applies. Tell us what you sell and we'll show you a sample script." },
+    { q: "Can the script be different for each product or project?", a: "Yes. Each campaign, project or course can have its own questions, documents and follow-up messages." },
+    { q: "How long does it take to set up for my business?", a: "We learn your offer, connect your lead forms, write your script and WhatsApp messages with you, and then go live. Most of the work is on our side." },
+  ],
+};
+
+export const guidesHub = {
+  intro: [
+    "Practical, no-jargon guides for owners and sales teams who run Facebook and Instagram lead ads in India — how to follow up faster, which questions qualify a lead, and how AI calling fits next to your team.",
+  ],
+  faq: [
+    { q: "Who writes these guides?", a: "Our team at MGRS Global in Hyderabad, based on how we set up lead follow-up for our clients." },
+    { q: "Can I use these templates with my own team?", a: "Yes. The questions and follow-up steps work whether your team calls leads by hand or you use our AI voice agent." },
+  ],
+};

@@ -4,7 +4,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { breadcrumbs } from "@/lib/seo";
-import { industryPages } from "@/content/seo-pages";
+import { industryPages, industriesHub } from "@/content/seo-pages";
+import { Section } from "@/components/sections/Blocks";
+import { Faq } from "@/components/sections/Faq";
 
 export const metadata: Metadata = {
   title: "Industries — AI Lead Calling & Qualification",
@@ -27,6 +29,14 @@ export default function IndustriesPage() {
         title="Who it's for."
         links={industryPages.map((p) => ({ href: `/industries/${p.slug}`, label: p.name, text: p.title }))}
       />
+      <Section>
+        <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted-dark">
+          {industriesHub.intro.map((p) => (
+            <p key={p.slice(0, 30)}>{p}</p>
+          ))}
+        </div>
+      </Section>
+      <Faq items={industriesHub.faq} />
       <CtaBand />
     </>
   );

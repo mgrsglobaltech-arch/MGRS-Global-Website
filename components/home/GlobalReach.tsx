@@ -24,10 +24,10 @@ export function GlobalReach() {
         <div className="relative -mb-[22%] aspect-square [mask-image:linear-gradient(to_bottom,black_60%,transparent_86%)]">
           <DotGlobe className="absolute inset-0 size-full" />
         </div>
-        <p className="relative z-10 px-5 pb-4 text-center text-[14px] text-muted-dark-2">
-          <span className="font-semibold text-white">Based in Hyderabad</span> · working with businesses across India and worldwide
-        </p>
       </div>
+      <p className="container-x relative z-10 pb-4 text-center text-[14px] text-muted-dark-2">
+        <span className="font-semibold text-white">Based in Hyderabad</span> · working with businesses across India and worldwide
+      </p>
     </section>
   );
 }
