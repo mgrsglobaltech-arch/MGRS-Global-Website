@@ -101,7 +101,7 @@ export function ProductHeroDemo({ className }: { className?: string }) {
             </div>
             <span className="flex-none font-mono text-[12px] text-muted-dark-2">{step >= 3 ? "00:58" : step === 2 ? "00:31" : "00:06"}</span>
           </div>
-          <div className="mt-2 space-y-1.5 text-[12.5px] leading-snug">
+          <div className="mt-2 min-h-[118px] space-y-1.5 text-[12.5px] leading-snug sm:min-h-[100px]">
             {transcript.slice(0, Math.max(lines, on(1) ? 1 : 0)).map((l, i) => (
               <p key={i} className="phd-line">
                 <span className={cn("mr-1.5 font-semibold", l.who === "AI" ? "text-signal" : "text-muted-dark-2")}>{l.who}:</span>

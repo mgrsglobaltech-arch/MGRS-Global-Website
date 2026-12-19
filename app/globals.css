@@ -239,7 +239,7 @@ html.has-diamond-cursor input, html.has-diamond-cursor textarea { cursor: text !
 .anim-fade { animation: fade-in 0.3s ease both; }
 .anim-bubble { animation: bubble 0.4s var(--ease-brand) both; }
 .anim-tick { animation: tick 0.35s var(--ease-brand) both; }
-.page-in { animation: page-in 0.4s var(--ease-brand) both; }
+.page-in { animation: page-in 0.4s var(--ease-brand) backwards; }
 
 /* Scroll reveals (components/motion/Reveal.tsx) */
 [data-reveal-self],

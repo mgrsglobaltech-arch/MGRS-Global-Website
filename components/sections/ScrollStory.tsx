@@ -19,6 +19,8 @@ export function ScrollStory() {
   useEffect(() => {
     if (!pin || !sectionRef.current || !stageRef.current) return;
     let cancelled = false;
+    const refreshTimers: number[] = [];
+    let resizeObs: ResizeObserver | null = null;
     (async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled) return;
@@ -31,9 +33,24 @@ export function ScrollStory() {
         scrub: true,
         onUpdate: (self) => setStep(Math.min(4, Math.floor(self.progress * 5))),
       });
+      const refresh = () => ScrollTrigger.refresh();
+      refreshTimers.push(window.setTimeout(refresh, 700), window.setTimeout(refresh, 2000));
+      document.fonts?.ready.then(() => !cancelled && refresh());
+      let debounce = 0;
+      let lastH = 0;
+      resizeObs = new ResizeObserver(([e]) => {
+        const h = Math.round(e.contentRect.height);
+        if (Math.abs(h - lastH) < 2) return;
+        lastH = h;
+        clearTimeout(debounce);
+        debounce = window.setTimeout(refresh, 250);
+      });
+      resizeObs.observe(document.querySelector("main") ?? document.body);
     })();
     return () => {
       cancelled = true;
+      refreshTimers.forEach((t) => clearTimeout(t));
+      resizeObs?.disconnect();
       triggerRef.current?.kill();
       triggerRef.current = null;
     };
