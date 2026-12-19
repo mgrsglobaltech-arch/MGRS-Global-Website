@@ -31,10 +31,25 @@ export function ProductHeroDemo({ className }: { className?: string }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: 0.2 });
-    io.observe(el);
-    setStep(0);
-    return () => io.disconnect();
+    let io: IntersectionObserver | null = null;
+    let timer = 0;
+    const start = () => {
+      io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: 0.2 });
+      io.observe(el);
+      setStep(0);
+    };
+    // Wait until the page has finished loading, then for idle time, so the demo never competes with first paint.
+    const schedule = () => {
+      const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      timer = window.setTimeout(() => (idle ? idle(start, { timeout: 2000 }) : start()), 1200);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", schedule);
+      io?.disconnect();
+    };
   }, []);
 
   useEffect(() => {

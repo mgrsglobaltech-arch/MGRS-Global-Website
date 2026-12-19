@@ -94,6 +94,8 @@ export default function ProductPage() {
       </Section>
 
       <ScrollStory />
+      {/* Below-the-fold sections: the browser skips layout/paint until they are near the screen */}
+      <div className="cv-group">
       <CallDemo />
       <WhatsAppSim />
       <DashboardPreview />
@@ -129,6 +131,7 @@ export default function ProductPage() {
         ]}
       />
       <CtaBand />
+      </div>
     </>
   );
 }

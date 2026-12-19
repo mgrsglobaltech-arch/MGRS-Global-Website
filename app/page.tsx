@@ -21,6 +21,8 @@ export default function Home() {
       <HowItWorks />
       <FeatureBento />
       <GlobalReach />
+      {/* Below-the-fold sections: the browser skips layout/paint until they are near the screen */}
+      <div className="cv-group">
       <TryIt />
       <div className="h-4 md:h-6" />
       <UseCases />
@@ -28,6 +30,7 @@ export default function Home() {
       <Faq items={faq.slice(0, 5)} />
       <ContactGlow />
       <MoreFromMgrs />
+      </div>
     </>
   );
 }
