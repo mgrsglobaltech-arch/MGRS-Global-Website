@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { LightZone } from "@/components/sections/LightZone";
 import { LeadEngineHero } from "@/components/sections/LeadEngineHero";
 import { FeatureBento } from "@/components/home/FeatureBento";
 import { GlobalReach } from "@/components/home/GlobalReach";
@@ -25,7 +26,9 @@ export default function Home() {
       <div className="h-4 md:h-6" />
       <UseCases />
       <PricingCards />
-      <Faq items={faq.slice(0, 5)} />
+      <LightZone>
+        <Faq items={faq.slice(0, 5)} />
+      </LightZone>
       <ContactGlow />
       <MoreFromMgrs />
     </>

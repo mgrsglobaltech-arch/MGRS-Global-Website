@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import Link from "next/link";
@@ -41,6 +42,7 @@ export default function AboutPage() {
         lead="MGRS Global was founded in 2026 to help businesses get more from the leads they already pay for — with the software and talent to back it up."
       />
 
+      <LightZone>
       <Section labelledBy="story-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <SectionHead id="story-title" eyebrow="Our story" title="Why we started." />
@@ -56,6 +58,7 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </Section>
+      </LightZone>
 
       <Section labelledBy="mission-title">
         <div className="card relative overflow-hidden p-8 md:p-14">
@@ -67,10 +70,12 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <LightZone>
       <Section labelledBy="values-title">
         <SectionHead id="values-title" eyebrow="Values" title="How we work." />
         <CardGrid items={values} cols={4} />
       </Section>
+      </LightZone>
 
       <Section labelledBy="team-title">
         <SectionHead id="team-title" eyebrow="Leadership" title="Meet the founder." />
@@ -114,6 +119,7 @@ export default function AboutPage() {
         </Reveal>
       </Section>
 
+      <LightZone>
       <Section labelledBy="timeline-title">
         <SectionHead id="timeline-title" eyebrow="Timeline" title="So far, and what's next." />
         <Stagger className="relative mt-12 grid gap-8 md:grid-cols-3">
@@ -148,6 +154,7 @@ export default function AboutPage() {
           <MapEmbed className="min-h-[360px]" />
         </div>
       </Section>
+      </LightZone>
 
       <CtaBand />
     </>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
@@ -20,7 +21,9 @@ export default function ContactPage() {
         lead="Tell us about your leads, your software idea or the team you need. For the fastest answer, WhatsApp us."
         className="!pb-12 md:!pb-16"
       />
-      <ContactLayout source="contact" />
+      <LightZone>
+        <ContactLayout source="contact" />
+      </LightZone>
     </>
   );
 }

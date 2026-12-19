@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import Link from "next/link";
@@ -47,6 +48,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+      <LightZone>
       <Section labelledBy="product-cta">
         <div className="card flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-10">
           <SectionHead id="product-cta" eyebrow="Our product" title="Running Meta lead ads?" lead="See how our AI calls, qualifies and follows up every lead automatically." />
@@ -55,6 +57,7 @@ export default function ServicesPage() {
           </Link>
         </div>
       </Section>
+      </LightZone>
       <CtaBand title="Let's build what's next." text="Tell us what you need — software, a team or more customers — and we'll come back with a plan." />
     </>
   );

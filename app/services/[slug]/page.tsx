@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -65,6 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Button>
       </PageHero>
 
+      <LightZone>
       <Section labelledBy="deliver-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <SectionHead id="deliver-title" eyebrow="What we deliver" title="What you get." />
@@ -78,6 +80,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <SectionHead id="process-title" eyebrow="Process" title={s.processTitle} />
         <ProcessSteps steps={s.process} />
       </Section>
+      </LightZone>
 
       <Section labelledBy="models-title">
         <SectionHead id="models-title" eyebrow="Engagement" title={s.modelsTitle} />
@@ -115,6 +118,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Section>
       )}
 
+      <LightZone>
       <Section labelledBy="more-title">
         <SectionHead id="more-title" eyebrow="More services" title="Also from MGRS Global." />
         <ul className="mt-10 grid gap-3 md:grid-cols-3">
@@ -129,6 +133,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           ))}
         </ul>
       </Section>
+      </LightZone>
 
       <CtaBand title="Tell us what you need." text="Share your requirement and we'll come back with a clear plan, timeline and cost." />
     </>

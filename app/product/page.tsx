@@ -11,6 +11,7 @@ import { PricingCards } from "@/components/sections/PricingCards";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ProductHeroDemo } from "@/components/sections/ProductHeroDemo";
+import { LightZone } from "@/components/sections/LightZone";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { faq } from "@/content/faq";
@@ -67,6 +68,7 @@ export default function ProductPage() {
         </div>
       </section>
 
+      <LightZone>
       <Section labelledBy="features-title">
         <SectionHead id="features-title" eyebrow="Features" title="Everything between the ad and the sale." />
         <CardGrid items={productFeatures} cols={4} />
@@ -92,12 +94,16 @@ export default function ProductPage() {
           </ul>
         </div>
       </Section>
+      </LightZone>
 
       <ScrollStory />
       <CallDemo />
-      <WhatsAppSim />
+      <LightZone>
+        <WhatsAppSim />
+      </LightZone>
       <DashboardPreview />
 
+      <LightZone>
       <Section labelledBy="setup-title">
         <SectionHead
           id="setup-title"
@@ -117,8 +123,10 @@ export default function ProductPage() {
         />
         <CardGrid items={consentPoints.map((c, i) => ({ ...c, icon: consentIcons[i] }))} cols={4} />
       </Section>
+      </LightZone>
 
       <PricingCards />
+      <LightZone>
       <Faq items={faq.slice(1, 7)} title="Product questions." />
       <RelatedLinks
         eyebrow="Explore"
@@ -128,6 +136,7 @@ export default function ProductPage() {
           ...industryPages.map((o) => ({ href: `/industries/${o.slug}`, label: `For ${o.name.toLowerCase()}`, text: o.title })),
         ]}
       />
+      </LightZone>
       <CtaBand />
     </>
   );

@@ -565,3 +565,57 @@ html[data-intro="seen"] .intro { display: none; }
 .phd-line { animation: phd-line .45s var(--ease-brand) both; }
 @keyframes phd-line { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .phd-in, .phd-line { transition: none; animation: none; } }
+
+/* ───────── Light zones: ivory sections that alternate with the dark ones ─────────
+   Remaps the dark-theme tokens inside the zone, so cards, text, borders, FAQs and
+   forms switch to the light palette automatically. Orange buttons stay as they are. */
+.theme-light {
+  --color-white: #0b0a09;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #ece5d8;
+  --color-line-dark: #e2d9c8;
+  --color-muted-dark: #3d3831;
+  --color-muted-dark-2: #625c52;
+  --color-champagne: #765b2e;
+  --color-champagne-soft: rgba(118, 91, 46, 0.1);
+  --color-signal-soft: rgba(255, 79, 31, 0.09);
+  position: relative;
+  background: var(--color-paper);
+  color: #0b0a09;
+  border-radius: 28px;
+  margin-block: 12px;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .theme-light { border-radius: 40px; margin-inline: 16px; } }
+.theme-light .bg-ink { background-color: #f5f1ea; }
+.theme-light .text-signal { color: #b8350c; }
+.theme-light .text-ink { color: #0b0a09; }
+.theme-light .bg-signal .text-ink, .theme-light .bg-signal.text-ink { color: #0b0a09; }
+.theme-light .card { box-shadow: 0 1px 0 rgb(11 10 9 / 0.03), 0 18px 40px -30px rgb(11 10 9 / 0.25); }
+.theme-light .pill { border-color: rgb(11 10 9 / 0.12); background: rgb(11 10 9 / 0.03); box-shadow: none; }
+.theme-light .bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(11 10 9 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 10 9 / 0.05) 1px, transparent 1px);
+}
+.theme-light .glow { opacity: 0.35; }
+.theme-light > section:first-child { border-top: 0; }
+.theme-light ::selection { background: var(--color-signal); color: #0b0a09; }
+/* Keep device mock-ups (phones, call screens) dark even inside a light zone */
+.theme-dark {
+  --color-white: #ffffff;
+  --color-ink-2: #14120f;
+  --color-ink-3: #1e1b17;
+  --color-line-dark: #2b2722;
+  --color-muted-dark: #d9d4cb;
+  --color-muted-dark-2: #a39e94;
+  --color-champagne: #c9a96e;
+  --color-champagne-soft: rgba(201, 169, 110, 0.12);
+  --color-signal-soft: rgba(255, 79, 31, 0.12);
+  color: #fff;
+}
+.theme-light .theme-dark .bg-ink { background-color: #0b0a09; }
+.theme-light .theme-dark .text-signal { color: var(--color-signal); }
+/* White pills (selected tabs, small buttons) become dark pills with white text on ivory */
+.theme-light .bg-white.text-ink,
+.theme-light [data-state="active"].data-\[state\=active\]\:text-ink { color: #ffffff; }

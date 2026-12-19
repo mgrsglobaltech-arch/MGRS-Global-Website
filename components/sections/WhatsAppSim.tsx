@@ -130,7 +130,7 @@ export function WhatsAppSim() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="mx-auto w-full max-w-[400px] overflow-hidden rounded-[36px] border border-line-dark bg-[#0b141a] shadow-[0_40px_120px_-40px_rgb(255_79_31/0.3)]">
+            <div className="theme-dark mx-auto w-full max-w-[400px] overflow-hidden rounded-[36px] border border-line-dark bg-[#0b141a] shadow-[0_40px_120px_-40px_rgb(255_79_31/0.3)]">
               <div className="flex items-center gap-3 bg-[#1f2c34] px-4 py-3">
                 <ChevronLeft className="size-5 text-white/70" aria-hidden />
                 <span className="grid size-9 place-items-center rounded-full bg-signal text-[14px] font-extrabold text-ink">S</span>

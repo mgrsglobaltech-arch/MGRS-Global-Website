@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,6 +25,7 @@ export default function IndustriesPage() {
         title="Made for businesses that run lead ads."
         lead="Pick your industry to see the questions our AI asks, the WhatsApp follow-ups it sends and the outcome it books."
       />
+      <LightZone>
       <RelatedLinks
         eyebrow="Choose your industry"
         title="Who it's for."
@@ -37,6 +39,7 @@ export default function IndustriesPage() {
         </div>
       </Section>
       <Faq items={industriesHub.faq} />
+      </LightZone>
       <CtaBand />
     </>
   );

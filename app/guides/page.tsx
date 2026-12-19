@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,6 +25,7 @@ export default function GuidesPage() {
         title="Get more from every lead."
         lead="Short, practical guides on following up lead ads, qualifying leads and using AI calling — written for Indian businesses."
       />
+      <LightZone>
       <RelatedLinks
         eyebrow="All guides"
         title="Read the guides."
@@ -37,6 +39,7 @@ export default function GuidesPage() {
         </div>
       </Section>
       <Faq items={guidesHub.faq} />
+      </LightZone>
       <CtaBand />
     </>
   );

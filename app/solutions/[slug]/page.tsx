@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -66,10 +67,12 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         </Button>
       </PageHero>
 
+      <LightZone>
       <Section labelledBy="features-title">
         <SectionHead id="features-title" eyebrow="What you get" title="Built for businesses that run lead ads." />
         <CardGrid items={s.points} />
       </Section>
+      </LightZone>
 
       {s.sample && (
         <Section labelledBy="sample-title">
@@ -93,6 +96,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         <ProcessSteps steps={s.steps} />
       </Section>
 
+      <LightZone>
       <Faq items={s.faq} />
 
       <RelatedLinks
@@ -103,6 +107,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           { href: "/guides", label: "Guides", text: "Practical guides on following up and qualifying leads." },
         ]}
       />
+      </LightZone>
       <CtaBand />
     </>
   );

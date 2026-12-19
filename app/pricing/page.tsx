@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import Link from "next/link";
@@ -30,7 +31,8 @@ export default function PricingPage() {
       />
       <PricingCards showHeading={false} showCompareLink={false} />
 
-      <Section id="compare" labelledBy="compare-title" className="mt-24">
+      <LightZone className="mt-16">
+      <Section id="compare" labelledBy="compare-title">
         <SectionHead id="compare-title" eyebrow="Compare" title="Compare all features." />
         <div className="mt-10 overflow-x-auto rounded-[20px] border border-line-dark lg:overflow-visible">
           <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
@@ -131,8 +133,11 @@ export default function PricingPage() {
         </div>
       </Section>
 
+      </LightZone>
       <RoiCalculator />
-      <Faq items={billingFaq} title="Billing questions." />
+      <LightZone>
+        <Faq items={billingFaq} title="Billing questions." />
+      </LightZone>
       <CtaBand />
     </>
   );

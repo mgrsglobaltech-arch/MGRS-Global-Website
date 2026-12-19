@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import { breadcrumbs } from "@/lib/seo";
 import { Briefcase, CalendarDays, Clock, MapPin } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
@@ -53,10 +54,12 @@ export default function CareersPage() {
         lead="We're a young team in Kondapur, Hyderabad, building AI products and software for growing businesses."
       />
 
+      <LightZone>
       <Section labelledBy="culture-title">
         <SectionHead id="culture-title" eyebrow="Culture" title="What it's like here." />
         <CardGrid items={culture} />
       </Section>
+      </LightZone>
 
       <Section id="roles" labelledBy="roles-title">
         <SectionHead id="roles-title" eyebrow="Open roles" title={open.length ? "Current openings." : "No open roles right now."} />
@@ -104,6 +107,7 @@ export default function CareersPage() {
         </div>
       </Section>
 
+      <LightZone>
       <Section id="apply" labelledBy="apply-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <SectionHead id="apply-title" eyebrow="Apply" title="Send us your CV." lead="PDF or Word, up to 5 MB. We read every application." />
@@ -112,6 +116,7 @@ export default function CareersPage() {
           </div>
         </div>
       </Section>
+      </LightZone>
     </>
   );
 }

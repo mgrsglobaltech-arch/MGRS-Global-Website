@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -58,7 +59,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       />
       <PageHero eyebrow={`Guide · ${g.readMinutes} min read`} title={g.title} lead={g.description} />
 
-      <article className="container-x pb-24">
+      <LightZone>
+      <article className="container-x py-16 md:py-20">
         <p className="mb-12 text-[14px] text-muted-dark-2">
           By {site.founder.name}, {site.founder.role}, MGRS Global · <time dateTime={g.published}>{date}</time>
         </p>
@@ -93,6 +95,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           ...solutions.map((o) => ({ href: `/solutions/${o.slug}`, label: o.eyebrow, text: o.metaDescription.split(".")[0] + "." })),
         ]}
       />
+      </LightZone>
       <CtaBand />
     </>
   );

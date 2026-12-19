@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LightZone } from "@/components/sections/LightZone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, PhoneCall, MessageCircle } from "lucide-react";
@@ -72,6 +73,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </Button>
       </PageHero>
 
+      <LightZone>
       <Section labelledBy="problem-title">
         <div className="grid gap-12 lg:grid-cols-2">
           <SectionHead id="problem-title" eyebrow="The problem" title="Paid leads that never get a proper call." />
@@ -80,6 +82,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </Reveal>
         </div>
       </Section>
+      </LightZone>
 
       <Section labelledBy="ask-title">
         <div className="grid gap-12 lg:grid-cols-2">
@@ -138,6 +141,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </Section>
 
+      <LightZone>
       <Faq items={p.faq} />
 
       <RelatedLinks
@@ -146,6 +150,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           ...others.map((o) => ({ href: `/industries/${o.slug}`, label: `For ${o.name.toLowerCase()}`, text: o.title })),
         ]}
       />
+      </LightZone>
       <CtaBand />
     </>
   );
