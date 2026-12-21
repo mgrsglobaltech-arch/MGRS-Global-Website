@@ -285,11 +285,11 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
         <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
           {/* Call card */}
           <div className="card relative flex flex-col overflow-hidden p-6 md:p-8">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-[13px] font-semibold text-white">
-                <PhoneCall className="size-4 text-signal" aria-hidden /> Outbound call · AI agent
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+              <span className="flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold text-white">
+                <PhoneCall className="size-4 flex-none text-signal" aria-hidden /> Outbound call · AI agent
               </span>
-              <span className="illustrative">
+              <span className="illustrative whitespace-nowrap">
                 {hasAudio ? "Sample AI voice" : useTts ? "Your device's voice" : deviceVoice === "no" ? "Transcript only" : "Sample AI voice"}
               </span>
             </div>
@@ -344,9 +344,9 @@ export function CallDemo({ bare = false }: { bare?: boolean } = {}) {
 
           {/* Transcript + outcome */}
           <div className="card flex min-h-[420px] flex-col p-6 md:p-8">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-muted-dark-2">Live transcript</h3>
-              <span className="illustrative">Sample script</span>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+              <h3 className="whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.16em] text-muted-dark-2">Live transcript</h3>
+              <span className="illustrative whitespace-nowrap">Sample script</span>
             </div>
             <ol ref={listRef} data-lenis-prevent className="relative max-h-[300px] flex-1 space-y-3 overflow-y-auto pr-2" aria-live="polite">
               {lines.map((l, i) => {
