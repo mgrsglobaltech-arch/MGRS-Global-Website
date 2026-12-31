@@ -15,7 +15,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "About MGRS Global — IT & AI Company in Hyderabad",
   description:
-    "MGRS Global was founded in 2026 in Hyderabad to help businesses turn ad spend into customers, with software and talent behind it.",
+    "Founded in 2020 in Hyderabad, MGRS Global helps businesses turn ad spend into customers, with software and talent behind it.",
   alternates: { canonical: "/about" },
 };
 
@@ -27,9 +27,9 @@ const values = [
 ];
 
 const timeline = [
-  { year: "2026", title: "Founded in Hyderabad", text: "MGRS Global starts in Kondapur.", confirmed: true },
-  { year: "Now", title: "Early access open", text: "AI Lead Automation opens to businesses running Meta lead ads.", confirmed: true },
-  { year: "Next", title: "Onboarding our first clients", text: "Launch pricing for our first 20 clients: 50% off setup.", confirmed: true },
+  { year: "2020", title: "Founded in Hyderabad", text: "MGRS Global is established in Hyderabad, Telangana.", confirmed: true },
+  { year: "2026", title: "AI Lead Automation early access", text: "Our AI lead automation product opens to businesses running Meta lead ads.", confirmed: true },
+  { year: "Next", title: "First product clients", text: "Launch pricing for our first 20 AI Lead Automation clients: 50% off setup.", confirmed: true },
 ];
 
 export default function AboutPage() {
@@ -39,7 +39,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About MGRS Global"
         title="Built in Hyderabad to turn ad spend into customers."
-        lead="MGRS Global was founded in 2026 to help businesses get more from the leads they already pay for — with the software and talent to back it up."
+        lead="Founded in 2020 in Hyderabad, MGRS Global helps businesses get more from the leads they already pay for — with the software and talent to back it up."
       />
 
       <LightZone>
@@ -95,8 +95,8 @@ export default function AboutPage() {
               <p className="mt-1 font-semibold text-champagne">{site.founder.role}</p>
               <div className="mt-5 max-w-2xl space-y-4 text-muted-dark">
                 <p>
-                  {site.founder.name} founded MGRS Global in Hyderabad in 2026 to help businesses stop losing the leads they already pay
-                  for. He leads the AI lead automation product and the company&apos;s software and IT staffing work.
+                  {site.founder.name} founded MGRS Global in Hyderabad in 2020. He leads the company&apos;s AI lead automation product and its
+                  software and IT staffing work, helping businesses stop losing the leads they already pay for.
                 </p>
                 <p>When you work with MGRS Global, you work directly with the founding team — from the first call to going live.</p>
               </div>

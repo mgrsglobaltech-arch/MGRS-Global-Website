@@ -38,7 +38,7 @@ each phase, then give Vercel deployment steps for mgrsglobal.com.
 | Website | **https://www.mgrsglobal.com** |
 | Office | **Innov8 Pranava Business Park, 7th Floor, Kondapur, Hyderabad, Telangana 500084, India** |
 | Short address | Kondapur, Hyderabad |
-| Founded | 2026 |
+| Founded | 2020 |
 | Clients | Startups · SMBs · Enterprises · International clients; product especially for businesses running Meta (Facebook/Instagram) lead ads |
 
 ---
@@ -130,7 +130,7 @@ H1 `clamp(48px, 8vw, 112px)` 800, -0.045em, line-height 0.95 · H2 `clamp(34px, 
 - **Section reveals:** fade + 16px rise, staggered children; numbers count up when visible.
 - **Floating WhatsApp button** (bottom-right) with a hover label "Chat on WhatsApp".
 - **Page transitions:** quick fade/slide between routes.
-- **Footer:** full logo with GLOBAL, tagline, sitemap, address, email, phone, socials **[TBC]**, "© 2026 MGRS Global".
+- **Footer:** full logo with GLOBAL, tagline, sitemap, address, email, phone, socials **[TBC]**, "© <current year> MGRS Global · Est. 2020".
 - **404:** big rotating diamond, "This page took a wrong turn", link home.
 
 ---

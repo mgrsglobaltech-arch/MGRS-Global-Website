@@ -5,7 +5,7 @@
 export const site = {
   name: "MGRS Global",
   url: "https://www.mgrsglobal.com",
-  founded: 2026,
+  founded: 2020,
   gstin: "36DQMPS4107K1ZD",
   founder: { name: "Singam Anil", role: "Founder & CEO" },
   tagline: "AI lead automation, software and IT talent for growing businesses.",

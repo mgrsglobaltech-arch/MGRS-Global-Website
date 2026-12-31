@@ -61,7 +61,7 @@ export function Footer() {
 
       <div className="border-t border-line-dark">
         <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-muted-dark-2 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {site.founded} MGRS Global. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} MGRS Global · Est. {site.founded}. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <span>GSTIN {site.gstin}</span>
             {socials.map(([name, url]) => (
